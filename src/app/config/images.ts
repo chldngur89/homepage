@@ -24,10 +24,10 @@ export type ImageSlotSpec = {
  */
 export const IMAGE_SLOTS: Record<ImageSlotId, ImageSlotSpec> = {
   persona: {
-    src: "/img/persona.png",
+    src: "/img/persona.jpg",
     ratio: "5 / 4",
-    subject: "대표의 업무 환경 — 책상 / 노트 / 화면 (권장 1200×960)",
-    sample: true,
+    subject: "가게 카운터에서 사장님과 인터뷰하는 현장 사진 (1200×960)",
+    sample: false,
   },
   "voice-1": {
     src: "/img/voice-1.png",
@@ -42,9 +42,9 @@ export const IMAGE_SLOTS: Record<ImageSlotId, ImageSlotSpec> = {
     sample: true,
   },
   "footer-wide": {
-    src: "/img/footer-wide.png",
+    src: "/img/footer-wide.jpg",
     ratio: "2400 / 760",
-    subject: "작은 사무실 / 업무 중인 손 (권장 2400×760)",
-    sample: true,
+    subject: "시장 골목 가게 현장 사진 (2400×760)",
+    sample: false,
   },
 };

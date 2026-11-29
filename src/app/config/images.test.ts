@@ -8,7 +8,7 @@ describe("IMAGE_SLOTS", () => {
 
   it("모든 src 가 /img/ 아래를 가리킨다", () => {
     for (const spec of Object.values(IMAGE_SLOTS)) {
-      expect(spec.src).toMatch(/^\/img\/[a-z0-9-]+\.png$/);
+      expect(spec.src).toMatch(/^\/img\/[a-z0-9-]+\.(png|jpg)$/);
     }
   });
 

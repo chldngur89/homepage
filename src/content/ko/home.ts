@@ -15,7 +15,7 @@ export const home = {
   who: {
     label: "누구를 위한가",
     title: "요리는 잘하는데\n가게 운영은\n혼자 짊어지고 있다면.",
-    photoAlt: "책상 위 노트와 화면",
+    photoAlt: "가게 카운터에서 사장님의 이야기를 듣는 모습",
     items: [
       {
         term: "홍보 및 마케팅",
@@ -123,7 +123,7 @@ export const home = {
     title: "사장님은 가장 잘하는 일에,\n나머지는 우리팀에게.",
     body: "대표님은 결정하고, 우리팀은 실행합니다. 매장 정보를 한 번 알려주시면 오늘 할 홍보부터 준비해 드립니다.",
   },
-  footerImageAlt: "작은 가게에서 일하는 모습",
+  footerImageAlt: "동네 시장 골목의 가게 현장",
 } as const;
 
 export type HomeCopy = typeof home;

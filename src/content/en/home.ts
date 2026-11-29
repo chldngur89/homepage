@@ -18,7 +18,7 @@ export const home: DeepWiden<HomeCopy> = {
   who: {
     label: "Who it's for",
     title: "Great at the craft,\nbut running the shop\nall on your own?",
-    photoAlt: "Notebook and screen on a desk",
+    photoAlt: "Listening to a shop owner at the counter",
     items: [
       {
         term: "Promotion and marketing",
@@ -126,5 +126,5 @@ export const home: DeepWiden<HomeCopy> = {
     title: "You focus on what you do best.\nLeave the rest to WooriTeam.",
     body: "You decide, WooriTeam executes. Share your store details once and we'll prepare today's promotion.",
   },
-  footerImageAlt: "Working in a small shop",
+  footerImageAlt: "Shops in a neighborhood market alley",
 };

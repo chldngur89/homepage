@@ -220,17 +220,12 @@ export default function Home() {
           {t.voices.label}
         </SectionLabel>
         <div className="mt-10 grid gap-[clamp(32px,4vw,56px)] md:grid-cols-2">
-          {t.voices.quotes.map((item, index) => (
+          {t.voices.quotes.map((item) => (
             <figure key={item.who} className="m-0 border-t-2 border-ink pt-[26px]">
               <blockquote className="text-[clamp(20px,2.2vw,25px)] font-medium leading-[1.5] tracking-[-0.02em]">
                 {item.quote}
               </blockquote>
               <figcaption className="mt-[22px] flex items-center gap-3">
-                <ImageSlot
-                  slot={index === 0 ? "voice-1" : "voice-2"}
-                  alt={item.alt}
-                  className="!w-11 shrink-0 rounded-full"
-                />
                 <span className="text-[14.5px] text-ink-2">{item.who}</span>
               </figcaption>
             </figure>

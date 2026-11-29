@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { IMAGE_SLOTS } from "@/app/config/images";
 import { ImageSlot, isCompactSlot } from "@/app/components/ImageSlot";
 
@@ -68,6 +68,16 @@ describe("isCompactSlot", () => {
 });
 
 describe("ImageSlot — sample:true 분기", () => {
+  // persona 는 실제 사진으로 교체됐다. 플레이스홀더 분기를 계속 검사하려고
+  // 이 블록 안에서만 sample:true 로 되돌린다.
+  const originalPersona = { ...IMAGE_SLOTS.persona };
+  beforeEach(() => {
+    IMAGE_SLOTS.persona = { ...originalPersona, sample: true };
+  });
+  afterEach(() => {
+    IMAGE_SLOTS.persona = { ...originalPersona };
+  });
+
   it("<img> 를 만들지 않는다", () => {
     const el = ImageSlot({ slot: "persona", alt: "대표 업무 환경" });
     expect(findByType(el, "img")).toBeNull();
