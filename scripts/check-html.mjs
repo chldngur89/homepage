@@ -49,7 +49,6 @@ const PAGES = [
   { route: "/solution", locale: "ko", hasEnglish: true },
   { route: "/pricing", locale: "ko", hasEnglish: true },
   { route: "/grant", locale: "ko", hasEnglish: false },
-  { route: "/grant", locale: "ko", hasEnglish: false },
   { route: "/demo", locale: "ko", hasEnglish: false },
   { route: "/first-use", locale: "ko", hasEnglish: false },
   { route: "/try", locale: "ko", hasEnglish: false },

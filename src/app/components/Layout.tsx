@@ -10,6 +10,7 @@ import {
 } from "@/app/i18n/localePath";
 import { LocaleLink } from "./LocaleLink";
 import { GRANA_WORDMARK } from "./grana/assets";
+import { GRANT_OPEN, visibleNavPaths } from "@/app/config/grantService";
 import { NAV_PATHS } from "@/app/config/navPaths";
 import type { Locale } from "@/content/locales";
 
@@ -45,7 +46,7 @@ export function Layout() {
   const to = (path: string) => localePath(path, locale);
   const switchTo = getLangSwitchTarget(location.pathname, locale);
 
-  const navItems = NAV_PATHS.map(([key, path]) => ({
+  const navItems = visibleNavPaths(GRANT_OPEN).map(([key, path]) => ({
     key,
     path,
     label: copy.nav[key],
@@ -166,7 +167,7 @@ export function Layout() {
                 <FooterLink path="/solution" locale={locale}>{copy.nav.solution}</FooterLink>
                 <FooterLink path="/technology" locale={locale}>{copy.nav.technology}</FooterLink>
                 <FooterLink path="/pricing" locale={locale}>{copy.nav.pricing}</FooterLink>
-                <FooterLink path="/grant" locale={locale}>{copy.nav.grant}</FooterLink>
+                {GRANT_OPEN && <FooterLink path="/grant" locale={locale}>{copy.nav.grant}</FooterLink>}
                 <FooterLink path="/demo" locale={locale}>{copy.nav.demo}</FooterLink>
               </FooterGroup>
               <FooterGroup title={copy.footer.groups.company}>

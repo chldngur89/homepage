@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useCopy } from "@/app/i18n/useCopy";
 import { LocaleLink } from "@/app/components/LocaleLink";
 import { SHELL, Section, SectionLabel } from "@/app/components/page";
@@ -86,6 +87,22 @@ export default function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  /** 메일 초안을 열었다는 안내. 접수 완료(`submitted`)와 다른 상태다. */
+  const [draftOpened, setDraftOpened] = useState(false);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  /** 예약 시스템이 없으므로 문의 양식에 미팅 요청을 채워 준다. 이미 쓴 글은 건드리지 않는다. */
+  const askForMeeting = (event: React.MouseEvent) => {
+    event.preventDefault();
+    flushSync(() => {
+      setSubmitted(false);
+      setFormData((current) =>
+        current.message.trim() ? current : { ...current, message: t.ir.meetingDraft },
+      );
+    });
+    messageRef.current?.scrollIntoView({ block: "center" });
+    messageRef.current?.focus({ preventScroll: true });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,13 +136,14 @@ export default function Contact() {
         `${mail.nameLabel} ${formData.name}\n${mail.emailLabel} ${formData.email}\n\n${mail.messageLabel}\n${formData.message}`
       );
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setSubmitted(true);
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setSubmitted(false), 5000);
+      // 초안을 연 것뿐이다. 전송됐다고 말하지 않고, 메일 앱이 없을 때를 위해
+      // 입력한 글을 남겨 둔다.
+      setDraftOpened(true);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setDraftOpened(false);
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -208,15 +226,10 @@ export default function Contact() {
                   {t.form.success.title}
                 </h3>
                 <p className="mx-auto mt-4 max-w-[26em] text-[15.5px] leading-[1.7] text-ink-2">
-                  {FORMSPREE_FORM_ID ? t.form.success.bodySent : t.form.success.bodyMail}
+                  {t.form.success.bodySent}
                   <br />
                   {t.form.success.thanks}
                 </p>
-                {!FORMSPREE_FORM_ID && (
-                  <p className="mt-5 break-words text-[14px] text-ink-3">
-                    {t.form.success.recipient} {CONTACT_EMAIL}
-                  </p>
-                )}
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="grid gap-6">
@@ -265,6 +278,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="contact-message"
+                    ref={messageRef}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
@@ -289,8 +303,33 @@ export default function Contact() {
                   type="submit"
                   className="flex h-[52px] w-full items-center justify-center rounded-[10px] bg-invert text-[16px] font-semibold text-white"
                 >
-                  {t.form.submit}
+                  {FORMSPREE_FORM_ID ? t.form.submit : t.form.submitMail}
                 </button>
+
+                {draftOpened && (
+                  <div
+                    role="status"
+                    className="rounded-[10px] border border-line-2 bg-panel px-4 py-3.5 text-[14.5px] leading-[1.6] text-ink-2"
+                  >
+                    <p className="font-semibold text-ink">{t.form.mailDraft.title}</p>
+                    <p className="mt-1.5">
+                      {t.form.mailDraft.bodyBefore}
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="break-all font-semibold text-brand underline underline-offset-4"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
+                      {t.form.mailDraft.bodyAfter}
+                    </p>
+                  </div>
+                )}
+
+                {!FORMSPREE_FORM_ID && (
+                  <p className="text-center text-[13.5px] leading-[1.6] text-ink-2">
+                    {t.form.mailDraft.note}
+                  </p>
+                )}
 
                 <p className="text-center text-[13px] leading-[1.6] text-ink-3">
                   {t.form.privacyNote}
@@ -299,7 +338,7 @@ export default function Contact() {
             )}
           </div>
 
-          {/* 보조 카드 — IR / 채팅 / FAQ / 소셜 */}
+          {/* 보조 카드 — IR / 전화 / FAQ / 소셜 */}
           <div className="grid content-start gap-5">
             <div className={CARD}>
               <h3 className={CARD_TITLE}>{t.ir.title}</h3>
@@ -308,19 +347,24 @@ export default function Contact() {
                 <LocaleLink to="/ir" className={`${BUTTON} bg-invert text-white`}>
                   {t.ir.primary}
                 </LocaleLink>
-                <LocaleLink to="/contact" className={`${BUTTON} border border-line text-ink`}>
+                <a
+                  href="#contact-message"
+                  onClick={askForMeeting}
+                  className={`${BUTTON} border border-line text-ink`}
+                >
                   {t.ir.secondary}
-                </LocaleLink>
+                </a>
               </div>
             </div>
 
             <div className={CARD}>
-              <h3 className={CARD_TITLE}>{t.chat.title}</h3>
-              <p className="mt-3 text-[15.5px] leading-[1.7] text-ink-2">{t.chat.body}</p>
-              <button type="button" className={`${BUTTON} mt-6 border border-line text-ink`}>
-                {t.chat.button}
-              </button>
-              <p className="mt-3 text-center text-[13px] text-ink-3">{t.chat.hours}</p>
+              <h3 className={CARD_TITLE}>{t.call.title}</h3>
+              <p className="mt-3 text-[15.5px] leading-[1.7] text-ink-2">{t.call.body}</p>
+              {/* 전화 앱이 없는 PC 에서도 걸 수 있게 번호를 함께 보여준다. */}
+              <a href={PHONE_HREF} className={`${BUTTON} mt-6 border border-line text-ink`}>
+                {t.call.button} · {t.channels.phoneValue}
+              </a>
+              <p className="mt-3 text-center text-[13px] text-ink-3">{t.call.hours}</p>
             </div>
 
             <div className={CARD}>

@@ -38,6 +38,7 @@ export const contact: DeepWiden<ContactCopy> = {
     messageLabel: "Message",
     messagePlaceholder: "Tell us what you need. (General questions, IR meetings, partnerships)",
     submit: "Send message",
+    submitMail: "Send by email",
     privacyNote: "Sending this form means you accept our privacy policy",
     errorSend: "Sending failed. Please try again in a moment.",
     errorNetwork: "A network error occurred. Please try again in a moment.",
@@ -52,21 +53,26 @@ export const contact: DeepWiden<ContactCopy> = {
     success: {
       title: "Your message has been sent.",
       bodySent: "Someone from the team will be in touch shortly.",
-      bodyMail: "Press send in your mail app and the message reaches us.",
       thanks: "Thank you.",
-      recipient: "To:",
+    },
+    mailDraft: {
+      note: "This opens a draft in your mail app. Your message reaches us only after you send it from there.",
+      title: "Finish sending in your mail app.",
+      bodyBefore: "What you typed is still here. If no mail app opened, write to ",
+      bodyAfter: " instead.",
     },
   },
   ir: {
     title: "IR meetings and materials",
     body: "Investors and partners: ask for IR materials or a meeting and we will take it from there.",
     primary: "Request IR materials",
-    secondary: "Book an online meeting",
+    secondary: "Ask for an online meeting",
+    meetingDraft: "I would like an online meeting.\nPreferred time: \nTopic: ",
   },
-  chat: {
-    title: "Live chat",
-    body: "Need an answer quickly? Start a chat right now",
-    button: "Start a chat",
+  call: {
+    title: "Talk by phone",
+    body: "Need an answer quickly? Give us a call",
+    button: "Call us",
     hours: "Hours: weekdays 09:00 - 18:00 (KST)",
   },
   faq: {

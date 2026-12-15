@@ -46,4 +46,22 @@ describe("문의 사전", () => {
       "[GRANA] Inquiry from Jane Doe",
     );
   });
+
+  /**
+   * 메일 앱을 열기만 한 것은 접수가 아니다. 초안을 연 직후 "문의가
+   * 전송되었습니다!" 라고 말하고 입력한 글을 지우던 결함(2026-12-15)의 가드.
+   */
+  it("메일 초안 안내는 전송이 끝났다고 말하지 않는다", () => {
+    const koDraft = strings(ko.form.mailDraft).join(" ");
+    const enDraft = strings(en.form.mailDraft).join(" ");
+    expect(koDraft).not.toMatch(/전송되었|접수되었/);
+    expect(koDraft).toContain("직접 전송해야");
+    expect(enDraft).not.toMatch(/has been sent|received/i);
+  });
+
+  /** 채팅 상담 창구는 없다. 있는 것처럼 보이는 버튼이 다시 생기지 않게 한다. */
+  it("없는 채팅 상담을 안내하지 않는다", () => {
+    expect(strings(ko).filter((s) => /채팅/.test(s))).toEqual([]);
+    expect(strings(en).filter((s) => /\bchat\b/i.test(s))).toEqual([]);
+  });
 });

@@ -4,6 +4,7 @@ import { hasEnglish, localePath, stripLocale } from "../src/app/i18n/localePath"
 import type { Locale } from "../src/content/locales";
 import { CONTACT_EMAIL } from "../src/content/ko/contact";
 import { dictionaries } from "../src/content";
+import { GRANT_OPEN } from "../src/app/config/grantService";
 import { NAV_PATHS } from "../src/app/config/navPaths";
 
 type SeoConfig = {
@@ -36,8 +37,9 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
     },
     "/grant": {
       title: "기업 진단 | GRANA",
-      description:
-        "매장 이름과 지역, 업종으로 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 대신 신청하지는 않습니다.",
+      description: GRANT_OPEN
+        ? "매장 이름과 지역, 업종으로 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 대신 신청하지는 않습니다."
+        : "매장 조건으로 모집 중인 지원사업 공고를 골라 드리는 기업 진단을 준비하고 있습니다. 지금은 K-Startup에서 공고를 확인해 주세요.",
     },
     "/demo": {
       title: "데모 | GRANA",

@@ -1,7 +1,9 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
 import { PageHero, SHELL } from "@/app/components/page";
+import { LocaleLink } from "@/app/components/LocaleLink";
 import { APP_URLS } from "@/app/config/apps";
+import { GRANT_API_BASE, GRANT_OPEN } from "@/app/config/grantService";
 
 const INDUSTRIES = ["일반음식점", "휴게음식점", "제과점", "기타"] as const;
 const REGIONS = ["고양시", "은평구"] as const;
@@ -27,13 +29,6 @@ type Preview = {
   source: string;
 };
 
-function apiBase(): string | null {
-  const configured = (import.meta.env.VITE_WOORITEAM_API_URL || "").trim();
-  if (configured) return configured.replace(/\/$/, "");
-  if (import.meta.env.DEV) return "http://localhost:8000";
-  return null;
-}
-
 function openYear(tenure: TenureId) {
   const yearsAgo = TENURE.find((item) => item.id === tenure)?.yearsAgo ?? 0;
   return new Date().getFullYear() - yearsAgo;
@@ -56,7 +51,54 @@ function chipClass(on: boolean) {
     : "rounded-[10px] border border-line-2 bg-surface px-4 py-2 text-[15px] font-semibold text-ink";
 }
 
+/**
+ * 서버가 연결되지 않은 동안의 화면. 입력을 다 받은 뒤에 안 된다고 말하지
+ * 않도록, 양식을 아예 보여주지 않고 지금 공고를 볼 수 있는 곳을 알려준다.
+ */
+export function GrantClosed() {
+  return (
+    <div className="bg-ground">
+      <PageHero
+        eyebrow="기업 진단"
+        titleLine1="매장에 맞는 공고 찾기를"
+        titleLine2="준비하고 있습니다"
+        body="업종, 시·군·구, 업력, 직원 수로 모집 중인 지원사업 공고를 골라 드리는 기능입니다. 아직 열지 않아 매장 정보를 받지 않습니다."
+      />
+      <section aria-labelledby="grant-now-h" className="border-b border-line">
+        <div className={`${SHELL} py-[clamp(40px,6vw,72px)]`}>
+          <h2 id="grant-now-h" className="text-[clamp(23px,2.6vw,28px)] font-bold tracking-[-0.03em]">
+            지금 공고를 찾고 계신가요?
+          </h2>
+          <p className="mt-3 max-w-[34em] text-[16px] leading-[1.7] text-ink-2">
+            모집 중인 공고는 창업지원포털 K-Startup에서 바로 확인할 수 있습니다.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://www.k-startup.go.kr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 items-center justify-center rounded-[10px] bg-invert px-5 text-[15.5px] font-semibold text-white"
+            >
+              K-Startup에서 공고 보기
+            </a>
+            <LocaleLink
+              to="/contact"
+              className="flex h-12 items-center justify-center rounded-[10px] border border-line-2 px-5 text-[15.5px] font-semibold"
+            >
+              GRANA에 문의하기
+            </LocaleLink>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function GrantDiagnosis() {
+  return GRANT_OPEN ? <GrantForm /> : <GrantClosed />;
+}
+
+function GrantForm() {
   const [params] = useSearchParams();
   const src = useMemo(() => params.get("src") || "", [params]);
   const [step, setStep] = useState<"shop" | "result" | "alert">("shop");
@@ -89,7 +131,7 @@ export default function GrantDiagnosis() {
       setError("기타 업종은 공고에서 찾을 단어를 두 글자 이상 적어 주세요.");
       return;
     }
-    const base = apiBase();
+    const base = GRANT_API_BASE;
     if (!base) {
       setError("진단 서버 주소가 아직 연결되어 있지 않습니다.");
       return;
@@ -124,7 +166,7 @@ export default function GrantDiagnosis() {
       setError("앱으로 넘기려면 개인정보 수집·이용 동의가 필요합니다.");
       return;
     }
-    const base = apiBase();
+    const base = GRANT_API_BASE;
     if (!base) {
       setError("진단 서버 주소가 아직 연결되어 있지 않습니다.");
       return;
@@ -152,7 +194,7 @@ export default function GrantDiagnosis() {
   const saveAlert = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    const base = apiBase();
+    const base = GRANT_API_BASE;
     if (!base) {
       setError("진단 서버 주소가 아직 연결되어 있지 않습니다.");
       return;

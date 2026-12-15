@@ -5,6 +5,7 @@ import { home as enHome } from "../src/content/en/home";
 import { pricing as koPricing } from "../src/content/ko/pricing";
 import { common as koCommon } from "../src/content/ko/common";
 import { common as enCommon } from "../src/content/en/common";
+import { GRANT_OPEN } from "../src/app/config/grantService";
 
 /**
  * `dist/llms.txt` 생성기. [llmstxt.org](https://llmstxt.org) 관례를 따른다 —
@@ -78,7 +79,7 @@ ${pricingLines()}
 
 ## 링크
 
-${linkList(KO_LINKS)}
+${linkList(KO_LINKS.filter(([path]) => GRANT_OPEN || path !== "/grant"))}
 
 ## English summary
 

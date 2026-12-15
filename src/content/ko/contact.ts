@@ -61,6 +61,8 @@ export const contact = {
     messageLabel: "메시지",
     messagePlaceholder: "문의 내용을 적어주세요. (일반 문의, IR 미팅, 파트너십 등)",
     submit: "문의 보내기",
+    /** Formspree 미설정 — 버튼이 실제로 하는 일(메일 초안 열기)을 그대로 적는다. */
+    submitMail: "메일로 문의 보내기",
     privacyNote: "제출하시면 개인정보 처리방침에 동의하는 것으로 간주됩니다",
     /**
      * `handleSubmit` 이 `setSubmitError` 에 넣는 두 문구다. 전환 이전에는
@@ -93,24 +95,35 @@ export const contact = {
     },
     success: {
       title: "문의가 전송되었습니다!",
-      /** Formspree 가 설정된 환경 */
+      /** Formspree 가 설정된 환경에서만 쓴다 */
       bodySent: "빠른 시일 내에 담당자가 연락드리겠습니다.",
-      /** Formspree 미설정 — mailto 로 떨어지는 환경의 안내 문구 */
-      bodyMail: "메일 앱에서 전송 버튼을 눌러 주시면 문의가 접수됩니다.",
       thanks: "감사합니다.",
-      recipient: "수신:",
+    },
+    /**
+     * Formspree 미설정 — mailto 로 떨어지는 환경의 안내. 초안을 연 것은 접수가
+     * 아니므로 전송됐다고 말하지 않고, 입력한 글도 지우지 않는다
+     * (`DemoRequestForm` 과 같은 원칙).
+     */
+    mailDraft: {
+      note: "메일 앱에 문의 초안이 열립니다. 메일 앱에서 직접 전송해야 문의가 전달됩니다.",
+      title: "메일 앱에서 전송을 마쳐 주세요.",
+      bodyBefore: "입력한 내용은 그대로 남아 있습니다. 메일 앱이 열리지 않으면 ",
+      bodyAfter: " 주소로 직접 보내 주세요.",
     },
   },
   ir: {
     title: "IR 미팅 · 자료 요청",
     body: "투자자·파트너 IR 자료나 미팅이 필요하시면 문의해 주세요. 담당자가 안내드립니다.",
     primary: "IR 자료 요청하기",
-    secondary: "온라인 미팅 예약하기",
+    /** 예약 시스템이 없다 — 문의 양식에 미팅 요청 문구를 채워 주는 버튼이다. */
+    secondary: "온라인 미팅 요청하기",
+    meetingDraft: "온라인 미팅을 요청합니다.\n희망 일시: \n논의할 내용: ",
   },
-  chat: {
-    title: "실시간 채팅 상담",
-    body: "빠른 답변이 필요하신가요? 지금 바로 채팅으로 문의하세요",
-    button: "채팅 시작하기",
+  /** 채팅 상담 창구는 없어서, 이미 공개된 전화번호로 연결한다(2026-12-15). */
+  call: {
+    title: "전화 상담",
+    body: "빠른 답변이 필요하신가요? 전화로 문의하세요",
+    button: "전화하기",
     hours: "운영 시간: 평일 09:00 - 18:00 (KST)",
   },
   faq: {
