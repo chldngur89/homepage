@@ -11,10 +11,10 @@ export const common = {
     mark: "우리팀",
     /** 주 표기 옆에 작게 붙는 라틴 워드마크. 없으면 빈 문자열. */
     markLatin: "WOORITEAM",
-    tagline: "소상공인을 위한 AI 운영팀",
+    tagline: "사장님의 상품을 홍보물로 만드는 우리팀",
   },
   cta: {
-    primary: "우리팀 시작하기",
+    primary: "내 상품 홍보물 만들어보기",
     secondary: "어떻게 일하는지 보기",
     demo: "데모 보기",
   },
@@ -22,6 +22,7 @@ export const common = {
     solution: "솔루션",
     technology: "기술",
     pricing: "요금",
+    grant: "기업 진단",
     demo: "데모",
     apps: "Apps",
     about: "회사",

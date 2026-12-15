@@ -9,10 +9,10 @@ export const common: DeepWiden<CommonCopy> = {
     // 그대로 흉내 내면 "WooriTeam WOORITEAM" 이 되어 이름을 두 번 찍는다.
     // 빈 문자열이면 Layout 이 두 번째 조각을 그리지 않는다.
     markLatin: "",
-    tagline: "An AI operations team for small businesses",
+    tagline: "Product promotions for busy business owners",
   },
   cta: {
-    primary: "Start with WooriTeam",
+    primary: "Create my product promotion",
     secondary: "See how it works",
     demo: "See the demo",
   },
@@ -20,6 +20,7 @@ export const common: DeepWiden<CommonCopy> = {
     solution: "Solution",
     technology: "Technology",
     pricing: "Pricing",
+    grant: "Business check",
     demo: "Demo",
     apps: "Apps",
     about: "About",

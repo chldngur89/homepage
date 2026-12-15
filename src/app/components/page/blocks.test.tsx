@@ -130,7 +130,7 @@ describe("ClosingCta", () => {
   it("주 버튼은 제품 앱으로, 보조 버튼은 /demo 로 간다", () => {
     const html = renderClosingCta("ko");
 
-    expect(html).toContain(`<a href="${APP_URLS.cmo}" target="_blank" rel="noopener noreferrer"`);
+    expect(html).toContain(`<a href="/try"`);
     expect(html).toMatch(/<a [^>]*href="\/demo"/);
   });
 
@@ -208,11 +208,9 @@ function readProductCta(locale: Locale) {
 }
 
 describe("useProductCta", () => {
-  it("제품 앱으로 가는 새 탭 링크를 만든다", () => {
+  it("무료 체험으로 가는 같은 탭 링크를 만든다", () => {
     expect(readProductCta("ko")).toEqual({
-      href: APP_URLS.cmo,
-      target: "_blank",
-      rel: "noopener noreferrer",
+      href: "/try",
       hrefLang: undefined,
     });
   });

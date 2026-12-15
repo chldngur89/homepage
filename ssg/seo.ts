@@ -15,9 +15,9 @@ type SeoConfig = {
 const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
   ko: {
     "/": {
-      title: "WooriTeam – 소상공인을 위한 AI 운영팀 | 우리팀",
+      title: "내 상품 하나로 홍보 이미지와 게시글 만들기 | 우리팀",
       description:
-        "소상공인의 반복적인 홍보·판매 업무를 맡아 주는 AI 운영팀 구독 서비스, 우리팀. 사장님은 중요한 결정만, 나머지는 우리팀이 돕습니다.",
+        "팔 상품은 있지만 홍보할 시간이 부족한 사장님을 위한 우리팀. 상품명과 특징으로 홍보 이미지 1장과 게시글을 만들고 수정·저장해보세요. 기본 서식 체험은 가입 없이 무료입니다.",
     },
     "/solution": {
       title: "솔루션 | WooriTeam",
@@ -34,10 +34,24 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
       description:
         "입문형 월 29,000원, 주력형 월 299,000원, 확장형 별도 견적. 우리팀 AI 운영팀 요금제와 자주 묻는 질문을 확인하세요.",
     },
+    "/grant": {
+      title: "기업 진단 | WooriTeam",
+      description:
+        "매장 이름과 지역, 업종으로 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 대신 신청하지는 않습니다.",
+    },
     "/demo": {
       title: "데모 | WooriTeam",
       description:
         "업무 준비 → 사장님 승인 → 실행 관리 한 사이클이 어떻게 도는지 데모로 확인하세요.",
+    },
+    "/try": {
+      title: "무료 상품 홍보물 만들기 | 우리팀",
+      description: "상품 사진과 확인한 정보로 홍보 이미지와 게시글 한 세트를 만들고, 수정·확인 후 저장하세요. 가입·카드 등록 없는 기본 서식 체험입니다.",
+    },
+    "/first-use": {
+      title: "우리팀의 첫 제작 사례와 매장 시연 신청 | WooriTeam",
+      description:
+        "실제 우리팀 앱에서 상품 정보로 홍보 문구·이미지·10초 영상을 준비한 자체 테스트를 확인하고, 내 매장 자료로 시연을 신청하세요.",
     },
     "/apps": {
       title: "앱 | WooriTeam",
@@ -77,9 +91,9 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
   },
   en: {
     "/": {
-      title: "WooriTeam – An AI operations team for small businesses",
+      title: "Create an image and post for your product | WooriTeam",
       description:
-        "A subscription AI operations team that takes on the repetitive promotion and sales work of small business owners. You make the key decisions; WooriTeam handles the rest.",
+        "Create, edit and save a promotional image and post from your product details. A free basic template trial for busy business owners, with no sign-up or card required.",
     },
     "/solution": {
       title: "Solution | WooriTeam",

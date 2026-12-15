@@ -25,6 +25,7 @@ WooriTeam 랜딩·마케팅 사이트 저장소입니다.
 | `/technology` | 성장 파이프라인 |
 | `/pricing` | 요금제 |
 | `/demo` | 시뮬레이션 데모 |
+| `/first-use` | 실제 자체 제작 사례·내 매장 시연 신청 (한국어) |
 | `/apps` | 팀 구성·앱 목록 |
 | `/about` | 회사소개 |
 | `/contact` | 문의 |
@@ -33,7 +34,7 @@ WooriTeam 랜딩·마케팅 사이트 저장소입니다.
 
 영문판은 `/en/` 아래 7개 경로에 있습니다: `/en`, `/en/solution`, `/en/technology`,
 `/en/pricing`, `/en/about`, `/en/contact`, `/en/ir`.
-`/demo`, `/apps`, `/privacy`, `/terms` 는 한국어만 제공합니다.
+`/demo`, `/first-use`, `/apps`, `/privacy`, `/terms` 는 한국어만 제공합니다.
 
 ## 기술 스택
 
@@ -183,7 +184,7 @@ npm run build
 
 빌드 마지막에 `scripts/check-html.mjs`가 프리렌더 산출물을 검사합니다.
 
-**전환한 18개 경로** — `/`, `/solution`, `/pricing`, `/demo`, `/contact`,
+**검사하는 19개 경로** — `/`, `/solution`, `/pricing`, `/demo`, `/first-use`, `/contact`,
 `/en`, `/en/solution`, `/en/pricing`, `/en/contact`, `/technology`, `/about`,
 `/apps`, `/privacy`, `/terms`, `/en/technology`, `/en/about`, `/ir`, `/en/ir`:
 
@@ -195,7 +196,7 @@ npm run build
 경로 목록은 같은 파일의 `PAGES` 배열입니다. 페이지를 새 디자인으로 전환하면
 거기에 한 줄만 더하면 됩니다.
 
-**프리렌더된 모든 문서** — 위 18개 경로 + `404.html`(총 19개 문서). 이
+**프리렌더된 모든 문서** — 위 19개 경로 + `404.html`(총 20개 문서). 이
 검사는 전환 여부와 무관하게 모든 프리렌더 문서에 적용되도록 설계되어
 있습니다 — 계획 4 완료 시점 기준 전환 대상 페이지는 더 이상 없습니다:
 
@@ -259,5 +260,6 @@ HTTPS 비밀번호 로그인은 GitHub에서 지원하지 않습니다. SSH 키 
 
 ## 관련 문서
 
+- [첫 홍보 실험 브랜드·게시물·시연 운영안](./docs/marketing/first-campaign.md)
 - [새 컴퓨터 인수인계 / 다음 작업](./docs/NEW_COMPUTER_HANDOFF.md)
 - [남은 검증 및 운영 작업](./docs/REMAINING_PROOF_AND_TASKS.md)

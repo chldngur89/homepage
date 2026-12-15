@@ -34,7 +34,7 @@ export const pricing: DeepWiden<PricingCopy> = {
           "Runs after owner approval",
           "Task history",
         ],
-        cta: "Start with WooriTeam",
+        cta: "Create my product promotion",
       },
       {
         badge: "RECOMMENDED",
@@ -49,7 +49,7 @@ export const pricing: DeepWiden<PricingCopy> = {
           "Task history improves the next proposal",
           "Priority onboarding",
         ],
-        cta: "Start with WooriTeam",
+        cta: "Create my product promotion",
       },
       {
         badge: "",

@@ -162,6 +162,9 @@ export default function Demo() {
         <p className="mt-4 max-w-[34em] text-[16.5px] leading-[1.7] text-ink-2">
           {demo.simulate.subtitle}
         </p>
+        <LocaleLink to="/first-use?utm_source=website&utm_medium=internal&utm_campaign=wooriteam_first_use&utm_content=demo_page" className="mt-5 inline-flex min-h-11 items-center text-base font-semibold text-brand underline underline-offset-4">
+          실제 제작 사례 보고 내 매장 시연 신청하기
+        </LocaleLink>
 
         <div className="mt-10 rounded-[14px] border border-line-2 bg-surface p-[clamp(22px,3vw,34px)]">
           {!simOpen ? (

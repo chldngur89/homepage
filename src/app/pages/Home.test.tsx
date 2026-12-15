@@ -87,8 +87,8 @@ describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실
     }
   });
 
-  it("최소 9개의 aria-labelledby 섹션이 있다 (히어로 + 01~07 + CTA)", () => {
-    expect(labelledByIds.length).toBeGreaterThanOrEqual(9);
+  it("핵심 다섯 섹션의 접근성 제목이 있다", () => {
+    expect(labelledByIds.length).toBeGreaterThanOrEqual(5);
   });
 
   it.each(labelledByIds)(
@@ -99,8 +99,8 @@ describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실
     },
   );
 
-  it("Fix round 2 회귀 가드: voice-h(06 파일럿 피드백)는 h2 로 렌더링된다 (라벨 span 이 아니다)", () => {
-    const match = headings.find((h) => h.id === "voice-h");
+  it("무료 체험 사용 단계가 h2로 렌더링된다", () => {
+    const match = headings.find((h) => h.id === "steps-h");
     expect(match).toBeDefined();
     expect(match?.tag).toBe("h2");
   });

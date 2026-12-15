@@ -3,13 +3,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useCopy } from "@/app/i18n/useCopy";
 import { useLocale } from "@/app/i18n/LocaleContext";
 import {
-  foreignHreflang,
   hasEnglish,
   localePath,
   pathHreflang,
   stripLocale,
 } from "@/app/i18n/localePath";
-import { APP_HAS_ENGLISH, APP_URLS } from "@/app/config/apps";
+import { useProductCta } from "./page/useProductCta";
 import { NAV_PATHS } from "@/app/config/navPaths";
 import type { Locale } from "@/content/locales";
 
@@ -51,17 +50,7 @@ export function Layout() {
     hrefLang: pathHreflang(path, locale),
   }));
 
-  /**
-   * 헤더 CTA 는 사이트 안이 아니라 제품 앱으로 간다 — 나머지 여덟 페이지의
-   * 같은 라벨("우리팀과 같이 성장하기")이 향하는 곳과 같다. 사이트에서 구매
-   * 의도가 가장 높은 요소가 제품에 닿지 않으면 안 된다.
-   */
-  const productCta = {
-    href: APP_URLS.cmo,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    hrefLang: foreignHreflang(APP_HAS_ENGLISH, locale),
-  } as const;
+  const productCta = useProductCta();
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-ground text-ink">
@@ -172,6 +161,7 @@ export function Layout() {
                 <FooterLink path="/solution" locale={locale}>{copy.nav.solution}</FooterLink>
                 <FooterLink path="/technology" locale={locale}>{copy.nav.technology}</FooterLink>
                 <FooterLink path="/pricing" locale={locale}>{copy.nav.pricing}</FooterLink>
+                <FooterLink path="/grant" locale={locale}>{copy.nav.grant}</FooterLink>
                 <FooterLink path="/demo" locale={locale}>{copy.nav.demo}</FooterLink>
               </FooterGroup>
               <FooterGroup title={copy.footer.groups.company}>

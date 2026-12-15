@@ -17,6 +17,9 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Apps from "./pages/Apps";
 import NotFound from "./pages/NotFound";
+import GrantDiagnosis from "./pages/GrantDiagnosis";
+import FirstUse from "./pages/FirstUse";
+import TryProduct from "./pages/TryProduct";
 
 /** 레이아웃 안에 들어가는 페이지. path 는 한국어 기준 경로다. */
 const layoutPages = [
@@ -24,7 +27,10 @@ const layoutPages = [
   { path: "/solution", Component: Solution },
   { path: "/technology", Component: Technology },
   { path: "/pricing", Component: Pricing },
+  { path: "/grant", Component: GrantDiagnosis },
   { path: "/demo", Component: Demo },
+  { path: "/first-use", Component: FirstUse },
+  { path: "/try", Component: TryProduct },
   { path: "/apps", Component: Apps },
   { path: "/about", Component: About },
   { path: "/contact", Component: Contact },

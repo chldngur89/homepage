@@ -7,17 +7,18 @@ import Home from "./pages/Home";
 import Pricing from "./pages/Pricing";
 import IR from "./pages/IR";
 import Demo from "./pages/Demo";
+import FirstUse from "./pages/FirstUse";
 import NotFound from "./pages/NotFound";
 
 describe("prerenderRoutes", () => {
-  it("한국어 11개와 영어 7개, 합쳐서 18개다", () => {
-    expect(prerenderRoutes).toHaveLength(18);
+  it("한국어 14개와 영어 7개, 합쳐서 21개다", () => {
+    expect(prerenderRoutes).toHaveLength(21);
   });
 
   it("한국어 경로를 모두 포함한다", () => {
     for (const path of [
       "/", "/solution", "/technology", "/pricing", "/demo",
-      "/apps", "/about", "/contact", "/ir", "/privacy", "/terms",
+      "/apps", "/about", "/contact", "/ir", "/privacy", "/terms", "/first-use",
     ]) {
       expect(prerenderRoutes).toContain(path);
     }
@@ -33,7 +34,7 @@ describe("prerenderRoutes", () => {
   });
 
   it("영문판이 없는 경로의 /en 판을 만들지 않는다", () => {
-    for (const path of ["/en/demo", "/en/apps", "/en/privacy", "/en/terms"]) {
+    for (const path of ["/en/demo", "/en/apps", "/en/privacy", "/en/terms", "/en/first-use"]) {
       expect(prerenderRoutes).not.toContain(path);
     }
   });
@@ -76,6 +77,10 @@ function renderablesFor(pathname: string): unknown[] {
 }
 
 describe("appRoutes는 실제 URL을 올바른 컴포넌트로 해석한다", () => {
+  it("캠페인 링크의 추적 정보가 있어도 실제 사례 페이지로 연결된다", () => {
+    expect(renderablesFor("/first-use?utm_source=threads&utm_content=post_02")).toContain(FirstUse);
+    expect(renderablesFor("/en/first-use")).toContain(NotFound);
+  });
   it("/ 는 Home 으로 해석된다", () => {
     expect(renderablesFor("/")).toContain(Home);
   });

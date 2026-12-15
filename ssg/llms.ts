@@ -25,6 +25,7 @@ const KO_LINKS: readonly (readonly [path: string, label: string])[] = [
   ["/solution", koCommon.nav.solution],
   ["/technology", koCommon.nav.technology],
   ["/pricing", koCommon.nav.pricing],
+  ["/grant", koCommon.nav.grant],
   ["/demo", koCommon.nav.demo],
   ["/apps", koCommon.nav.apps],
   ["/about", koCommon.nav.about],
@@ -63,8 +64,8 @@ export function buildLlmsTxt(): string {
 
   // 히어로 3조각(body/bodyStrong/bodyAfter)은 <strong> 강조를 위해 나뉜
   // 문자열일 뿐, 이어 붙이면 원래 한 문장이다.
-  const koSummary = `${koHome.hero.body}${koHome.hero.bodyStrong}${koHome.hero.bodyAfter}`;
-  const enSummary = `${enHome.hero.body}${enHome.hero.bodyStrong}${enHome.hero.bodyAfter}`;
+  const koSummary = `${koHome.hero.body}`;
+  const enSummary = `${enHome.hero.body}`;
 
   return `# WooriTeam
 
