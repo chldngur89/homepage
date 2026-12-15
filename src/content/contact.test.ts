@@ -64,4 +64,13 @@ describe("문의 사전", () => {
     expect(strings(ko).filter((s) => /채팅/.test(s))).toEqual([]);
     expect(strings(en).filter((s) => /\bchat\b/i.test(s))).toEqual([]);
   });
+
+  /**
+   * 응답 시간은 실제로 잰 기록이 없어 뺐다(2026-12-15). 기록이 생기기 전에는
+   * 숫자로 약속하지 않는다. 전화 상담 운영 시간("09:00")은 해당하지 않는다.
+   */
+  it("근거 없는 응답 시간을 약속하지 않는다", () => {
+    expect(strings(ko).filter((s) => /응답 시간|\d+\s*시간/.test(s))).toEqual([]);
+    expect(strings(en).filter((s) => /response time|\d+\s*hours?/i.test(s))).toEqual([]);
+  });
 });

@@ -151,14 +151,6 @@ export const contact = {
     status: "미정",
     note: "오피스 위치 확정 시 연락드리겠습니다",
   },
-  response: {
-    label: "평균 응답 시간",
-    weekdayValue: "2시간",
-    weekdayNote: "영업일 기준",
-    weekendValue: "24시간",
-    weekendNote: "주말/공휴일",
-    body: "긴급한 문의는 전화로 연락주시면 더 빠르게 도와드릴 수 있습니다",
-  },
 } as const;
 
 export type ContactCopy = typeof contact;

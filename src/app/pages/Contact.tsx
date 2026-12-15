@@ -424,30 +424,6 @@ export default function Contact() {
           <p className="mt-3 text-[14.5px] leading-[1.7] text-ink-3">{t.office.note}</p>
         </div>
       </Section>
-
-      {/* 04 평균 응답 시간 */}
-      <Section id="response-h" tone="panel">
-        <SectionLabel index="04" as="h2" id="response-h">
-          {t.response.label}
-        </SectionLabel>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          <div className="rounded-[14px] border border-line-2 bg-surface p-[clamp(24px,3vw,34px)]">
-            <p className="text-[clamp(34px,4.2vw,46px)] font-bold leading-[1.05] tracking-[-0.035em]">
-              {t.response.weekdayValue}
-            </p>
-            <p className="mt-3 text-[14.5px] text-ink-3">{t.response.weekdayNote}</p>
-          </div>
-          <div className="rounded-[14px] border border-line-2 bg-surface p-[clamp(24px,3vw,34px)]">
-            <p className="text-[clamp(34px,4.2vw,46px)] font-bold leading-[1.05] tracking-[-0.035em]">
-              {t.response.weekendValue}
-            </p>
-            <p className="mt-3 text-[14.5px] text-ink-3">{t.response.weekendNote}</p>
-          </div>
-        </div>
-
-        <p className="mt-8 max-w-[34em] text-[16px] leading-[1.7] text-ink-2">{t.response.body}</p>
-      </Section>
     </div>
   );
 }

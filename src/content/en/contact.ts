@@ -95,12 +95,4 @@ export const contact: DeepWiden<ContactCopy> = {
     status: "To be announced",
     note: "We will get in touch once the office location is settled",
   },
-  response: {
-    label: "AVERAGE RESPONSE TIME",
-    weekdayValue: "2 hours",
-    weekdayNote: "On business days",
-    weekendValue: "24 hours",
-    weekendNote: "Weekends and holidays",
-    body: "For anything urgent, a phone call gets you help faster",
-  },
 };
