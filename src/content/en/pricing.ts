@@ -76,7 +76,7 @@ export const pricing: DeepWiden<PricingCopy> = {
       },
       {
         q: "Does anything get posted without my approval?",
-        a: "No. Work WooriTeam prepares runs only after you review and approve it. You can also edit or hold it, and that history feeds the next proposal.",
+        a: "No. Work GRANA prepares runs only after you review and approve it. You can also edit or hold it, and that history feeds the next proposal.",
       },
       {
         q: "What kind of business is it for?",

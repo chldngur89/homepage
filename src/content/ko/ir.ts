@@ -208,9 +208,9 @@ export const ir: IrContent = {
   },
   hero: {
     badge: "Investor Overview",
-    title: "사장님은 결정하고,\n우리팀은 실행합니다.",
+    title: "사장님은 결정하고,\nGRANA는 실행합니다.",
     description:
-      "WooriTeam은 소상공인의 반복적인 홍보·판매 업무를 맡아 주는 AI 운영팀 구독 서비스입니다. 매장·상품 정보로 업무를 준비하고, 사장님 승인 후 실행하며, 업무 이력을 쌓아 다음 제안을 개선합니다.",
+      "GRANA는 소상공인의 반복적인 홍보·판매 업무를 맡아 주는 AI 운영팀 구독 서비스입니다. 매장·상품 정보로 업무를 준비하고, 사장님 승인 후 실행하며, 업무 이력을 쌓아 다음 제안을 개선합니다.",
     note:
       "투자자 공유용 핵심 요약입니다. 지원사업·일정·지표는 진행, 예정, 목표, 내부 추정 기준으로 구분해 표기했습니다.",
     workflow: [
@@ -259,7 +259,7 @@ export const ir: IrContent = {
       "요리는 잘하지만, 홍보·손님 모으기·고객 응대까지 모두 사장님 몫입니다. 요리 외의 업무가 쌓일수록 본업에 집중하기 어려워집니다.",
     paragraphs: [
       "기업은 고객과 매출 정보를 시스템으로 관리하고 전문 인력이 업무를 나눕니다. 동네 가게는 사장님 혼자 상품을 팔고, 홍보하고, 고객 문의까지 챙깁니다.",
-      "대화형 AI는 초안을 주지만, 무엇을 언제 어디에 올릴지·지난번에 무엇을 했는지는 다시 사장님이 챙겨야 합니다. WooriTeam은 그 운영 공백을 AI 운영팀으로 채웁니다.",
+      "대화형 AI는 초안을 주지만, 무엇을 언제 어디에 올릴지·지난번에 무엇을 했는지는 다시 사장님이 챙겨야 합니다. GRANA는 그 운영 공백을 AI 운영팀으로 채웁니다.",
     ],
     points: [
       {
@@ -329,7 +329,7 @@ export const ir: IrContent = {
     },
   },
   solution: {
-    title: "소상공인을 위한 AI 운영팀, WooriTeam",
+    title: "소상공인을 위한 AI 운영팀, GRANA",
     description:
       "텍스트·이미지를 만드는 도구가 아니라, 매장 정보에서 출발해 업무 준비·승인·실행·이력 축적까지 잇는 운영 구조입니다. 연구·특허 기반의 기술로 신뢰도를 확보합니다.",
     pipeline: [
@@ -370,7 +370,7 @@ export const ir: IrContent = {
     ],
   },
   advantage: {
-    title: "기존 도구는 초안까지, WooriTeam은 운영까지.",
+    title: "기존 도구는 초안까지, GRANA는 운영까지.",
     description:
       "투자 포인트는 더 많은 생성 기능이 아니라, 사장님이 혼자 챙기던 운영 흐름을 팀으로 맡긴다는 점입니다.",
     chart: [
@@ -406,7 +406,7 @@ export const ir: IrContent = {
       },
     ],
     chartLegend: {
-      wooriteam: "WooriTeam",
+      wooriteam: "GRANA",
       aiTool: "단일 AI 툴",
       designTool: "디자인 템플릿 툴",
     },
@@ -415,7 +415,7 @@ export const ir: IrContent = {
     points: [
       {
         title: "프롬프트가 필요 없음",
-        body: "사장님이 무엇을 물어볼지 고민하지 않아도 우리팀이 먼저 업무를 준비합니다.",
+        body: "사장님이 무엇을 물어볼지 고민하지 않아도 GRANA가 먼저 업무를 준비합니다.",
       },
       {
         title: "승인·실행·기록",
@@ -519,7 +519,7 @@ export const ir: IrContent = {
       "투자, 파트너십, 미디어 문의는 메일 또는 문의 페이지로 연결해 주시면 대응 범위를 정리해 회신드립니다.",
     primaryLabel: "IR 자료 요청하기",
     secondaryLabel: "문의·미팅 요청하기",
-    emailSubject: "[WooriTeam] IR 자료 요청",
+    emailSubject: "[GRANA] IR 자료 요청",
     disclosure:
       "본 페이지의 지원사업, 일정, 목표 지표는 확정 공시가 아니라 진행, 예정, 목표, 내부 추정 기준의 투자자 공유용 요약입니다.",
   },

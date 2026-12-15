@@ -62,12 +62,11 @@ export function buildLlmsTxt(): string {
   const koHomeSeo = getSeoForPath("/");
   const enHomeSeo = getSeoForPath("/en");
 
-  // 히어로 3조각(body/bodyStrong/bodyAfter)은 <strong> 강조를 위해 나뉜
-  // 문자열일 뿐, 이어 붙이면 원래 한 문장이다.
-  const koSummary = `${koHome.hero.body}`;
-  const enSummary = `${enHome.hero.body}`;
+  // 히어로 설명 두 줄은 화면에서 줄을 나누려고 나뉜 문자열일 뿐, 이어 붙이면 한 문단이다.
+  const koSummary = `${koHome.hero.bodyLine1} ${koHome.hero.bodyLine2}`;
+  const enSummary = `${enHome.hero.bodyLine1} ${enHome.hero.bodyLine2}`;
 
-  return `# WooriTeam
+  return `# GRANA
 
 > ${koHomeSeo.description}
 

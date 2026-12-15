@@ -12,6 +12,7 @@ import { CONTACT_EMAIL } from "@/content/ko/contact";
 import { useCopy } from "@/app/i18n/useCopy";
 import { IrShell } from "@/app/components/ir/IrShell";
 import { LocaleLink } from "@/app/components/LocaleLink";
+import { GRANA_MASCOT } from "@/app/components/grana/assets";
 
 /**
  * 본문(article) 7개 섹션이 모두 밝은 디자인이다(Task 4·5). 여기서 바꾼
@@ -24,16 +25,10 @@ import { LocaleLink } from "@/app/components/LocaleLink";
 const contactEmail = CONTACT_EMAIL;
 
 /**
- * 375px 에서 4개가 서로 겹친다(실측 — Task 4 보충 3). md 미만에서는
- * absolute 를 아예 걸지 않고 2열 그리드로 흐름 배치하고, md 이상에서만
- * 이 궤도 배치를 적용한다 — 그래서 위치 유틸리티에 전부 `md:` 를 붙였다.
+ * 업무 흐름 카드 네 장은 2×2 격자로 흐르게 둔다. 예전에는 카드와 가운데 큰
+ * 글자를 각각 absolute 로 띄워서, 글자가 카드 문장 위에 겹쳤다(데스크톱 전
+ * 폭, 한·영 모두). 격자는 문장이 길어지면 행이 늘어날 뿐 겹치지 않는다.
  */
-const heroWorkflowLayout = [
-  "md:left-[5%] md:top-[8%] max-w-[12rem] text-left",
-  "md:right-[1%] md:top-[18%] max-w-[12.5rem] text-right",
-  "md:left-[6%] md:bottom-[36%] max-w-[12.5rem] text-left",
-  "md:right-[2%] md:bottom-[38%] max-w-[12.5rem] text-right",
-] as const;
 
 /**
  * 밝은 디자인에서는 원래(다크) 배지의 배색을 반전한다 — 옅은 색 배경 +
@@ -46,7 +41,7 @@ const heroWorkflowLayout = [
  * 3:1 기준만 넘으면 된다.
  *
  * `--color-chart-4` 는 네 톤 중 가장 어둡고, `IRCharts.tsx` 가 그 진하기를
- * "가장 두드러져야 하는 시리즈"(wooriteam·mrr)에 의도적으로 배정해 뒀다.
+ * "가장 두드러져야 하는 시리즈"(GRANA·mrr)에 의도적으로 배정해 뒀다.
  * 예전 배정(열거 순서 그대로 estimate→1, goal→2, planned→3, under_review→4)
  * 은 그 서열을 뒤집었다 — 넷 중 **가장 불확실한** `under_review`("검토
  * 중")가 가장 진한 색을 가져갔다. 채도가 낮을 때는 안 보이던 문제지만,
@@ -74,7 +69,7 @@ function StatusPill({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.18em] ${toneStyles[tone]}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] font-medium ${toneStyles[tone]}`}
     >
       {children}
     </span>
@@ -212,58 +207,44 @@ export default function IR() {
               </div>
 
               <div className="relative z-10">
-                {/*
-                  md 미만에서는 흐름 배치(캡션 → 2열 카드 그리드 → 시그널
-                  그리드), md 이상에서만 궤도(links absolute) 배치 — 보충 3.
-                  링과 중앙 텍스트 스택은 궤도가 있을 때만 의미가 있는
-                  장식이라 md 미만에서는 아예 숨긴다(카드 제목에 이미 같은
-                  단어가 있어 정보 손실은 없다). 캡션 문구만 모바일 전용
-                  줄로 한 번 더 보여준다.
-                */}
-                <div className="relative mx-auto max-w-[35rem] md:min-h-[40rem]">
-                  <div className="hidden md:block">
-                    <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
-                    <div className="absolute left-1/2 top-1/2 h-[21rem] w-[21rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
-                    <div className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
+                <div className="mx-auto max-w-[35rem]">
+                  <div className="relative">
+                    {/* 고리와 마스코트는 장식이다. 두 행 사이의 빈 띠(md:gap-y-40)에만 선다. */}
+                    <div aria-hidden="true" className="hidden md:block">
+                      <div className="absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
+                      <div className="absolute left-1/2 top-1/2 h-[19rem] w-[19rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" />
+                      <img
+                        src={GRANA_MASCOT}
+                        alt=""
+                        width={484}
+                        height={544}
+                        className="absolute left-1/2 top-1/2 h-auto w-[104px] -translate-x-1/2 -translate-y-1/2"
+                      />
+                    </div>
+
+                    <ol className="relative grid auto-rows-fr grid-cols-2 gap-3 md:gap-x-10 md:gap-y-40">
+                      {irContent.hero.workflow.map((step, index) => (
+                        <li
+                          key={step.title}
+                          className="rounded-3xl border border-line bg-surface px-5 py-4"
+                        >
+                          <p className="text-[17px] font-semibold tracking-[-0.02em] text-ink">
+                            <span className="mr-2 text-[13px] font-semibold tracking-normal text-brand">
+                              {index + 1}
+                            </span>
+                            {step.title}
+                          </p>
+                          <p className="mt-2 text-sm leading-6 text-ink-2">{step.body}</p>
+                        </li>
+                      ))}
+                    </ol>
                   </div>
 
-                  <p className="text-center text-[11px] font-medium uppercase tracking-[0.38em] text-brand md:hidden">
+                  <p className="mt-6 text-center text-sm font-medium leading-6 text-brand">
                     {irContent.hero.workflowCaption}
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-3 md:mt-0 md:contents">
-                    {irContent.hero.workflow.map((step, index) => (
-                      <div
-                        key={step.title}
-                        className={`rounded-3xl border border-line bg-surface px-5 py-4 md:absolute ${heroWorkflowLayout[index]}`}
-                      >
-                        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-brand">
-                          {step.title}
-                        </p>
-                        <p className="mt-3 text-sm leading-6 text-ink-2">{step.body}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="hidden md:absolute md:inset-x-0 md:top-[16%] md:flex md:justify-center">
-                    <div className="text-center">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.38em] text-brand">
-                        {irContent.hero.workflowCaption}
-                      </p>
-                      {/* 가운데 큰 글자는 워크플로 단계 이름을 그대로 쓴다 — 예전에는
-                          Propose/Approve/Execute/Grow 가 코드에 박혀 있어 사전과 어긋났다. */}
-                      {irContent.hero.workflow.map((step, index) => (
-                        <p
-                          key={step.title}
-                          className={`${index === 0 ? "mt-4" : "mt-2"} text-4xl font-semibold leading-none text-ink md:text-[3.2rem]`}
-                        >
-                          {step.title}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:border-t md:px-4 md:pb-5 md:pt-6">
+                  <div className="mt-6 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
                     {irContent.hero.signals.map((signal) => (
                       <div key={signal.label} className="rounded-2xl bg-surface px-4 py-3">
                         <div className="flex items-start justify-between gap-3">
@@ -335,16 +316,18 @@ export default function IR() {
                         </div>
                       )}
 
-                      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-[52px] flex flex-col items-center justify-center">
                         <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-ink-3">
                           Manual
                         </p>
-                        <p className="mt-3 text-5xl font-semibold text-ink">{manualShare}%</p>
-                        <p className="mt-3 max-w-[11rem] text-center text-sm leading-6 text-ink-2">
-                          {irContent.executionGap.chartCaption}
-                        </p>
+                        <p className="mt-2 text-5xl font-semibold text-ink">{manualShare}%</p>
                       </div>
                     </div>
+
+                    {/* 도넛 구멍(지름 176px)에 들어가지 않는 문장이라 고리 밖에 둔다. */}
+                    <p className="relative mt-4 text-center text-sm leading-6 text-ink-2">
+                      {irContent.executionGap.chartCaption}
+                    </p>
 
                     <p className="relative mt-8 text-sm leading-7 text-ink-2">
                       {irContent.executionGap.chartFootnote}

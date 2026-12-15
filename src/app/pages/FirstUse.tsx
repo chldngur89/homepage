@@ -11,12 +11,12 @@ export default function FirstUse() {
       <section aria-labelledby="first-use-title" className="border-b border-line">
         <div className={`${SHELL} grid items-center gap-12 py-[clamp(48px,6vw,88px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-20`}>
           <div>
-            <p className={eyebrow}>우리팀의 첫 홍보 실험</p>
+            <p className={eyebrow}>GRANA의 첫 홍보 실험</p>
             <h1 id="first-use-title" className="mt-6 text-[clamp(36px,4.8vw,58px)] font-bold leading-[1.2] tracking-[-0.045em]">
               상품 정보에서<br />게시 전 미리보기까지.
             </h1>
             <p className="mt-7 max-w-[31em] text-lg leading-[1.8] text-ink-2">
-              우리팀이 만든 결과로 우리팀을 소개합니다. 실제 앱에 감귤 상품 정보를 넣고,
+              GRANA가 만든 결과로 GRANA를 소개합니다. 실제 앱에 감귤 상품 정보를 넣고,
               홍보 문구·이미지·10초 영상을 준비한 과정을 확인해 보세요.
             </p>
             <a href="#demo-request" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
@@ -24,7 +24,7 @@ export default function FirstUse() {
             </a>
             <p className="mt-4 text-sm leading-[1.7] text-ink-3">카페·디저트 매장을 비롯해, 꾸준히 홍보할 상품이 있는 사장님과 함께합니다.</p>
             <div className="mt-9 border-t border-line pt-5 text-sm leading-[1.8] text-ink-2">
-              <p className="font-semibold text-ink">우리팀 자체 제작 테스트</p>
+              <p className="font-semibold text-ink">GRANA 자체 제작 테스트</p>
               <p>아래 브랜드·상품·가격은 테스트 입력값입니다. 실제 고객의 판매나 매출 성과를 소개하는 사례는 아닙니다.</p>
             </div>
           </div>
@@ -33,7 +33,7 @@ export default function FirstUse() {
               <video
                 className="aspect-[9/16] w-full rounded-[14px] bg-invert object-contain"
                 controls muted playsInline preload="metadata"
-                aria-label="우리팀 앱에서 만든 감귤 홍보 영상"
+                aria-label="GRANA 앱에서 만든 감귤 홍보 영상"
                 aria-describedby="first-use-video-description"
               >
                 <source src={campaign.assets.video} type="video/mp4" />
@@ -81,7 +81,7 @@ export default function FirstUse() {
         </p>
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-12">
           <figure>
-            <img src={campaign.assets.image} alt="제주 감귤과 가족을 함께 표현한 우리팀의 AI 생성 광고 이미지" width={1376} height={768} loading="lazy" className="h-auto w-full rounded-[14px] border border-line-2" />
+            <img src={campaign.assets.image} alt="제주 감귤과 가족을 함께 표현한 GRANA의 AI 생성 광고 이미지" width={1376} height={768} loading="lazy" className="h-auto w-full rounded-[14px] border border-line-2" />
             <figcaption className="mt-4 text-sm leading-[1.7] text-ink-3">생성 이미지 1장 · 감귤과 가족 장면은 AI가 만든 광고 표현입니다.</figcaption>
             <div className="mt-8 rounded-[14px] border border-line bg-surface p-6">
               <h3 className="text-lg font-semibold">이번에 확인한 범위</h3>
@@ -96,7 +96,7 @@ export default function FirstUse() {
           </figure>
           <figure className="mx-auto w-full max-w-[280px]">
             <a href={campaign.assets.appPreview} target="_blank" rel="noopener noreferrer" aria-label="실제 앱 미리보기 화면 크게 보기">
-              <img src={campaign.assets.appPreview} alt="우리팀 앱 안에서 감귤 홍보 제목과 문구, 10초 영상을 확인하는 실제 네이버 미리보기 화면" width={419} height={859} loading="lazy" className="h-auto w-full rounded-[14px] border border-line bg-surface shadow-sm" />
+              <img src={campaign.assets.appPreview} alt="GRANA 앱 안에서 감귤 홍보 제목과 문구, 10초 영상을 확인하는 실제 네이버 미리보기 화면" width={419} height={859} loading="lazy" className="h-auto w-full rounded-[14px] border border-line bg-surface shadow-sm" />
             </a>
             <figcaption className="mt-4 text-sm leading-[1.7] text-ink-3">실제 앱 화면 · 이미지를 누르면 크게 볼 수 있습니다. 네이버에 게시된 화면은 아닙니다.</figcaption>
           </figure>

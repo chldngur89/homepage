@@ -1,66 +1,55 @@
 <meta charset="utf-8" />
 <style>
-  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  @import url("https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css");
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
     width: 1200px; height: 630px; overflow: hidden;
-    background: #F7F7F4;
-    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    background: #F6F1EC;
+    font-family: "Wanted Sans Variable", "Wanted Sans", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
     -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
   }
 
-  .card {
-    width: 1200px; height: 630px;
-    padding: 78px 88px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    position: relative;
-  }
+  .card { position: relative; width: 1200px; height: 630px; padding: 64px 80px 60px; }
 
-  /* 브랜드 강조선 — 사이트가 강조를 색이 아니라 선 두께로 주는 것과 같은 규칙 */
-  .rule { position: absolute; left: 0; top: 0; width: 100%; height: 8px; background: #4F6B5B; }
+  /* 로고는 공식 워드마크 PNG 원본이다. 글자로 다시 쓰지 않는다. */
+  .mark { display: block; height: 52px; width: auto; margin-left: -4px; }
 
-  .lockup { display: flex; align-items: baseline; gap: 12px; }
-  .mark { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: #161616; }
-  .latin { font-size: 16px; font-weight: 600; letter-spacing: 0.14em; color: #6C6C66; }
+  .eyebrow { margin-top: 74px; font-size: 25px; font-weight: 650; color: #A3122F; letter-spacing: -0.01em; }
 
   h1 {
-    font-size: 96px; font-weight: 700; line-height: 1.1;
-    letter-spacing: -0.04em; color: #161616;
+    margin-top: 16px;
+    font-size: 100px; font-weight: 750; line-height: 1.12;
+    letter-spacing: -0.045em; color: #2A1A1D;
   }
 
-  /* 줄바꿈은 <br> 로 직접 정한다 — 폭에 맡기면 마지막 줄에 "다." 한 조각만
-     떨어지는 고아 줄이 생긴다. */
-  .body { margin-top: 30px; font-size: 27px; line-height: 1.55; color: #5E5E59; }
-  .body strong { color: #161616; font-weight: 600; }
+  /* 줄바꿈은 <br> 로 직접 정한다. 폭에 맡기면 한 조각만 떨어지는 줄이 생긴다. */
+  .body { margin-top: 28px; font-size: 27px; line-height: 1.55; color: #4A3A3E; letter-spacing: -0.015em; }
 
-  .foot {
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 1px solid #DEDED8; padding-top: 26px;
+  /* 마스코트와 씨앗은 공식 PNG 원본이다(public/grana/). */
+  .art { position: absolute; }
+  .m { right: 92px; bottom: 66px; width: 356px; }
+  .s1 { right: 440px; top: 92px; width: 74px; }
+  .s2 { right: 56px; top: 50px; width: 84px; }
+  .shadow {
+    position: absolute; right: 118px; bottom: 48px; width: 304px; height: 34px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(90, 20, 32, .30), rgba(90, 20, 32, 0));
   }
-  .tag { font-size: 20px; color: #6C6C66; letter-spacing: -0.01em; }
-  .flow { font-size: 19px; font-weight: 600; color: #4F6B5B; letter-spacing: 0.01em; }
 </style>
 
 <div class="card">
-  <div class="rule"></div>
+  <img class="mark" src="../../public/grana/wordmark.png" alt="GRANA" />
+  <p class="eyebrow">소상공인을 위한 AI 운영팀</p>
+  <h1>사장님은<br />OK만 누르세요.</h1>
+  <p class="body">
+    가게 기록에서 이번 주 할 일을 찾아 먼저 준비합니다.<br />
+    확인하지 않은 것은 아무것도 내보내지 않습니다.
+  </p>
 
-  <div class="lockup">
-    <span class="mark">우리팀</span>
-    <span class="latin">WOORITEAM</span>
-  </div>
-
-  <div>
-    <h1>창업자의<br />첫 번째 팀</h1>
-    <p class="body">
-      전담 마케터 없이 성장 업무를 직접 챙기고 있다면.<br />
-      회사의 상황을 이해하고 <strong>같이 해내는 첫 번째 팀원</strong>입니다.
-    </p>
-  </div>
-
-  <div class="foot">
-    <span class="tag">전담 마케터 없는 1~10인 초기 창업 팀을 위한</span>
-    <span class="flow">제안 → 승인 → 실행 → 반복 성장</span>
-  </div>
+  <img class="art s1" src="../../public/grana/seed_pink_base.png" alt="" />
+  <img class="art s2" src="../../public/grana/seed_red_happy.png" alt="" />
+  <span class="shadow"></span>
+  <img class="art m" src="../../public/grana/mascot.png" alt="" />
 </div>

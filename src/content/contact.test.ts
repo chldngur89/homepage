@@ -33,7 +33,7 @@ describe("문의 사전", () => {
   it("한국어 메일 초안이 전환 이전 리터럴과 문자 단위로 같다", () => {
     const mail = ko.form.mail;
 
-    expect(`${mail.subjectBefore}홍길동${mail.subjectAfter}`).toBe("[WooriTeam 문의] 홍길동님 문의");
+    expect(`${mail.subjectBefore}홍길동${mail.subjectAfter}`).toBe("[GRANA 문의] 홍길동님 문의");
 
     expect(
       `${mail.nameLabel} 홍길동\n${mail.emailLabel} hong@example.com\n\n${mail.messageLabel}\n본문`,
@@ -43,7 +43,7 @@ describe("문의 사전", () => {
   it("영문 메일 초안에는 이름이 제목 끝에 온다", () => {
     const mail = en.form.mail;
     expect(`${mail.subjectBefore}Jane Doe${mail.subjectAfter}`).toBe(
-      "[WooriTeam] Inquiry from Jane Doe",
+      "[GRANA] Inquiry from Jane Doe",
     );
   });
 });

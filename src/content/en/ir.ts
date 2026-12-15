@@ -54,9 +54,9 @@ export const ir: IrContent = {
   },
   hero: {
     badge: "Investor Overview",
-    title: "The owner decides,\nWooriTeam executes.",
+    title: "The owner decides,\nGRANA executes.",
     description:
-      "WooriTeam is a subscription AI operations team that takes on the repetitive promotion and sales work of small business owners. It prepares work from store and product data, executes after the owner approves, and improves the next proposal from accumulated task history.",
+      "GRANA is a subscription AI operations team that takes on the repetitive promotion and sales work of small business owners. It prepares work from store and product data, executes after the owner approves, and improves the next proposal from accumulated task history.",
     note:
       "A summary for investors. Programs, timelines and metrics are labelled as in progress, planned, target or internal estimate.",
     workflow: [
@@ -93,7 +93,7 @@ export const ir: IrContent = {
       "They're great at the craft, but promotion, finding customers and customer service are all on them. The more non-core work piles up, the harder it is to focus on the business.",
     paragraphs: [
       "Companies manage customers and sales in systems, with specialists splitting the work. A local shop owner sells, promotes and answers customers alone.",
-      "Chat AI gives a draft, but deciding what to post where and when — and remembering what was done last time — is still on the owner. WooriTeam fills that operations gap with an AI operations team.",
+      "Chat AI gives a draft, but deciding what to post where and when — and remembering what was done last time — is still on the owner. GRANA fills that operations gap with an AI operations team.",
     ],
     points: [
       { title: "Promotion and marketing", body: "Managing social, delivery apps and reviews, rewriting the same post every day." },
@@ -146,7 +146,7 @@ export const ir: IrContent = {
     },
   },
   solution: {
-    title: "WooriTeam, an AI operations team for small businesses",
+    title: "GRANA, an AI operations team for small businesses",
     description:
       "Not a text or image generator, but an operations structure that starts from store data and runs through prep, approval, execution and accumulated history — backed by research and patents.",
     pipeline: [
@@ -172,7 +172,7 @@ export const ir: IrContent = {
     ],
   },
   advantage: {
-    title: "Existing tools stop at drafts. WooriTeam runs the operations.",
+    title: "Existing tools stop at drafts. GRANA runs the operations.",
     description:
       "The investment case isn't more generation features — it's handing the operations flow owners used to carry alone to a team.",
     chart: [
@@ -183,14 +183,14 @@ export const ir: IrContent = {
       { subject: "History-based improvement", wooriteam: 88, aiTool: 25, designTool: 10 },
     ],
     chartLegend: {
-      wooriteam: "WooriTeam",
+      wooriteam: "GRANA",
       aiTool: "Single AI tool",
       designTool: "Design template tool",
     },
     chartNote:
       "Qualitative scores to help compare by capability. The point is less the generation itself than how much of the post-generation operations gap is closed.",
     points: [
-      { title: "No prompts needed", body: "Owners don't have to figure out what to ask — WooriTeam prepares the work first." },
+      { title: "No prompts needed", body: "Owners don't have to figure out what to ask — GRANA prepares the work first." },
       { title: "Approve, execute, record", body: "It doesn't stop at a draft; it carries through to approval, execution and results." },
       { title: "A team, no AI skills required", body: "The 'AI operations team' concept lowers the barrier compared with a complex tool chain." },
     ],
@@ -272,7 +272,7 @@ export const ir: IrContent = {
       "For investment, partnership or media inquiries, email us or use the contact page and we'll reply with what we can share.",
     primaryLabel: "Request IR material",
     secondaryLabel: "Contact / book a meeting",
-    emailSubject: "[WooriTeam] IR material request",
+    emailSubject: "[GRANA] IR material request",
     disclosure:
       "Programs, timelines and target metrics on this page are not confirmed disclosures; they are an investor summary labelled as in progress, planned, target or internal estimate.",
   },

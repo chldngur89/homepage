@@ -2,18 +2,19 @@
 
 :root {
   /* 브랜드 토큰 — 값의 원본. src/styles/tokens.ts 와 동기화할 것 */
-  --ground: #f7f7f4;
+  /* GRANA 브랜드(2026-12-15 시안 v2): 아이보리 바탕, 짙은 석류색 글자, 브랜드 레드 */
+  --ground: #f6f1ec;
   --surface: #ffffff;
-  --panel: #f0f0ec;
-  --ink: #161616;
-  --ink-2: #5e5e59;
-  --ink-3: #6c6c66;
-  --line: #deded8;
-  --line-2: #e4e4df;
-  --brand: #4f6b5b;
-  --invert: #111111;
-  --invert-ink-2: #b9b9b3;
-  --invert-line: #3a3a38;
+  --panel: #f1e7df;
+  --ink: #2a1a1d;
+  --ink-2: #4a3a3e;
+  --ink-3: #6b5a5e;
+  --line: #e6ddd5;
+  --line-2: #ede5de;
+  --brand: #a3122f;
+  --invert: #2a1a1d;
+  --invert-ink-2: #cdbfc2;
+  --invert-line: #4d3a3f;
 }
 
 /* shadcn 토큰을 브랜드 토큰 위에 재매핑한다.
@@ -49,7 +50,7 @@
   --chart-1: #ae793c;
   --chart-2: #954e41;
   --chart-3: #35445e;
-  --chart-4: #13261c;
+  --chart-4: #420c18;
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);

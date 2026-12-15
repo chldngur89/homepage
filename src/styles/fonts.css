@@ -1,9 +1,9 @@
-/* Pretendard 동적 서브셋 — 페이지에 실제로 쓰인 글자만 내려받는다.
-   한글 가변 폰트 전체는 1MB 를 넘으므로 자체 호스팅보다 유리하다. */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* Wanted Sans 가변 서체(SIL OFL 1.1) — GRANA 시안 v2 에서 고른 서체. 글자 범위별로
+   나뉜 파일이라 페이지에 실제로 쓰인 글자 묶음만 내려받는다. */
+@import url("https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css");
 
 :root {
-  --font-kr: "Pretendard Variable", Pretendard, system-ui, -apple-system,
+  --font-kr: "Wanted Sans Variable", "Wanted Sans", system-ui, -apple-system,
     "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 

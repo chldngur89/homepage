@@ -8,7 +8,8 @@ import {
   pathHreflang,
   stripLocale,
 } from "@/app/i18n/localePath";
-import { useProductCta } from "./page/useProductCta";
+import { LocaleLink } from "./LocaleLink";
+import { GRANA_WORDMARK } from "./grana/assets";
 import { NAV_PATHS } from "@/app/config/navPaths";
 import type { Locale } from "@/content/locales";
 
@@ -35,8 +36,9 @@ export function Layout() {
   const locale = useLocale();
   const copy = useCopy().common;
 
+  // 스크롤 위치는 ScrollRoot 하나가 정한다. 여기서 또 맨 위로 올리면
+  // /first-use#demo-request 로 바로 들어온 방문자가 양식이 아니라 첫 화면에 선다.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
     setMenuOpen(false);
   }, [location.pathname]);
 
@@ -50,67 +52,75 @@ export function Layout() {
     hrefLang: pathHreflang(path, locale),
   }));
 
-  const productCta = useProductCta();
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-ground text-ink">
-      <header className="sticky top-0 z-50 border-b border-line bg-ground/[.92] backdrop-blur-[8px] backdrop-saturate-[1.2]">
-        <div className="mx-auto flex h-[70px] max-w-[1180px] items-center justify-between gap-6 px-[clamp(20px,4vw,40px)]">
-          <Link to={to("/")} aria-label={copy.a11y.home} className="flex items-baseline gap-2">
-            <span className="text-[19px] font-bold tracking-[-0.02em]">{copy.brand.mark}</span>
-            {/* 라틴 워드마크가 비어 있는 로케일(영문)에서는 조각 자체를 그리지
-                않는다. 그리면 "WooriTeam WOORITEAM" 처럼 이름이 두 번 찍힌다. */}
-            {copy.brand.markLatin ? (
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
-                {copy.brand.markLatin}
-              </span>
-            ) : null}
+      <header className="sticky top-0 z-50 border-b border-line/70 bg-ground/[.92] backdrop-blur-[8px] backdrop-saturate-[1.2]">
+        <div className="mx-auto flex h-16 max-w-[1560px] items-center gap-4 px-[clamp(20px,3.4vw,48px)] md:h-[76px] min-[1181px]:gap-10">
+          {/* 로고는 공식 워드마크 PNG 원본을 그대로 쓴다 — 글자로 다시 쓰지 않는다. */}
+          <Link to={to("/")} aria-label={copy.a11y.home} className="flex shrink-0 items-center">
+            <img
+              src={GRANA_WORDMARK}
+              alt=""
+              width={1080}
+              height={290}
+              className="h-[26px] w-auto md:h-[30px]"
+            />
           </Link>
 
-          <nav aria-label={copy.a11y.mainNav} className="hidden items-center gap-[26px] lg:flex">
-            {navItems.map((item) => (
-              <Link
-                key={item.key}
-                to={to(item.path)}
-                hrefLang={item.hrefLang}
-                className="text-[14.5px] font-medium text-ink-2 transition-colors hover:text-brand"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <nav aria-label={copy.a11y.mainNav} className="hidden items-center gap-[26px] min-[1181px]:flex">
+            {navItems
+              .filter((item) => item.key !== "contact")
+              .map((item) => (
+                <Link
+                  key={item.key}
+                  to={to(item.path)}
+                  hrefLang={item.hrefLang}
+                  className="py-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </Link>
+              ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="ml-auto hidden items-center gap-[22px] text-[15px] font-medium text-ink-2 md:flex">
             <Link
               to={switchTo}
               aria-label={copy.a11y.switchLang}
-              className="flex h-[34px] items-center rounded-lg border border-line px-2.5 text-[12px] font-semibold tracking-[0.04em] text-ink-2 transition-colors hover:text-brand"
+              className="hidden py-1.5 tracking-[0.02em] transition-colors hover:text-ink min-[1181px]:inline"
             >
               {copy.langLabel}
             </Link>
-            <a
-              {...productCta}
-              className="hidden h-10 items-center whitespace-nowrap rounded-[10px] bg-invert px-4 text-[14px] font-semibold text-white lg:flex"
+            <Link
+              to={to("/contact")}
+              hrefLang={pathHreflang("/contact", locale)}
+              className="hidden py-1.5 transition-colors hover:text-ink min-[1181px]:inline"
             >
-              {copy.cta.primary}
-            </a>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? copy.a11y.closeMenu : copy.a11y.openMenu}
-              aria-expanded={menuOpen}
-              className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line lg:hidden"
+              {copy.nav.contact}
+            </Link>
+            <LocaleLink
+              to="/first-use#demo-request"
+              className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors hover:bg-black"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                {menuOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
-              </svg>
-            </button>
+              {copy.cta.request}
+            </LocaleLink>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? copy.a11y.closeMenu : copy.a11y.openMenu}
+            aria-expanded={menuOpen}
+            className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl md:ml-0 min-[1181px]:hidden"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
+            </svg>
+          </button>
         </div>
 
         {menuOpen && (
-          <div className="border-t border-line bg-surface lg:hidden">
-            <nav aria-label={copy.a11y.mobileNav} className="mx-auto grid max-w-[1180px] gap-0.5 px-5 pb-5 pt-3">
+          <div className="border-t border-line bg-surface min-[1181px]:hidden">
+            <nav aria-label={copy.a11y.mobileNav} className="mx-auto grid max-w-[1560px] gap-0.5 px-5 pb-5 pt-3">
               {navItems.map((item) => (
                 <Link
                   key={item.key}
@@ -121,12 +131,19 @@ export function Layout() {
                   {item.label}
                 </Link>
               ))}
-              <a
-                {...productCta}
-                className="mt-3.5 flex h-[50px] items-center justify-center rounded-[10px] bg-invert text-[15px] font-semibold text-white"
+              <Link
+                to={switchTo}
+                aria-label={copy.a11y.switchLang}
+                className="border-b border-line-2 px-1 py-3.5 text-[16px] font-semibold"
               >
-                {copy.cta.primary}
-              </a>
+                {copy.langLabel}
+              </Link>
+              <LocaleLink
+                to="/first-use#demo-request"
+                className="mt-3.5 flex h-[50px] items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white"
+              >
+                {copy.cta.request}
+              </LocaleLink>
             </nav>
           </div>
         )}
@@ -140,19 +157,7 @@ export function Layout() {
         <div className="mx-auto max-w-[1180px] px-[clamp(20px,4vw,40px)] pb-7 pt-[clamp(52px,6vw,80px)]">
           <div className="grid gap-[clamp(36px,5vw,56px)] md:grid-cols-[40fr_60fr]">
             <div>
-              <p className="text-[22px] font-bold tracking-[-0.02em]">
-                {copy.brand.mark}
-                {/* 헤더 락업과 같은 규칙 — 라틴 워드마크가 없으면 앞의 공백까지
-                    통째로 그리지 않는다. */}
-                {copy.brand.markLatin ? (
-                  <>
-                    {" "}
-                    <span className="align-middle text-[12px] font-semibold tracking-[0.14em] text-ink-3">
-                      {copy.brand.markLatin}
-                    </span>
-                  </>
-                ) : null}
-              </p>
+              <img src={GRANA_WORDMARK} alt={copy.brand.mark} width={1080} height={290} className="h-[30px] w-auto" loading="lazy" decoding="async" />
               <p className="mt-2.5 text-[16px] text-ink-2">{copy.brand.tagline}</p>
             </div>
 

@@ -1,6 +1,6 @@
 export const mockups = {
   proposal: {
-    appLabel: "우리팀 · AI 운영팀",
+    appLabel: "GRANA · AI 운영팀",
     weekLabel: "12월 1주차",
     heading: "이번 주 홍보 업무 4건",
     approveHint: "승인까지 약 10분",
@@ -14,7 +14,7 @@ export const mockups = {
     review: "하나씩 보기",
   },
   chat: {
-    appLabel: "우리팀 · AI 운영팀",
+    appLabel: "GRANA · AI 운영팀",
     fields: [
       { label: "매장", value: "고양 꽃집" },
       { label: "상품", value: "연말 꽃다발" },
@@ -46,7 +46,7 @@ export const mockups = {
     ],
   },
   dashboard: {
-    appLabel: "우리팀 · 사장님 대시보드",
+    appLabel: "GRANA · 사장님 대시보드",
     heading: "오늘의 가게",
     stats: [
       { label: "승인 필요", value: "2", unit: "건", highlight: true },

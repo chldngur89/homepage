@@ -12,7 +12,7 @@ export const solution: DeepWiden<SolutionCopy> = {
     eyebrow: "Solution",
     titleLine1: "An AI operations team",
     titleLine2: "for small businesses",
-    body: "WooriTeam prepares the promotion and sales work owners used to carry alone, executes it once approved, and uses that history to prepare the next task better.",
+    body: "GRANA prepares the promotion and sales work owners used to carry alone, executes it once approved, and uses that history to prepare the next task better.",
   },
   difference: {
     label: "How it differs from chat AI",
@@ -26,7 +26,7 @@ export const solution: DeepWiden<SolutionCopy> = {
       ],
     },
     us: {
-      title: "WooriTeam · AI operations team",
+      title: "GRANA · AI operations team",
       items: [
         "Prepares today's promotion tasks from your store and product info",
         "Carries through to channels and records results after approval",
@@ -36,7 +36,7 @@ export const solution: DeepWiden<SolutionCopy> = {
   },
   cycle: {
     label: "Workflow",
-    title: "You make the key calls; WooriTeam handles the rest.",
+    title: "You make the key calls; GRANA handles the rest.",
     steps: [
       { step: "STEP 01", title: "Store info", body: "Set your preferences and your store, product and menu details." },
       { step: "STEP 02", title: "Task prep", body: "The AI prepares today's promotion plan and content." },
@@ -60,6 +60,6 @@ export const solution: DeepWiden<SolutionCopy> = {
     },
   },
   cta: {
-    title: "Hand today's promotion to WooriTeam",
+    title: "Hand today's promotion to GRANA",
   },
 };

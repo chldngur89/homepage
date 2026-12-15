@@ -1,3 +1,4 @@
+import { GRANA_WORDMARK } from "@/app/components/grana/assets";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { LocaleLink } from "@/app/components/LocaleLink";
@@ -17,7 +18,7 @@ const siteData = siteContent as {
  * 본문이 같은 파일을 각자 참조할 뿐, 값은 하나다.
  */
 const contactEmail = CONTACT_EMAIL;
-const copyright = siteData.footer?.copyright ?? "© 2026 WooriTeam. All rights reserved.";
+const copyright = siteData.footer?.copyright ?? "© 2026 GRANA. All rights reserved.";
 
 /**
  * IR 전용 셸 — 배경 · 고정 헤더 · `<main>` · 푸터.
@@ -33,7 +34,6 @@ const copyright = siteData.footer?.copyright ?? "© 2026 WooriTeam. All rights r
  */
 export function IrShell({ children }: { children: ReactNode }) {
   const copy = useCopy();
-  const brand = copy.common.brand;
   const shell = copy.ir.shell;
 
   return (
@@ -52,17 +52,7 @@ export function IrShell({ children }: { children: ReactNode }) {
             받았다.
           */}
           <LocaleLink to="/" aria-label={copy.common.a11y.home} className="flex flex-col gap-0.5">
-            <span className="flex items-baseline gap-2">
-              <span className="text-[19px] font-bold tracking-[-0.02em]">{brand.mark}</span>
-              {/* 라틴 워드마크가 비어 있는 로케일(영문)에서는 조각 자체를 그리지
-                  않는다 — Layout.tsx:82-86 과 같은 규칙. 그리면 "우리팀 WOORITEAM"
-                  처럼 이름이 두 번 찍힌다. */}
-              {brand.markLatin ? (
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
-                  {brand.markLatin}
-                </span>
-              ) : null}
-            </span>
+            <img src={GRANA_WORDMARK} alt="" width={1080} height={290} className="h-[24px] w-auto" />
             <span className="text-[13px] font-medium text-ink-2">{shell.eyebrow}</span>
           </LocaleLink>
 

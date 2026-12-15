@@ -3,7 +3,7 @@ import type { DeepWiden } from "../widen";
 
 export const mockups: DeepWiden<MockupsCopy> = {
   proposal: {
-    appLabel: "WooriTeam · AI operations team",
+    appLabel: "GRANA · AI operations team",
     weekLabel: "Week 1, December",
     heading: "4 promotion tasks this week",
     approveHint: "About 10 min to approve",
@@ -17,7 +17,7 @@ export const mockups: DeepWiden<MockupsCopy> = {
     review: "Review one by one",
   },
   chat: {
-    appLabel: "WooriTeam · AI operations team",
+    appLabel: "GRANA · AI operations team",
     fields: [
       { label: "Store", value: "Goyang florist" },
       { label: "Product", value: "Year-end bouquet" },
@@ -38,7 +38,7 @@ export const mockups: DeepWiden<MockupsCopy> = {
     ],
   },
   dashboard: {
-    appLabel: "WooriTeam · owner dashboard",
+    appLabel: "GRANA · owner dashboard",
     heading: "Your store today",
     stats: [
       { label: "Needs approval", value: "2", unit: " items", highlight: true },

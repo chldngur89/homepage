@@ -46,10 +46,10 @@ import type {
  * --color-chart-1~4 는 4개뿐이라 7개 시리즈가 차트별로 재사용한다 — 같은
  * 화면에 동시에 나오지 않는 시리즈끼리만 겹친다.
  *
- *   chart-1 (가장 밝음, 호박색 계열) — strategic, subscribers  ("우리팀이 만드는 결과" 계열)
+ *   chart-1 (가장 밝음, 호박색 계열) — strategic, subscribers  ("GRANA가 만드는 결과" 계열)
  *   chart-2 (벽돌색 계열)          — manual, designTool        ("수작업/범용 툴" 계열)
  *   chart-3 (짙은 남색 계열)        — aiTool
- *   chart-4 (가장 어두움, 브랜드 그린 계열) — wooriteam, mrr    (가장 진한 색 — 우리팀 배지와 IR 핵심 지표)
+ *   chart-4 (가장 어두움, 짙은 석류색) — wooriteam, mrr    (가장 진한 색 — GRANA 계열와 IR 핵심 지표)
  *
  * 레이더(advantageChartConfig)는 셋이 한 화면에 겹쳐 그려지므로 wooriteam 이
  * aiTool·designTool 보다 옅어 보이면 안 된다 — chart-4 를 가장 어둡게 잡아
@@ -218,7 +218,7 @@ export function AdvantageRadarChart({
             올렸다 — 흰 배경 위 반투명 색은 어두운 배경보다 옅어 보인다. 0.4/0.24/0.16 로
             먼저 맞췄으나 흰 배경 위 알파 합성 결과 aiTool·designTool 단독 면이
             대비 1.5:1 안팎으로 옅어(task-2-report.md 참고), 0.5/0.34/0.22 로 다시 올렸다.
-            우리팀이 가장 진하다는 서열은 유지 — 어느 경우든 stroke(불투명, 2px)는
+            GRANA가 가장 진하다는 서열은 유지 — 어느 경우든 stroke(불투명, 2px)는
             대비 6:1 이상이라 세 도형의 윤곽은 항상 뚜렷하다. */}
         <Radar
           dataKey="wooriteam"

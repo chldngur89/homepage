@@ -170,7 +170,7 @@ cp .env.example .env
   "file://$PWD/assets/og/default-ko.html"
 ```
 
-`--virtual-time-budget` 은 Pretendard 웹폰트가 내려올 시간을 줍니다. 짧으면 시스템 폰트로 렌더됩니다.
+`--virtual-time-budget` 은 Wanted Sans 웹폰트가 내려올 시간을 줍니다. 짧으면 시스템 폰트로 렌더됩니다.
 
 카드에 적힌 문구는 사이트의 실제 카피에서 가져온 것입니다(홈 히어로, 메타 설명). 카드만 따로 바꾸면 링크를 눌렀을 때 다른 말이 나오므로, 사이트 카피와 함께 고칩니다.
 

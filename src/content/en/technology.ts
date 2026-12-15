@@ -16,7 +16,7 @@ export const technology: DeepWiden<TechnologyCopy> = {
     eyebrow: "Technology",
     titleLine1: "Understands the store,",
     titleLine2: "carries the work forward",
-    body: "WooriTeam isn't a one-off generator. It's an AI operations structure that starts from your store data and runs through task prep, approval, execution and accumulated history.",
+    body: "GRANA isn't a one-off generator. It's an AI operations structure that starts from your store data and runs through task prep, approval, execution and accumulated history.",
   },
   pipeline: {
     label: "Five layers of the AI operations team",

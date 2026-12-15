@@ -4,17 +4,18 @@ import type { DeepWiden } from "../widen";
 /** 한국어 사전이 타입의 원본이다. 항목이 빠지면 이 파일이 컴파일되지 않는다. */
 export const common: DeepWiden<CommonCopy> = {
   brand: {
-    mark: "WooriTeam",
+    mark: "GRANA",
     // 영문 락업은 주 표기 하나뿐이다. 한국어 락업의 "우리팀 WOORITEAM" 을
     // 그대로 흉내 내면 "WooriTeam WOORITEAM" 이 되어 이름을 두 번 찍는다.
     // 빈 문자열이면 Layout 이 두 번째 조각을 그리지 않는다.
     markLatin: "",
-    tagline: "Product promotions for busy business owners",
+    tagline: "An AI operations team for small businesses",
   },
   cta: {
     primary: "Create my product promotion",
     secondary: "See how it works",
     demo: "See the demo",
+    request: "Book a demo",
   },
   nav: {
     solution: "Solution",
@@ -28,7 +29,7 @@ export const common: DeepWiden<CommonCopy> = {
     contact: "Contact",
   },
   a11y: {
-    home: "WooriTeam home",
+    home: "GRANA home",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     openMenu: "Open menu",
@@ -47,7 +48,7 @@ export const common: DeepWiden<CommonCopy> = {
       about: "About",
       contact: "Contact",
     },
-    copyright: "© 2026 WooriTeam. All rights reserved.",
+    copyright: "© 2026 GRANA. All rights reserved.",
   },
   langLabel: "KO",
   notFound: {

@@ -8,15 +8,17 @@ export const common = {
      * 언어로 이름 붙였을 때는 영문 사전이 nameKo 에도 "WooriTeam" 을 넣을
      * 수밖에 없었고, 그 결과 헤더·푸터가 "WooriTeam WOORITEAM" 을 찍었다.
      */
-    mark: "우리팀",
+    mark: "GRANA",
     /** 주 표기 옆에 작게 붙는 라틴 워드마크. 없으면 빈 문자열. */
-    markLatin: "WOORITEAM",
-    tagline: "사장님의 상품을 홍보물로 만드는 우리팀",
+    markLatin: "",
+    tagline: "소상공인을 위한 AI 운영팀",
   },
   cta: {
     primary: "내 상품 홍보물 만들어보기",
     secondary: "어떻게 일하는지 보기",
     demo: "데모 보기",
+    /** 헤더의 주 버튼(시안 v2) — 내 매장 자료로 시연 신청 */
+    request: "시연 신청",
   },
   nav: {
     solution: "솔루션",
@@ -30,7 +32,7 @@ export const common = {
     contact: "문의",
   },
   a11y: {
-    home: "우리팀 홈",
+    home: "GRANA 홈",
     mainNav: "주요 메뉴",
     mobileNav: "모바일 메뉴",
     openMenu: "메뉴 열기",
@@ -49,7 +51,7 @@ export const common = {
       about: "회사 소개",
       contact: "문의하기",
     },
-    copyright: "© 2026 WooriTeam. All rights reserved.",
+    copyright: "© 2026 GRANA. All rights reserved.",
   },
   langLabel: "EN",
   /**

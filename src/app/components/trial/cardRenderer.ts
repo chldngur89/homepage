@@ -25,7 +25,7 @@ export function wrapLines(text: string, maxWidth: number, measure: (value: strin
 function fitText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, height: number, baseSize: number, weight = 400) {
   let size = baseSize, lines: string[] = [];
   do {
-    ctx.font = `${weight} ${size}px Pretendard, "Apple SD Gothic Neo", sans-serif`;
+    ctx.font = `${weight} ${size}px "Wanted Sans Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
     lines = wrapLines(text, width, (value) => ctx.measureText(value).width);
     if (lines.length * size * 1.4 <= height) break;
     size -= 2;
@@ -39,30 +39,30 @@ export async function renderPromotionCard(draft: PromotionDraft, photoUrl: strin
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("이 브라우저에서 이미지를 만들지 못했어요. 문구를 저장하거나 다른 브라우저에서 다시 시도해주세요.");
   await document.fonts?.ready;
-  ctx.fillStyle = "#F7F7F4"; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#F6F1EC"; ctx.fillRect(0, 0, 1080, 1350);
   ctx.fillStyle = "#FFFFFF"; ctx.fillRect(44, 44, 992, 1262);
   ctx.textBaseline = "top";
-  ctx.fillStyle = "#4F6B5B";
+  ctx.fillStyle = "#A3122F";
   fitText(ctx, isExample ? "체험 예시 · 실제 판매 정보가 아닙니다" : (draft.store || "상품 소개"), 90, 96, 900, 72, 30, 600);
   if (photoUrl) {
     const image = await loadPhoto(photoUrl);
-    ctx.fillStyle = "#F0F0EC"; ctx.fillRect(90, 194, 900, 530);
+    ctx.fillStyle = "#F1E7DF"; ctx.fillRect(90, 194, 900, 530);
     const ratio = Math.min(900 / image.naturalWidth, 530 / image.naturalHeight);
     const width = image.naturalWidth * ratio, height = image.naturalHeight * ratio;
     ctx.drawImage(image, 90 + (900 - width) / 2, 194 + (530 - height) / 2, width, height);
   } else {
-    ctx.fillStyle = "#4F6B5B"; ctx.fillRect(90, 194, 900, 340);
+    ctx.fillStyle = "#A3122F"; ctx.fillRect(90, 194, 900, 340);
     ctx.fillStyle = "#FFFFFF"; fitText(ctx, draft.headline, 140, 250, 800, 230, 68, 700);
   }
   const textTop = photoUrl ? 772 : 590;
-  ctx.fillStyle = "#161616";
+  ctx.fillStyle = "#2A1A1D";
   fitText(ctx, draft.headline, 90, textTop, 900, 165, 60, 700);
-  ctx.fillStyle = "#5E5E59";
+  ctx.fillStyle = "#4A3A3E";
   fitText(ctx, draft.description, 90, textTop + 186, 900, photoUrl ? 134 : 284, 34);
-  ctx.fillStyle = "#4F6B5B";
+  ctx.fillStyle = "#A3122F";
   fitText(ctx, draft.price, 90, 1150, 900, 76, 42, 600);
-  ctx.fillStyle = "#777772"; ctx.font = '22px Pretendard, "Apple SD Gothic Neo", sans-serif';
-  ctx.fillText("우리팀으로 준비한 상품 홍보", 90, 1254);
+  ctx.fillStyle = "#6B5A5E"; ctx.font = '22px "Wanted Sans Variable", Pretendard, "Apple SD Gothic Neo", sans-serif';
+  ctx.fillText("GRANA로 준비한 상품 홍보", 90, 1254);
   return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("이미지 저장을 준비하지 못했어요. 다시 만들기를 누르거나 문구부터 저장해주세요.")), "image/png"));
 }
 export function downloadBlob(blob: Blob, fileName: string): void {

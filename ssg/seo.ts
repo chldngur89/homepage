@@ -15,123 +15,123 @@ type SeoConfig = {
 const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
   ko: {
     "/": {
-      title: "내 상품 하나로 홍보 이미지와 게시글 만들기 | 우리팀",
+      title: "GRANA – 소상공인을 위한 AI 운영팀 | 사장님은 OK만 누르세요",
       description:
-        "팔 상품은 있지만 홍보할 시간이 부족한 사장님을 위한 우리팀. 상품명과 특징으로 홍보 이미지 1장과 게시글을 만들고 수정·저장해보세요. 기본 서식 체험은 가입 없이 무료입니다.",
+        "GRANA는 통화·공고·재료값 같은 가게 기록에서 이번 주 할 일을 찾아 초안까지 먼저 준비합니다. 사장님이 확인하지 않은 것은 아무것도 내보내지 않습니다.",
     },
     "/solution": {
-      title: "솔루션 | WooriTeam",
+      title: "솔루션 | GRANA",
       description:
-        "정보 등록 → 업무 준비 → 사장님 승인 → 실행 관리로 일하는 우리팀 AI 운영팀의 방식과 대화형 AI와의 차이를 확인하세요.",
+        "정보 등록 → 업무 준비 → 사장님 승인 → 실행 관리로 일하는 AI 운영팀 GRANA의 방식과 대화형 AI와의 차이를 확인하세요.",
     },
     "/technology": {
-      title: "기술 | WooriTeam",
+      title: "기술 | GRANA",
       description:
-        "매장 컨텍스트부터 업무 이력 학습까지 이어지는 우리팀의 AI 운영 구조와 특허 출원 기술을 소개합니다.",
+        "매장 컨텍스트부터 업무 이력 학습까지 이어지는 GRANA의 AI 운영 구조와 특허 출원 기술을 소개합니다.",
     },
     "/pricing": {
-      title: "요금제 | WooriTeam",
+      title: "요금제 | GRANA",
       description:
-        "입문형 월 29,000원, 주력형 월 299,000원, 확장형 별도 견적. 우리팀 AI 운영팀 요금제와 자주 묻는 질문을 확인하세요.",
+        "입문형 월 29,000원, 주력형 월 299,000원, 확장형 별도 견적. AI 운영팀 GRANA의 요금제와 자주 묻는 질문을 확인하세요.",
     },
     "/grant": {
-      title: "기업 진단 | WooriTeam",
+      title: "기업 진단 | GRANA",
       description:
         "매장 이름과 지역, 업종으로 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 대신 신청하지는 않습니다.",
     },
     "/demo": {
-      title: "데모 | WooriTeam",
+      title: "데모 | GRANA",
       description:
         "업무 준비 → 사장님 승인 → 실행 관리 한 사이클이 어떻게 도는지 데모로 확인하세요.",
     },
     "/try": {
-      title: "무료 상품 홍보물 만들기 | 우리팀",
+      title: "무료 상품 홍보물 만들기 | GRANA",
       description: "상품 사진과 확인한 정보로 홍보 이미지와 게시글 한 세트를 만들고, 수정·확인 후 저장하세요. 가입·카드 등록 없는 기본 서식 체험입니다.",
     },
     "/first-use": {
-      title: "우리팀의 첫 제작 사례와 매장 시연 신청 | WooriTeam",
+      title: "첫 제작 사례와 매장 시연 신청 | GRANA",
       description:
-        "실제 우리팀 앱에서 상품 정보로 홍보 문구·이미지·10초 영상을 준비한 자체 테스트를 확인하고, 내 매장 자료로 시연을 신청하세요.",
+        "실제 GRANA 앱에서 상품 정보로 홍보 문구·이미지·10초 영상을 준비한 자체 테스트를 확인하고, 내 매장 자료로 시연을 신청하세요.",
     },
     "/apps": {
-      title: "앱 | WooriTeam",
+      title: "앱 | GRANA",
       description:
-        "우리팀 AI 운영팀과 CEO Rader, CFO Tool 등 WooriTeam이 만든 제품을 확인하세요.",
+        "AI 운영팀 GRANA와 CEO Rader, CFO Tool 등 GRANA 팀이 만든 제품을 확인하세요.",
     },
     "/about": {
-      title: "회사소개 | WooriTeam",
+      title: "회사소개 | GRANA",
       description:
-        "대기업의 업무 시스템을 동네 가게로. 소상공인을 위한 AI 운영팀, 우리팀의 미션과 로드맵을 소개합니다.",
+        "대기업의 업무 시스템을 동네 가게로. 소상공인을 위한 AI 운영팀, GRANA의 미션과 로드맵을 소개합니다.",
     },
     "/contact": {
-      title: "문의하기 | WooriTeam",
+      title: "문의하기 | GRANA",
       description:
-        "서비스 문의, IR 미팅 요청, 파트너십 상담 등 WooriTeam과의 연락 방법을 확인하세요.",
+        "서비스 문의, IR 미팅 요청, 파트너십 상담 등 GRANA 연락 방법을 확인하세요.",
     },
     "/ir": {
-      title: "투자자 개요(IR) | WooriTeam",
+      title: "투자자 개요(IR) | GRANA",
       description:
-        "투자자 공유용 IR 요약. 소상공인의 운영 공백, 우리팀 AI 운영팀의 업무 흐름과 구독 모델, 고양시 고객 검증 계획을 확인하세요.",
+        "투자자 공유용 IR 요약. 소상공인의 운영 공백, AI 운영팀 GRANA의 업무 흐름과 구독 모델, 고양시 고객 검증 계획을 확인하세요.",
     },
     "/privacy": {
-      title: "개인정보처리방침 | WooriTeam",
+      title: "개인정보처리방침 | GRANA",
       description:
-        "WooriTeam의 개인정보 수집 항목, 이용 목적, 보관 기간, 문의 방법을 안내합니다.",
+        "GRANA의 개인정보 수집 항목, 이용 목적, 보관 기간, 문의 방법을 안내합니다.",
     },
     "/terms": {
-      title: "이용약관 | WooriTeam",
+      title: "이용약관 | GRANA",
       description:
-        "WooriTeam 서비스 이용 조건, 금지 행위, 면책과 약관 변경 기준을 안내합니다.",
+        "GRANA 서비스 이용 조건, 금지 행위, 면책과 약관 변경 기준을 안내합니다.",
     },
     "/404": {
-      title: "페이지를 찾을 수 없습니다 | WooriTeam",
+      title: "페이지를 찾을 수 없습니다 | GRANA",
       description: "요청하신 페이지가 존재하지 않거나 이동되었습니다.",
       robots: "noindex, nofollow",
     },
   },
   en: {
     "/": {
-      title: "Create an image and post for your product | WooriTeam",
+      title: "GRANA – An AI operations team for small businesses | You just press OK",
       description:
-        "Create, edit and save a promotional image and post from your product details. A free basic template trial for busy business owners, with no sign-up or card required.",
+        "GRANA reads your store's records, such as calls, grant notices and ingredient prices, finds this week's tasks and prepares drafts first. Nothing goes out until you have checked it.",
     },
     "/solution": {
-      title: "Solution | WooriTeam",
+      title: "Solution | GRANA",
       description:
-        "How WooriTeam works — store info, task prep, owner approval, execution — and how that differs from a chat AI tool.",
+        "How GRANA works — store info, task prep, owner approval, execution — and how that differs from a chat AI tool.",
     },
     "/technology": {
-      title: "Technology | WooriTeam",
+      title: "Technology | GRANA",
       description:
-        "The AI operations structure behind WooriTeam, from store context to learning from task history, and our patent-pending technology.",
+        "The AI operations structure behind GRANA, from store context to learning from task history, and our patent-pending technology.",
     },
     "/pricing": {
-      title: "Pricing | WooriTeam",
+      title: "Pricing | GRANA",
       description:
-        "Starter ₩29,000/mo, Core ₩299,000/mo, Expansion by quote. WooriTeam plans and common questions.",
+        "Starter ₩29,000/mo, Core ₩299,000/mo, Expansion by quote. GRANA plans and common questions.",
     },
     "/about": {
-      title: "About | WooriTeam",
+      title: "About | GRANA",
       description:
-        "Enterprise-grade operations for the shop down the street. WooriTeam's mission and roadmap as an AI operations team for small businesses.",
+        "Enterprise-grade operations for the shop down the street. GRANA's mission and roadmap as an AI operations team for small businesses.",
     },
     "/contact": {
-      title: "Contact | WooriTeam",
+      title: "Contact | GRANA",
       description:
-        "Get in touch with WooriTeam about the product, investor meetings, or partnerships.",
+        "Get in touch with GRANA about the product, investor meetings, or partnerships.",
     },
     "/ir": {
-      title: "Investor Overview | WooriTeam",
+      title: "Investor Overview | GRANA",
       description:
-        "Investor summary: the operations gap small business owners face, WooriTeam's workflow and subscription model, and our local validation plan.",
+        "Investor summary: the operations gap small business owners face, GRANA's workflow and subscription model, and our local validation plan.",
     },
   },
 };
 
 const KEYWORDS_BY_LOCALE: Record<Locale, string[]> = {
   ko: [
-    "WooriTeam",
-    "우리팀",
+    "GRANA",
+    "그라나",
     "AI 운영팀",
     "소상공인 마케팅",
     "소상공인 AI",
@@ -139,7 +139,7 @@ const KEYWORDS_BY_LOCALE: Record<Locale, string[]> = {
     "화훼 마케팅",
   ],
   en: [
-    "WooriTeam",
+    "GRANA",
     "AI operations team",
     "small business marketing",
     "small business AI",
@@ -164,8 +164,8 @@ const OG_IMAGE: Record<Locale, string> = {
 
 /** 카드가 못 뜨는 환경에서 대신 읽히는 글. 각 카드에 실제로 적힌 문구다. */
 const OG_IMAGE_ALT: Record<Locale, string> = {
-  ko: "우리팀 WOORITEAM — 사장님은 중요한 결정만, 나머지는 우리팀이.",
-  en: "WooriTeam — You make the key calls. WooriTeam does the rest.",
+  ko: "GRANA — 사장님은 OK만 누르세요. 소상공인을 위한 AI 운영팀.",
+  en: "GRANA — You just press OK. An AI operations team for small businesses.",
 };
 
 type ResolvedSeo = SeoConfig & {
@@ -253,7 +253,7 @@ function buildStructuredData(pathname: string, seo: SeoConfig, locale: Locale) {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}#organization`,
-      name: "WooriTeam",
+      name: "GRANA",
       url: SITE_URL,
       logo: `${SITE_URL}/apple-touch-icon.png`,
       // 주소는 src/content/ko/contact.ts 의 CONTACT_EMAIL 하나가 원본이다.
@@ -264,7 +264,7 @@ function buildStructuredData(pathname: string, seo: SeoConfig, locale: Locale) {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}#website`,
-      name: "WooriTeam",
+      name: "GRANA",
       url: SITE_URL,
       inLanguage: IN_LANGUAGE[locale],
       description: SEO_BY_LOCALE[locale]["/"].description,
@@ -335,7 +335,7 @@ export function renderSeoTags(pathname: string) {
     `<title>${escapeHtml(seo.title)}</title>`,
     `<meta name="description" content="${escapeHtml(seo.description)}" />`,
     `<meta name="keywords" content="${escapeHtml(seo.keywords.join(", "))}" />`,
-    `<meta name="author" content="WooriTeam" />`,
+    `<meta name="author" content="GRANA" />`,
     `<meta name="robots" content="${seo.robots}" />`,
     ...(seo.canonicalUrl
       ? [`<link rel="canonical" href="${seo.canonicalUrl}" />`]
@@ -356,7 +356,7 @@ export function renderSeoTags(pathname: string) {
       ? [`<meta property="og:url" content="${seo.canonicalUrl}" />`]
       : []),
     `<meta property="og:locale" content="${OG_LOCALE[seo.locale]}" />`,
-    `<meta property="og:site_name" content="WooriTeam" />`,
+    `<meta property="og:site_name" content="GRANA" />`,
     /**
      * 공유 카드 이미지. `twitter:card` 가 `summary_large_image` 를 선언하는데
      * 이미지가 없으면 카카오톡·슬랙·메일이 **빈 카드**를 그린다 — 링크를 받은
@@ -364,8 +364,8 @@ export function renderSeoTags(pathname: string) {
      *
      * 절대 URL 이어야 한다. 크롤러는 상대 경로를 해석해 주지 않는다.
      *
-     * 로케일별로 카드가 다르다 — 한국어 카드는 "사장님은 중요한 결정만…", 영문은
-     * "You make the key calls…". 영문 링크에 한글 카드가 붙으면 안 된다.
+     * 로케일별로 카드가 다르다 — 한국어 카드는 "사장님은 OK만 누르세요.", 영문은
+     * "You just press OK.". 영문 링크에 한글 카드가 붙으면 안 된다.
      *
      * 원본 HTML 은 `assets/og/` 에 있다. 문구가 바뀌면 그 파일을 고쳐 다시
      * 렌더한다(README 의 "공유 카드" 절 참고) — PNG 를 직접 손보지 않는다.

@@ -1,112 +1,96 @@
-import { describe, expect, it, vi } from "vitest";
-import { common as koCommon } from "@/content/ko/common";
-import { home as koHome } from "@/content/ko/home";
-import { mockups as koMockups } from "@/content/ko/mockups";
-
-// 이 저장소의 vitest 환경은 "node" 라 jsdom/testing-library 가 없다
-// (ImageSlot.test.tsx, mockups.test.tsx 참고). Home 은 useLocale()(컨텍스트) 와
-// useCopy()(내부에서 다시 useLocale 을 부르는 컨텍스트 훅)를 직접 호출하므로,
-// 컴포넌트를 순수 함수로 호출하려면 두 훅 모두를 목으로 갈아끼워 React 의 훅
-// 디스패처(useContext) 경로를 완전히 우회해야 한다 — 그러지 않으면 렌더 트리
-// 밖에서 훅을 호출한다는 에러가 난다. useCopy 하나만 mock 한 mockups.test.tsx와
-// 달리, Home 은 useLocale 을 별도로 직접 부르므로(내부 링크 경로 계산용) 두
-// 모듈을 각각 mock 한다.
-const { mockUseCopy, mockUseLocale } = vi.hoisted(() => ({
-  mockUseCopy: vi.fn(),
-  mockUseLocale: vi.fn(),
-}));
-
-vi.mock("@/app/i18n/useCopy", () => ({ useCopy: mockUseCopy }));
-vi.mock("@/app/i18n/LocaleContext", () => ({ useLocale: mockUseLocale }));
-
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { LocaleProvider } from "@/app/i18n/LocaleContext";
+import type { Locale } from "@/content/locales";
 import Home from "./Home";
 
-// describe 블록 본문은 (수집 단계에서) beforeEach 보다 먼저, 동기적으로 실행되므로
-// Home() 을 호출하기 전에 여기서 직접 mock 반환값을 채운다. Home 자신은
-// copy.home/copy.common 만 읽지만, 트리 안에는 ProposalCard/ChatThread/
-// ResultDashboard(각자 copy.mockups 를 읽는다)도 실제로 박혀 있으므로 세 키를
-// 모두 채워야 그 목업들도 에러 없이 펼쳐진다.
-mockUseCopy.mockReturnValue({ home: koHome, common: koCommon, mockups: koMockups });
-mockUseLocale.mockReturnValue("ko");
-
-// --- 엘리먼트 트리 순회 헬퍼 (ImageSlot.test.tsx, mockups.test.tsx 와 같은 패턴) ---
-
 /**
- * 함수형 컴포넌트 엘리먼트를 실제로 한 번 더 호출해 그 안의 마크업을 펼친다.
- * Home 내부의 Section/SectionLabel/Lines, ImageSlot 은 훅을 쓰지 않아 안전하게
- * 펼쳐지지만, react-router 의 <Link> 는 Router 컨텍스트가 있어야 하는 훅을 써서
- * 렌더 트리 밖에서 호출하면 던진다 — 이 테스트는 헤딩 구조만 보면 되고 Link
- * 내부까지 볼 필요가 없으므로, 그런 경우는 펼치지 않고 이미 만들어진
- * children 만 그대로 내려가며 opaque 노드로 남긴다.
+ * 홈(GRANA 시안 v2)을 실제 서버 렌더와 같은 경로로 문자열까지 그려서 본다.
+ * useEffect(씨앗 움직임)는 서버 렌더에서 돌지 않으므로, 여기서 보는 것은
+ * 크롤러와 JS 없는 브라우저가 받는 첫 HTML 과 같다.
+ * (environment: "node" — jsdom 없이 blocks.test.tsx 와 같은 방식)
  */
-function expand(node: unknown): unknown {
-  if (node === null || node === undefined || typeof node === "boolean") return node;
-  if (typeof node === "string" || typeof node === "number") return node;
-  if (Array.isArray(node)) return node.map(expand);
-  if (typeof node === "object" && "type" in (node as Record<string, unknown>)) {
-    const el = node as any;
-    if (typeof el.type === "function") {
-      try {
-        return expand(el.type(el.props));
-      } catch {
-        return { ...el, props: { ...el.props, children: expand(el.props?.children) } };
-      }
-    }
-    return { ...el, props: { ...el.props, children: expand(el.props?.children) } };
-  }
-  return node;
+function renderHome(locale: Locale) {
+  const path = locale === "ko" ? "/" : "/en";
+  const router = createMemoryRouter(
+    [{ path, element: <LocaleProvider locale={locale}><Home /></LocaleProvider> }],
+    { initialEntries: [path] },
+  );
+  return renderToStaticMarkup(<RouterProvider router={router} />);
 }
 
-function walk(node: unknown, visit: (n: unknown) => void): void {
-  if (node === null || node === undefined || typeof node === "boolean") return;
-  if (typeof node === "string" || typeof node === "number") return;
-  if (Array.isArray(node)) {
-    for (const child of node) walk(child, visit);
-    return;
-  }
-  if (typeof node === "object" && "type" in (node as Record<string, unknown>)) {
-    visit(node);
-    const children = (node as any).props?.children;
-    walk(children, visit);
-  }
+const ko = renderHome("ko");
+const en = renderHome("en");
+
+function labelledBy(html: string) {
+  return [...html.matchAll(/aria-labelledby="([^"]+)"/g)].map((m) => m[1]);
+}
+
+function headingTags(html: string, id: string) {
+  return [...html.matchAll(new RegExp(`<(h[1-3])[^>]*\\bid="${id}"`, "g"))].map((m) => m[1]);
 }
 
 describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실제로 존재한다", () => {
-  const tree = expand(Home());
+  const ids = labelledBy(ko);
 
-  const labelledByIds: string[] = [];
-  walk(tree, (n: any) => {
-    const target = n.props?.["aria-labelledby"];
-    if (typeof target === "string") labelledByIds.push(target);
+  it("첫 화면·데모 카드·일하는 방식·누구·제품·비교·대시보드·현장·로드맵·CTA 열 곳이 이름을 가진다", () => {
+    expect(ids.length).toBeGreaterThanOrEqual(10);
   });
 
-  const headings: { id: string; tag: string }[] = [];
-  walk(tree, (n: any) => {
-    if ((n.type === "h1" || n.type === "h2") && typeof n.props?.id === "string") {
-      headings.push({ id: n.props.id, tag: n.type });
-    }
+  it.each(ids)("aria-labelledby=\"%s\" 를 만족하는 h1/h2 가 정확히 하나 있다", (id) => {
+    const tags = headingTags(ko, id);
+    expect(tags).toHaveLength(1);
+    expect(["h1", "h2"]).toContain(tags[0]);
   });
 
-  it("핵심 다섯 섹션의 접근성 제목이 있다", () => {
-    expect(labelledByIds.length).toBeGreaterThanOrEqual(5);
+  it("h1 은 하나뿐이다", () => {
+    expect(ko.match(/<h1\b/g)).toHaveLength(1);
   });
 
-  it.each(labelledByIds)(
-    "회귀 가드: aria-labelledby=\"%s\" 를 만족하는 h1/h2 가 정확히 하나 존재한다",
-    (id) => {
-      const matches = headings.filter((h) => h.id === id);
-      expect(matches).toHaveLength(1);
-    },
-  );
+  it("id 는 서로 겹치지 않는다", () => {
+    const all = [...ko.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
 
-  it("무료 체험 사용 단계가 h2로 렌더링된다", () => {
-    const match = headings.find((h) => h.id === "steps-h");
-    expect(match).toBeDefined();
-    expect(match?.tag).toBe("h2");
+describe("Home — 문구와 링크", () => {
+  it("첫 화면 제목과 두 버튼이 JS 없이도 첫 HTML 에 있다", () => {
+    expect(ko).toContain("사장님은");
+    expect(ko).toContain("OK만 누르세요.");
+    expect(ko).toMatch(/<a [^>]*href="\/first-use#demo-request"[^>]*>내 매장 시연 신청/);
+    expect(ko).toMatch(/<a [^>]*href="\/try"[^>]*>가입 없이 써보기<\/a>/);
   });
 
-  it("heading id 는 서로 중복되지 않는다", () => {
-    const ids = headings.map((h) => h.id);
-    expect(new Set(ids).size).toBe(ids.length);
+  it("'매출 씨앗' 문구가 일하는 방식·CTA 에 있다", () => {
+    expect(ko).toContain("매출 씨앗이 됩니다.");
+    expect(ko).toContain("매출 씨앗은 GRANA가 키웁니다.");
+  });
+
+  it("데모 화면에는 '데모'·'화면 예시' 표시가 붙고, 숫자는 ○ 로 둔다", () => {
+    expect(ko).toContain("데모 화면");
+    expect(ko).toContain("화면 예시");
+    expect(ko).toContain("○○,○○○원");
+  });
+
+  it("현장 사진과 지명은 홈에 없다", () => {
+    expect(ko).not.toContain("고양");
+    expect(ko).not.toMatch(/persona\.jpg|footer-wide\.jpg/);
+  });
+
+  it("'무료로 시작하기' 버튼이 없다", () => {
+    expect(ko).not.toContain("무료로 시작하기");
+  });
+
+  it("영문 홈에는 한글이 한 글자도 없다", () => {
+    expect(/[가-힣]/.test(en)).toBe(false);
+  });
+
+  it("영문 홈의 한국어 전용 링크에는 hreflang=\"ko\" 가 붙는다", () => {
+    expect(en).toMatch(/<a [^>]*href="\/first-use#demo-request"[^>]*hrefLang="ko"|<a [^>]*hrefLang="ko"[^>]*href="\/first-use#demo-request"/i);
+  });
+
+  it("움직임 일시정지 버튼은 JS 가 붙기 전까지 숨겨져 있다", () => {
+    expect(ko).toMatch(/<button class="g-pause"[^>]*hidden/);
   });
 });

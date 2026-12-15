@@ -85,7 +85,7 @@ export const contact = {
      * 정한다 — 번역이 본문 구조를 바꿀 수 없게 한다.
      */
     mail: {
-      subjectBefore: "[WooriTeam 문의] ",
+      subjectBefore: "[GRANA 문의] ",
       subjectAfter: "님 문의",
       nameLabel: "이름:",
       emailLabel: "이메일:",

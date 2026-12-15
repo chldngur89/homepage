@@ -43,7 +43,7 @@ export const contact: DeepWiden<ContactCopy> = {
     errorNetwork: "A network error occurred. Please try again in a moment.",
     /** 이름이 제목 끝에 오므로 `subjectAfter` 는 비어 있다. */
     mail: {
-      subjectBefore: "[WooriTeam] Inquiry from ",
+      subjectBefore: "[GRANA] Inquiry from ",
       subjectAfter: "",
       nameLabel: "Name:",
       emailLabel: "Email:",

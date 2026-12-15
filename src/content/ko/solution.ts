@@ -10,7 +10,7 @@ export const solution = {
     eyebrow: "솔루션",
     titleLine1: "소상공인을 위한",
     titleLine2: "AI 운영팀",
-    body: "우리팀은 사장님이 혼자 짊어지던 홍보·판매 업무를 준비하고, 승인받아 실행하고, 그 이력을 쌓아 다음 업무를 더 잘 준비합니다.",
+    body: "GRANA는 사장님이 혼자 짊어지던 홍보·판매 업무를 준비하고, 승인받아 실행하고, 그 이력을 쌓아 다음 업무를 더 잘 준비합니다.",
   },
   difference: {
     label: "대화형 AI와 무엇이 다른가",
@@ -24,7 +24,7 @@ export const solution = {
       ],
     },
     us: {
-      title: "우리팀 · AI 운영팀",
+      title: "GRANA · AI 운영팀",
       items: [
         "매장·상품 정보로 오늘 필요한 홍보 업무를 먼저 준비합니다",
         "사장님 승인 후 채널 실행과 결과 기록까지 이어 줍니다",
@@ -34,7 +34,7 @@ export const solution = {
   },
   cycle: {
     label: "업무 흐름",
-    title: "사장님은 중요한 결정만, 나머지는 우리팀이 돕습니다.",
+    title: "사장님은 중요한 결정만, 나머지는 GRANA가 돕습니다.",
     steps: [
       {
         step: "STEP 01",
@@ -74,7 +74,7 @@ export const solution = {
     },
   },
   cta: {
-    title: "오늘 할 홍보부터 우리팀에 맡겨 보세요",
+    title: "오늘 할 홍보부터 GRANA에 맡겨 보세요",
   },
 } as const;
 

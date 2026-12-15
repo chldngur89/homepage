@@ -46,7 +46,7 @@ export function industryLabel(value: string): string {
 
 export function buildDemoRequestText(fields: DemoRequestFields, source: CampaignAttribution): string {
   return [
-    "우리팀 매장 자료 시연 신청",
+    "GRANA 매장 자료 시연 신청",
     "",
     `이름: ${fields.name.trim()}`,
     `이메일: ${fields.email.trim()}`,
@@ -77,12 +77,12 @@ export function buildDemoRequestPayload(fields: DemoRequestFields, source: Campa
     message: buildDemoRequestText(fields, source),
     consent: fields.consent,
     ...source,
-    _subject: "[우리팀] 내 매장 자료로 시연 신청",
+    _subject: "[GRANA] 내 매장 자료로 시연 신청",
   };
 }
 
 export function demoRequestMailto(recipient: string, text: string): string {
-  return `mailto:${recipient}?subject=${encodeURIComponent("[우리팀] 내 매장 자료로 시연 신청")}&body=${encodeURIComponent(text)}`;
+  return `mailto:${recipient}?subject=${encodeURIComponent("[GRANA] 내 매장 자료로 시연 신청")}&body=${encodeURIComponent(text)}`;
 }
 
 export function usableFormId(value: string | undefined): string | null {

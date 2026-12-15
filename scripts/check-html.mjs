@@ -211,12 +211,13 @@ const apps = JSON.parse(await readFile(path.join(process.cwd(), "src/content/app
 const productUrl = "/try";
 
 // 홈의 핵심 문구가 초기 HTML 에 들어 있는가 (크롤러 · NotebookLM 이 보는 내용)
-check("한국어 홈에 상품 홍보 가치 문구 없음", ko.includes("오늘 쓸 홍보물 한 세트"));
-check("한국어 홈에 상품 사진과 짧은 설명 범위 없음", ko.includes("상품 사진과 짧은 설명"));
-check("한국어 홈에 CTA 없음", ko.includes("내 상품 홍보물 만들어보기"));
-check("영어 홈에 상품 홍보 가치 문구 없음", en.includes("A promotion ready to save"));
-check("영어 홈에 CTA 없음", en.includes("Create my product promotion"));
-check("한국어 홈에 영문 CTA 혼입", !ko.includes("Create my product promotion"));
+// GRANA 시안 v2(2026-12-15): 첫 화면 제목·설명과 '매출 씨앗' 문구
+check("한국어 홈에 첫 화면 제목 없음", ko.includes("OK만 누르세요."));
+check("한국어 홈에 '확인 전에는 내보내지 않음' 문구 없음", ko.includes("확인하지 않은 것은 아무것도 내보내지 않습니다."));
+check("한국어 홈에 '매출 씨앗' 문구 없음", ko.includes("매출 씨앗이 됩니다."));
+check("영어 홈에 첫 화면 제목 없음", en.includes("press OK."));
+check("영어 홈에 '확인 전에는 내보내지 않음' 문구 없음", en.includes("Nothing goes out until you have checked it."));
+check("한국어 홈에 영문 CTA 혼입", !ko.includes("Try it without signing up"));
 
 // 주 CTA 가 제품에 닿는가.
 //
@@ -230,8 +231,8 @@ function ctaTargets(html, label) {
 }
 
 for (const [name, html, label] of [
-  ["한국어 홈", ko, "내 상품 홍보물 만들어보기"],
-  ["영어 홈", en, "Create my product promotion"],
+  ["한국어 홈", ko, "가입 없이 써보기"],
+  ["영어 홈", en, "Try it without signing up"],
 ]) {
   const targets = ctaTargets(html, label);
   check(`${name}에 주 CTA 링크가 없음`, targets.length > 0);
@@ -249,9 +250,19 @@ for (const [name, html, label] of [
 check("영어 홈의 한국어 전용 링크에 hreflang 표시 없음", /<a [^>]*hreflang="ko"/i.test(en));
 check("한국어 홈에 불필요한 hreflang 표시", !/<a [^>]*hreflang=/i.test(ko));
 
-// 목업 안 문구가 텍스트로 남는가 (GEO)
-check("한국어 홈에 실제 결과 예시 없음", ko.includes("제주 감귤 3kg"));
-check("영어 홈에 실제 결과 예시 없음", en.includes("Example product"));
+// 시연 신청 버튼이 시연 신청 양식으로 가는가 (첫 화면 · 마지막 CTA)
+for (const [name, html] of [["한국어 홈", ko], ["영어 홈", en]]) {
+  const demo = html.match(/<a [^>]*href="([^"]*)"[^>]*>(?:내 매장 시연 신청|Request a store demo) <span/g) ?? [];
+  check(`${name}에 시연 신청 버튼이 둘(첫 화면·마지막 CTA)이 아님 (실제 ${demo.length})`, demo.length === 2);
+  check(
+    `${name}의 시연 신청 버튼이 /first-use#demo-request 로 가지 않음`,
+    demo.every((a) => a.includes('href="/first-use#demo-request"')),
+  );
+}
+
+// 데모 화면 안 문구가 텍스트로 남는가 (GEO)
+check("한국어 홈에 데모 카드 문구 없음", ko.includes("연말 단체석 안내문"));
+check("영어 홈에 데모 카드 문구 없음", en.includes("year-end group seating"));
 
 // ─────────────────────────────────────────────────────────────────────────
 // heading 구조 — 프리렌더된 **모든** 문서
@@ -383,7 +394,13 @@ let labelledbyChecked = 0;
 
 for (const filePath of documents) {
   const name = path.relative(distDir, filePath);
-  const html = scannable(await readFile(filePath, "utf8"));
+  const raw = await readFile(filePath, "utf8");
+  const html = scannable(raw);
+
+  // 서비스 이름은 GRANA 하나다. 본문뿐 아니라 title·메타·JSON-LD·대체 텍스트까지 원문 전체를 본다.
+  // 이미 나간 게시물 링크의 캠페인 값(wooriteam_first_use)은 소문자라 걸리지 않는다.
+  const oldNames = raw.match(/우리팀|WooriTeam|WOORITEAM/g) ?? [];
+  check(`${name} 에 옛 이름이 ${oldNames.length}번 나온다 (서비스 이름은 GRANA 다)`, oldNames.length === 0);
 
   // 문서에 h1 이 정확히 하나
   const h1Count = (html.match(/<h1[\s>]/gi) ?? []).length;

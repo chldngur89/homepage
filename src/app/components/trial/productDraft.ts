@@ -35,5 +35,5 @@ export function validatePhoto(file: Pick<File, "size" | "type">): string | null 
 }
 export function draftFileName(name: string, extension: "png" | "txt") {
   const safe = name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "").trim().slice(0, 40) || "내상품";
-  return `우리팀_${safe}_홍보물.${extension}`;
+  return `GRANA_${safe}_홍보물.${extension}`;
 }

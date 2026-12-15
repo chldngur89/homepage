@@ -45,10 +45,10 @@
 export const demo = {
   hero: {
     eyebrow: "데모",
-    titleLine1: "우리팀이 일하는",
+    titleLine1: "GRANA가 일하는",
     titleLine2: "하루 한 사이클",
     body: "정보 등록 → 업무 준비 → 사장님 승인 → 실행 관리. 실제 화면처럼 짧게 보여 드립니다.",
-    disclaimer: "시뮬레이션입니다. 실제 실행은 WooriTeam 앱에서 이어집니다.",
+    disclaimer: "시뮬레이션입니다. 실제 실행은 GRANA 앱에서 이어집니다.",
   },
   bridge: {
     label: "다음 역할",
@@ -59,7 +59,7 @@ export const demo = {
   simulate: {
     label: "시뮬레이션",
     title: "한 사이클 보기",
-    subtitle: "실제 실행은 WooriTeam 앱에서 이루어집니다.",
+    subtitle: "실제 실행은 GRANA 앱에서 이루어집니다.",
     button: "업무 사이클 시뮬레이션",
     again: "다시 보기",
     done: "여기까지가 시연입니다.",

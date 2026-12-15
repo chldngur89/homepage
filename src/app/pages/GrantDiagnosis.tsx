@@ -213,7 +213,7 @@ export default function GrantDiagnosis() {
                 <p className={LABEL}>업종</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {INDUSTRIES.map((item) => (
-                    <button key={item} type="button" className={chipClass(industry === item)} onClick={() => setIndustry(item)}>
+                    <button key={item} type="button" aria-pressed={industry === item} className={chipClass(industry === item)} onClick={() => setIndustry(item)}>
                       {item}
                     </button>
                   ))}
@@ -229,18 +229,18 @@ export default function GrantDiagnosis() {
                 <p className={LABEL}>시·군·구</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {REGIONS.map((item) => (
-                    <button key={item} type="button" className={chipClass(region === item)} onClick={() => setRegion(item)}>
+                    <button key={item} type="button" aria-pressed={region === item} className={chipClass(region === item)} onClick={() => setRegion(item)}>
                       {item}
                     </button>
                   ))}
                 </div>
-                <input className={FIELD} value={region} onChange={(event) => setRegion(event.target.value)} placeholder="고양시, 은평구, 서울 강남구" />
+                <input className={FIELD} aria-label="시·군·구 직접 입력" value={region} onChange={(event) => setRegion(event.target.value)} placeholder="고양시, 은평구, 서울 강남구" />
               </div>
               <div>
                 <p className={LABEL}>업력</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {TENURE.map((item) => (
-                    <button key={item.id} type="button" className={chipClass(tenure === item.id)} onClick={() => setTenure(item.id)}>
+                    <button key={item.id} type="button" aria-pressed={tenure === item.id} className={chipClass(tenure === item.id)} onClick={() => setTenure(item.id)}>
                       {item.label}
                     </button>
                   ))}
@@ -249,8 +249,8 @@ export default function GrantDiagnosis() {
               <div>
                 <p className={LABEL}>상시 직원이 5명 미만입니다</p>
                 <div className="mt-2 flex gap-2">
-                  <button type="button" className={chipClass(underFive)} onClick={() => setUnderFive(true)}>예</button>
-                  <button type="button" className={chipClass(!underFive)} onClick={() => setUnderFive(false)}>아니오</button>
+                  <button type="button" aria-pressed={underFive} className={chipClass(underFive)} onClick={() => setUnderFive(true)}>예</button>
+                  <button type="button" aria-pressed={!underFive} className={chipClass(!underFive)} onClick={() => setUnderFive(false)}>아니오</button>
                 </div>
               </div>
               {error ? <p className="text-[15px] text-ink">{error}</p> : null}
