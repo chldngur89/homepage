@@ -3,6 +3,7 @@ import { LocaleLink } from "@/app/components/LocaleLink";
 import { useCopy } from "@/app/i18n/useCopy";
 import { useProductCta } from "@/app/components/page";
 import type { Dictionary } from "@/content";
+import { AppShot } from "./AppShot";
 import { BrLines, GRANA_ICON, GRANA_MASCOT, seedSrc, type SeedColor } from "./assets";
 
 type HomeCopy = Dictionary["home"];
@@ -15,8 +16,7 @@ function SeedImg({ color, face = "base" }: { color: SeedColor; face?: "base" | "
 }
 
 const WHO_SEEDS: SeedColor[] = ["coral", "pink", "deep"];
-const TASK_SEEDS: SeedColor[] = ["coral", "pink", "deep"];
-const TASK_CHIP = ["chip wait", "chip warn", "chip"];
+const DASH_SHOTS = ["booking", "working", "done"] as const;
 const FIELD_SEEDS: SeedColor[] = ["coral", "pink"];
 
 export function GranaSections({ t }: { t: HomeCopy }) {
@@ -66,69 +66,23 @@ export function GranaSections({ t }: { t: HomeCopy }) {
             </ul>
           </div>
           <div>
-            <figure className="win" data-rv="" aria-label={p.windowLabel}>
-              <span className="peek" aria-hidden="true">
-                <img src={GRANA_MASCOT} alt="" width={484} height={544} loading="lazy" decoding="async" />
-              </span>
-              <div aria-hidden="true">
-                <div className="win-bar">
-                  <img src={GRANA_ICON} alt="" width={232} height={242} />
-                  GRANA
-                  <div className="win-tabs">
-                    {p.tabs.map((tab, i) => (
-                      <span key={tab} className={i === 1 ? "on" : undefined}>
-                        {tab}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="win-body">
-                  <div className="chat">
-                    <p className="from" style={vars({ "--i": "0" })}>
-                      <img src={GRANA_ICON} alt="" width={232} height={242} />
-                      GRANA
-                    </p>
-                    <p className="m2" style={vars({ "--i": "0" })}>
-                      {p.message1}
-                    </p>
-                    <div className="m2 plan" style={vars({ "--i": "1" })}>
-                      {p.plan.map((row) => (
-                        <div key={row.key} className="plan-row">
-                          <span>{row.key}</span>
-                          {row.value}
-                        </div>
-                      ))}
-                      <div className="plan-act">
-                        <span className="pill line">{p.edit}</span>
-                        <span className="pill ok">{p.ok}</span>
-                      </div>
+            <div className="pstage">
+              <div className="grain" aria-hidden="true" />
+              <div className="mem">
+                <h3>{p.memoryTitle}</h3>
+                <dl>
+                  {p.memory.map((row) => (
+                    <div key={row.key}>
+                      <dt>{row.key}</dt>
+                      <dd>{row.value}</dd>
                     </div>
-                    <p className="m2 me" style={vars({ "--i": "2" })}>
-                      {p.reply}
-                    </p>
-                    <p className="m2" style={vars({ "--i": "3" })}>
-                      {p.message2}
-                    </p>
-                  </div>
-                  <div className="mem">
-                    <h3>{p.memoryTitle}</h3>
-                    <dl>
-                      {p.memory.map((row) => (
-                        <div key={row.key}>
-                          <dt>{row.key}</dt>
-                          <dd>{row.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p className="cap">{p.memoryNote}</p>
-                  </div>
-                </div>
+                  ))}
+                </dl>
+                <p className="cap">{p.memoryNote}</p>
               </div>
-            </figure>
-            <div className="win-foot cap">
-              <span>{p.caption}</span>
-              <span>{p.captionNote}</span>
+              <AppShot name="post" alt={p.screenAlt} />
             </div>
+            <p className="shot-note cap">{t.screenNote}</p>
           </div>
         </div>
       </section>
@@ -182,49 +136,18 @@ export function GranaSections({ t }: { t: HomeCopy }) {
           </h2>
           <div className="dstage">
             <div className="grain" aria-hidden="true" />
-            <span className="dseed s1" aria-hidden="true">
-              <SeedImg color="coral" face="happy" />
-            </span>
-            <span className="dseed s2" aria-hidden="true">
-              <SeedImg color="light" />
-            </span>
-            <figure className="dash" data-rv="" aria-label={r.figureLabel}>
-              <div aria-hidden="true">
-                <div className="dash-head">
-                  <img src={GRANA_ICON} alt="" width={232} height={242} />
-                  <b>{r.head}</b>
-                  <span className="time">{r.day}</span>
-                </div>
-                <ul className="stats">
-                  {r.stats.map((label, i) => (
-                    <li key={label} className={i === 0 || i === 3 ? "stat hl" : "stat"}>
-                      {label}
-                      <b>
-                        ○{r.unit ? <small>{r.unit}</small> : null}
-                      </b>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="dlist">
-                  {r.tasks.map((task, i) => (
-                    <li key={task.title}>
-                      <SeedImg color={TASK_SEEDS[i] ?? "red"} />
-                      {task.title}
-                      <span className={TASK_CHIP[i] ?? "chip"}>{task.status}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="dnext">
-                  <span>{r.nextLabel}</span>
-                  {r.next}
-                </p>
-              </div>
-              <figcaption className="dash-foot cap">
-                <span>{r.caption}</span>
-                <span>{r.captionNote}</span>
-              </figcaption>
-            </figure>
+            {/* 좁은 화면에서는 옆으로 넘겨 본다. 키보드로도 넘길 수 있게 초점을 받는다. */}
+            <ul className="dshots" tabIndex={0} aria-label={r.listLabel}>
+              {r.screens.map((screen, i) => (
+                <li key={screen.name}>
+                  <h3>{screen.name}</h3>
+                  <p>{screen.body}</p>
+                  <AppShot name={DASH_SHOTS[i] ?? "done"} alt={screen.alt} />
+                </li>
+              ))}
+            </ul>
           </div>
+          <p className="shot-note cap">{t.screenNote}</p>
         </div>
       </section>
 

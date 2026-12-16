@@ -554,12 +554,10 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
     });
   }
 
-  /* ── 나머지 섹션: 나타남 · 대화 재생 ── */
+  /* ── 나머지 섹션: 나타남 ── */
   const reveal = Array.from(root.querySelectorAll<HTMLElement>("[data-rv]"));
-  const chat = root.querySelector<HTMLElement>(".chat");
   if (!MO) {
     reveal.forEach((e) => e.classList.add("in"));
-    chat?.classList.add("play");
   } else {
     const io = new IntersectionObserver(
       (es) =>
@@ -579,19 +577,6 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
       io.observe(e);
     });
     cleanups.push(() => io.disconnect());
-    if (chat) {
-      const io2 = new IntersectionObserver(
-        (es) => {
-          if (es[0]?.isIntersecting) {
-            chat.classList.add("play");
-            io2.disconnect();
-          }
-        },
-        { threshold: 0.45 },
-      );
-      io2.observe(chat);
-      cleanups.push(() => io2.disconnect());
-    }
   }
 
   return () => {

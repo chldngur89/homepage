@@ -68,10 +68,10 @@ describe("Home — 문구와 링크", () => {
     expect(ko).toContain("매출 씨앗은 GRANA가 키웁니다.");
   });
 
-  it("데모 화면에는 '데모'·'화면 예시' 표시가 붙고, 숫자는 ○ 로 둔다", () => {
+  it("데모 화면에는 '데모'·'화면 예시' 표시가 붙고, 기록에 없는 값은 ○ 로 둔다", () => {
     expect(ko).toContain("데모 화면");
     expect(ko).toContain("화면 예시");
-    expect(ko).toContain("○○,○○○원");
+    expect(ko).toContain("기록에 없는 값은 ○로 둡니다.");
   });
 
   it("현장 사진과 지명은 홈에 없다", () => {
@@ -122,6 +122,24 @@ describe("Home — 한 사이클 영상", () => {
     expect(ko).toContain("휴대폰 알림과 자동 게시는 준비 중");
     expect(en).toMatch(/phone alerts and automatic posting are still being built/i);
     expect(en).toMatch(/screens are in Korean/i);
+  });
+});
+
+describe("Home — 앱 화면 사진", () => {
+  const shots = [...ko.matchAll(/<img src="\/grana\/app-[a-z]+\.webp"[^>]*>/g)].map((m) => m[0]);
+
+  it("제품 화면 한 장과 대시보드 세 장이 있고, 모두 내용을 설명하는 대체 글이 있다", () => {
+    expect(shots).toHaveLength(4);
+    for (const shot of shots) expect(shot).toMatch(/alt="앱 화면: [^"]{20,}"/);
+  });
+
+  it("두 곳 모두 시연 화면·가상 매장·준비 중인 기능을 밝힌다", () => {
+    expect(ko.match(/GRANA 앱 시연 화면입니다\. 매장과 손님은 가상이고/g)).toHaveLength(2);
+    expect(en.match(/Demo screens of the GRANA app, in Korean/g)).toHaveLength(2);
+  });
+
+  it("매장 정보 카드는 화면 속 게시물과 같은 가게·상품·가격이다", () => {
+    for (const value of ["골목김치찌개", "돼지고기 김치찌개", "9,000원"]) expect(ko).toContain(`<dd>${value}</dd>`);
   });
 });
 
