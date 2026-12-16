@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { LocaleProvider } from "@/app/i18n/LocaleContext";
 import type { Locale } from "@/content/locales";
+import { cycleAt } from "@/app/components/grana/cycle";
 import Home from "./Home";
 
 /**
@@ -94,5 +95,49 @@ describe("Home — 문구와 링크", () => {
 
   it("움직임 일시정지 버튼은 JS 가 붙기 전까지 숨겨져 있다", () => {
     expect(ko).toMatch(/<button class="g-pause"[^>]*hidden/);
+  });
+});
+
+describe("Home — 한 사이클 영상", () => {
+  const video = ko.match(/<video\b[^>]*>/)?.[0] ?? "";
+
+  it("첫 화면 바로 아래, 일하는 방식보다 먼저 나온다", () => {
+    expect(ko.indexOf("g-hero")).toBeLessThan(ko.indexOf("<video"));
+    expect(ko.indexOf("<video")).toBeLessThan(ko.indexOf('id="flow"'));
+  });
+
+  it("끝나면 처음부터 다시 돌고, iPhone 에서 전체 화면으로 튀지 않는다", () => {
+    expect(video).toMatch(/\bloop\b/);
+    expect(video).toMatch(/playsinline/i);
+    expect(ko).toContain("/grana/cycle.mp4");
+    expect(video).toContain('poster="/grana/cycle-poster.jpg"');
+  });
+
+  it("움직임 줄이기 설정을 지키려고 autoplay 속성은 쓰지 않는다 (화면에 들어오면 스크립트가 튼다)", () => {
+    expect(video).not.toMatch(/autoplay/i);
+  });
+
+  it("무엇이 나오는 영상인지 이름이 있고, 예시이며 준비 중인 기능을 밝힌다", () => {
+    expect(video).toMatch(/aria-label="[^"]+"/);
+    expect(ko).toContain("휴대폰 알림과 자동 게시는 준비 중");
+    expect(en).toMatch(/phone alerts and automatic posting are still being built/i);
+    expect(en).toMatch(/screens are in Korean/i);
+  });
+});
+
+describe("cycleAt — 영상 시각에 맞는 단계", () => {
+  it.each([
+    [0, 0, 0],
+    [4, 0, 0],
+    [7, 0, 1],
+    [10.3, 0, 2],
+    [12, 0, 3],
+    [18, 1, 0],
+    [24, 1, 1],
+    [26.9, 1, 2],
+    [29, 1, 3],
+    [36, 1, 3],
+  ])("%s초 → %s번째 일, %s번째 단계", (t, round, step) => {
+    expect(cycleAt(t)).toEqual({ round, step });
   });
 });

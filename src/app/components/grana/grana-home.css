@@ -365,6 +365,48 @@ html.mo .gh .g-card{animation:gCard .8s var(--spring) .42s both}
 @keyframes gCard{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
 html.mo .gh .g-hero:not(.live) .g-seed{opacity:0;animation:gShow 0s 2s both}
 @keyframes gShow{to{opacity:1}}
+/* 한 사이클 영상 (GranaCycle.tsx) */
+.gh .g-cyc{padding:clamp(88px,8vw,128px) 20px 0}
+.gh .g-cyc-in{max-width:1480px;margin:0 auto;padding:0 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(40px,5vw,96px);
+  grid-template-areas:". phone" "head phone" "guide phone" "foot phone" ". phone"}
+.gh .g-cyc-head{grid-area:head}
+.gh .g-cyc-guide{grid-area:guide;margin-top:36px}
+.gh .g-cyc-foot{grid-area:foot;margin-top:28px}
+.gh .g-cyc h2{margin-top:18px;font-size:var(--t-h2);font-weight:620;line-height:1.24;letter-spacing:-.018em}
+.gh .g-cyc .g-lead{margin-top:18px;max-width:30em;color:var(--body)}
+.gh .g-cyc-phone{--w:clamp(280px,calc((100svh - 132px)*.46),372px);grid-area:phone;align-self:start;justify-self:center;width:var(--w);padding:9px;border-radius:calc(var(--w)*.146);background:#E3E3E6;box-shadow:0 34px 70px -30px rgba(92,36,46,.42),0 0 0 1px rgba(42,26,29,.06)}
+.gh .g-cyc-phone video{display:block;width:100%;height:auto;aspect-ratio:720/1566;object-fit:cover;border-radius:calc(var(--w)*.121);background:#F6F1EC}
+.gh .g-cyc-rounds{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--soft)}
+.gh .g-cyc-rounds .on{color:var(--brand);font-weight:650}
+.gh .g-cyc-steps{list-style:none;margin:14px 0 0 -14px;max-width:360px}
+.gh .g-cyc-steps li{display:flex;align-items:center;gap:14px;height:52px;padding:0 14px;border-radius:14px;font-size:17px;color:var(--body);transition:background-color .25s}
+.gh .g-cyc-steps i{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#EADFD7;font-style:normal;font-size:14px;font-weight:650;line-height:1;color:var(--body);transition:background-color .25s,color .25s}
+.gh .g-cyc-steps .on{background:#fff;color:var(--ink);font-weight:650}
+.gh .g-cyc-steps .on i,.gh .g-cyc-steps .done i{background:var(--brand);color:#fff}
+.gh .g-cyc-btn{height:44px;padding:0 18px 0 15px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;background:#fff;box-shadow:inset 0 0 0 1px #D6C7BE;font-size:15px;font-weight:600;color:var(--ink)}
+.gh .g-cyc-btn[hidden]{display:none}
+.gh .g-cyc-btn svg{width:14px;height:14px}
+.gh .g-cyc-note{margin-top:16px;max-width:34em;font-size:14px;line-height:1.65;color:var(--soft)}
+@media (min-width:761px) and (max-width:1000px){
+  .gh .g-cyc-in{grid-template-columns:minmax(0,1fr) auto}
+  .gh .g-cyc-phone{--w:280px}
+}
+@media (max-width:760px){
+  .gh .g-cyc{padding-top:72px}
+  .gh .g-cyc-in{display:flex;flex-direction:column;align-items:stretch;padding:0 4px}
+  .gh .g-cyc h2{margin-top:12px}
+  .gh .g-cyc .g-lead{margin-top:12px;font-size:16px}
+  .gh .g-cyc-guide{margin-top:24px}
+  .gh .g-cyc-phone{--w:clamp(250px,calc((100svh - 190px)*.46),320px);align-self:center;margin-top:18px}
+  .gh .g-cyc-foot{margin-top:22px;text-align:center}
+  .gh .g-cyc-note{margin:14px auto 0;text-align:left}
+  /* 폰 바로 위에서 지금 단계만 펼쳐 보여 준다 */
+  .gh .g-cyc-steps[data-ready]{display:flex;gap:6px;margin:10px 0 0;max-width:none}
+  .gh .g-cyc-steps[data-ready] li{height:44px;padding:0 8px;gap:9px;font-size:16px}
+  .gh .g-cyc-steps[data-ready] li:not(.on){padding:0 2px}
+  .gh .g-cyc-steps[data-ready] .on{flex:1;min-width:0}
+  .gh .g-cyc-steps[data-ready] li:not(.on) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 .gh .g-flow{position:relative;padding:clamp(104px,10vw,150px) 20px 0}
 .gh .g-fin{max-width:1480px;margin:0 auto;padding:0 64px}
 .gh .g-flow h2{font-size:var(--t-h2);font-weight:620;line-height:1.24;letter-spacing:-.018em;max-width:16em}

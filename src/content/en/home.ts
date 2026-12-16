@@ -30,6 +30,21 @@ export const home: DeepWiden<HomeCopy> = {
     pause: "Pause motion",
     play: "Play motion",
   },
+  cycle: {
+    label: "See one full cycle",
+    titleLine1: "From alert to done,",
+    titleLine2: "it takes one OK.",
+    body: "Two tasks from start to finish: a lunch post and a dinner booking.",
+    rounds: [
+      { time: "10:30 AM", name: "Post a promotion" },
+      { time: "3:20 PM", name: "Take a booking" },
+    ],
+    steps: ["An alert arrives", "Open and check", "Press OK", "GRANA does the rest"],
+    videoLabel: "Example video of the GRANA app. An alert arrives, you open and check it, you press OK, and GRANA finishes the rest. No sound.",
+    pause: "Pause video",
+    play: "Play video",
+    note: "An example made with a fictional store. The screens are in Korean. Phone alerts and automatic posting are still being built; for now you post the finished text and photo yourself.",
+  },
   flow: {
     label: "How it works",
     titleLine1: "The records your store keeps",
