@@ -2,7 +2,6 @@
 export const firstCampaign = {
   id: "wooriteam_first_use",
   path: "/first-use",
-  cta: "내 매장 자료로 시연 신청하기",
   testedOn: "2026년 11월 28일",
   assets: {
     image: "/campaigns/first-use/citrus-image.png",

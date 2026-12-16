@@ -49,9 +49,7 @@ const PAGES = [
   { route: "/solution", locale: "ko", hasEnglish: true },
   { route: "/pricing", locale: "ko", hasEnglish: true },
   { route: "/grant", locale: "ko", hasEnglish: false },
-  { route: "/demo", locale: "ko", hasEnglish: false },
   { route: "/first-use", locale: "ko", hasEnglish: false },
-  { route: "/try", locale: "ko", hasEnglish: false },
   { route: "/contact", locale: "ko", hasEnglish: true },
   { route: "/en", locale: "en", hasEnglish: true },
   { route: "/en/solution", locale: "en", hasEnglish: true },
@@ -207,7 +205,7 @@ const ko = pageHtml.get("/");
 const en = pageHtml.get("/en");
 
 const apps = JSON.parse(await readFile(path.join(process.cwd(), "src/content/apps.json"), "utf8"));
-const productUrl = "/try";
+const productUrl = apps.apps.find((app) => app.id === "cmo").url;
 
 // 홈의 핵심 문구가 초기 HTML 에 들어 있는가 (크롤러 · NotebookLM 이 보는 내용)
 // GRANA 시안 v2(2026-12-15): 첫 화면 제목·설명과 '매출 씨앗' 문구
@@ -216,7 +214,7 @@ check("한국어 홈에 '확인 전에는 내보내지 않음' 문구 없음", k
 check("한국어 홈에 '매출 씨앗' 문구 없음", ko.includes("매출 씨앗이 됩니다."));
 check("영어 홈에 첫 화면 제목 없음", en.includes("press OK."));
 check("영어 홈에 '확인 전에는 내보내지 않음' 문구 없음", en.includes("Nothing goes out until you have checked it."));
-check("한국어 홈에 영문 CTA 혼입", !ko.includes("Try it without signing up"));
+check("한국어 홈에 영문 CTA 혼입", !ko.includes("Try the GRANA demo"));
 
 // 주 CTA 가 제품에 닿는가.
 //
@@ -224,21 +222,31 @@ check("한국어 홈에 영문 CTA 혼입", !ko.includes("Try it without signing
 // 페이지의 똑같은 라벨은 제품 앱으로 가고 있었다. 같은 문구가 페이지마다 다른
 // 곳으로 가는 상태였고, 사이트에서 구매 의도가 가장 높은 요소가 제품에 닿지
 // 않았다. 목적지는 눈으로 보이지 않아 조용히 어긋나므로 여기서 고정한다.
-function ctaTargets(html, label) {
-  const anchors = html.match(new RegExp(`<a [^>]*>${label}</a>`, "g")) ?? [];
-  return anchors.map((anchor) => anchor.match(/href="([^"]*)"/)?.[1]);
+//
+// 2026-12-16: 시연·데모·체험 버튼이 /try, /demo, /first-use 양식으로 흩어져
+// 있었다. 이제 "시연"이라고 적힌 링크는 **어느 페이지에 있든** 앱으로 가고,
+// 내린 페이지로 가는 링크는 하나도 없어야 한다.
+const text = (anchor) => anchor.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+for (const [route, html] of pageHtml) {
+  const anchors = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  const hrefOf = (anchor) => anchor.match(/href="([^"]*)"/)?.[1] ?? "";
+  for (const anchor of anchors) {
+    if (/시연하기|Try the (?:GRANA )?demo/.test(text(anchor))) {
+      check(`${route} 의 "${text(anchor)}" 가 앱(${productUrl})이 아니라 ${hrefOf(anchor)} 로 감`, hrefOf(anchor) === productUrl);
+    }
+    if (/무료 진단 받기|Free grant check/.test(text(anchor))) {
+      check(`${route} 의 "${text(anchor)}" 가 /grant 가 아니라 ${hrefOf(anchor)} 로 감`, hrefOf(anchor) === "/grant");
+    }
+    check(`${route} 에 내린 페이지 링크가 남음: ${hrefOf(anchor)}`, !/^\/(?:demo|try)(?:[/?#]|$)/.test(hrefOf(anchor)));
+  }
 }
-
-for (const [name, html, label] of [
-  ["한국어 홈", ko, "가입 없이 써보기"],
-  ["영어 홈", en, "Try it without signing up"],
+for (const [name, html, demo, diagnosis] of [
+  ["한국어 홈", ko, "GRANA 시연하기", "무료 진단 받기"],
+  ["영어 홈", en, "Try the GRANA demo", "Free grant check"],
 ]) {
-  const targets = ctaTargets(html, label);
-  check(`${name}에 주 CTA 링크가 없음`, targets.length > 0);
-  check(
-    `${name}의 주 CTA 가 제품(${productUrl})으로 가지 않음`,
-    targets.every((href) => href === productUrl),
-  );
+  const count = (label) => (html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? []).filter((a) => text(a).startsWith(label)).length;
+  check(`${name}에 시연 버튼이 둘(첫 화면·마지막)이 아님 (실제 ${count(demo)})`, count(demo) === 2);
+  check(`${name}에 진단 버튼이 둘(첫 화면·마지막)이 아님 (실제 ${count(diagnosis)})`, count(diagnosis) === 2);
 }
 
 // 영문 화면에서 한국어 전용 링크가 언어 표시를 갖는가.
@@ -248,16 +256,6 @@ for (const [name, html, label] of [
 // 출력하고 HTML 속성명은 대소문자를 구분하지 않으므로 대소문자 무시로 찾는다.
 check("영어 홈의 한국어 전용 링크에 hreflang 표시 없음", /<a [^>]*hreflang="ko"/i.test(en));
 check("한국어 홈에 불필요한 hreflang 표시", !/<a [^>]*hreflang=/i.test(ko));
-
-// 시연 신청 버튼이 시연 신청 양식으로 가는가 (첫 화면 · 마지막 CTA)
-for (const [name, html] of [["한국어 홈", ko], ["영어 홈", en]]) {
-  const demo = html.match(/<a [^>]*href="([^"]*)"[^>]*>(?:내 매장 시연 신청|Request a store demo) <span/g) ?? [];
-  check(`${name}에 시연 신청 버튼이 둘(첫 화면·마지막 CTA)이 아님 (실제 ${demo.length})`, demo.length === 2);
-  check(
-    `${name}의 시연 신청 버튼이 /first-use#demo-request 로 가지 않음`,
-    demo.every((a) => a.includes('href="/first-use#demo-request"')),
-  );
-}
 
 // 데모 화면 안 문구가 텍스트로 남는가 (GEO)
 check("한국어 홈에 데모 카드 문구 없음", ko.includes("연말 단체석 안내문"));

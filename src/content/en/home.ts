@@ -9,8 +9,6 @@ export const home: DeepWiden<HomeCopy> = {
     titleLine2: "press OK.",
     bodyLine1: "GRANA reads your store's records, finds this week's tasks and prepares them first.",
     bodyLine2: "Nothing goes out until you have checked it.",
-    demoCta: "Request a store demo",
-    tryCta: "Try it without signing up",
   },
   card: {
     title: "This week's tasks",

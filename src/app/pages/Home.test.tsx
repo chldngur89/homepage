@@ -58,8 +58,8 @@ describe("Home — 문구와 링크", () => {
   it("첫 화면 제목과 두 버튼이 JS 없이도 첫 HTML 에 있다", () => {
     expect(ko).toContain("사장님은");
     expect(ko).toContain("OK만 누르세요.");
-    expect(ko).toMatch(/<a [^>]*href="\/first-use#demo-request"[^>]*>내 매장 시연 신청/);
-    expect(ko).toMatch(/<a [^>]*href="\/try"[^>]*>가입 없이 써보기<\/a>/);
+    expect(ko).toMatch(/<a [^>]*href="https:\/\/web-neon-nu-89\.vercel\.app\/"[^>]*>GRANA 시연하기/);
+    expect(ko).toMatch(/<a [^>]*href="\/grant"[^>]*>무료 진단 받기<\/a>/);
   });
 
   it("'매출 씨앗' 문구가 일하는 방식·CTA 에 있다", () => {
@@ -87,7 +87,9 @@ describe("Home — 문구와 링크", () => {
   });
 
   it("영문 홈의 한국어 전용 링크에는 hreflang=\"ko\" 가 붙는다", () => {
-    expect(en).toMatch(/<a [^>]*href="\/first-use#demo-request"[^>]*hrefLang="ko"|<a [^>]*hrefLang="ko"[^>]*href="\/first-use#demo-request"/i);
+    const links = en.match(/<a [^>]*href="(?:https:\/\/web-neon-nu-89\.vercel\.app\/|\/grant)"[^>]*>/g) ?? [];
+    expect(links).toHaveLength(4);
+    for (const link of links) expect(link).toMatch(/hrefLang="ko"/i);
   });
 
   it("움직임 일시정지 버튼은 JS 가 붙기 전까지 숨겨져 있다", () => {

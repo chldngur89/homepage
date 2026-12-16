@@ -286,6 +286,7 @@ html.mo .gh [data-rv]{opacity:1!important;transform:none!important}
 .gh .g-hero h1 .ln{display:block}
 .gh .g-lede{margin-top:20px;max-width:29em;font-size:18px;line-height:1.7;color:var(--body)}
 .gh .g-ctas{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gh .g-note{margin-top:14px;font-size:14px;line-height:1.6;color:var(--body)}
 .gh .g-b{height:54px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;transition:transform .45s var(--spring),background-color .2s,box-shadow .2s}
 .gh .g-b1{background:var(--brand);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(142,15,40,.7)}
 .gh .g-b1:hover{background:var(--crown);transform:translateY(-2px)}
@@ -353,11 +354,12 @@ html.mo .gh [data-rv]{opacity:1!important;transform:none!important}
 .gh .g-pause[aria-pressed="true"] .pl{display:block}
 .gh .g-pause[aria-pressed="true"] .pa{display:none}
 .gh .g-pause[hidden]{display:none}
-html.mo .gh .g-eye,html.mo .gh .g-hero h1 .ln,html.mo .gh .g-lede,html.mo .gh .g-ctas{animation:gIn .62s var(--out) both}
+html.mo .gh .g-eye,html.mo .gh .g-hero h1 .ln,html.mo .gh .g-lede,html.mo .gh .g-ctas,html.mo .gh .g-note{animation:gIn .62s var(--out) both}
 html.mo .gh .g-hero h1 .ln:nth-child(1){animation-delay:.06s}
 html.mo .gh .g-hero h1 .ln:nth-child(2){animation-delay:.15s}
 html.mo .gh .g-lede{animation-delay:.24s}
 html.mo .gh .g-ctas{animation-delay:.3s}
+html.mo .gh .g-note{animation-delay:.34s}
 html.mo .gh .g-card{animation:gCard .8s var(--spring) .42s both}
 @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes gCard{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}

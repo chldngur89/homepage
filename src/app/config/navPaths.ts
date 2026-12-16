@@ -12,7 +12,6 @@ export const NAV_PATHS = [
   ["technology", "/technology"],
   ["pricing", "/pricing"],
   ["grant", "/grant"],
-  ["demo", "/demo"],
   ["about", "/about"],
   ["ir", "/ir"],
   ["contact", "/contact"],

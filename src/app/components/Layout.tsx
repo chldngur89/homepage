@@ -8,9 +8,8 @@ import {
   pathHreflang,
   stripLocale,
 } from "@/app/i18n/localePath";
-import { LocaleLink } from "./LocaleLink";
+import { useProductCta } from "./page";
 import { GRANA_WORDMARK } from "./grana/assets";
-import { GRANT_OPEN, visibleNavPaths } from "@/app/config/grantService";
 import { NAV_PATHS } from "@/app/config/navPaths";
 import type { Locale } from "@/content/locales";
 
@@ -36,6 +35,7 @@ export function Layout() {
   const location = useLocation();
   const locale = useLocale();
   const copy = useCopy().common;
+  const productCta = useProductCta();
 
   // 스크롤 위치는 ScrollRoot 하나가 정한다. 여기서 또 맨 위로 올리면
   // /first-use#demo-request 로 바로 들어온 방문자가 양식이 아니라 첫 화면에 선다.
@@ -46,7 +46,7 @@ export function Layout() {
   const to = (path: string) => localePath(path, locale);
   const switchTo = getLangSwitchTarget(location.pathname, locale);
 
-  const navItems = visibleNavPaths(GRANT_OPEN).map(([key, path]) => ({
+  const navItems = NAV_PATHS.map(([key, path]) => ({
     key,
     path,
     label: copy.nav[key],
@@ -98,12 +98,12 @@ export function Layout() {
             >
               {copy.nav.contact}
             </Link>
-            <LocaleLink
-              to="/first-use#demo-request"
+            <a
+              {...productCta}
               className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors hover:bg-black"
             >
               {copy.cta.request}
-            </LocaleLink>
+            </a>
           </div>
 
           <button
@@ -139,12 +139,12 @@ export function Layout() {
               >
                 {copy.langLabel}
               </Link>
-              <LocaleLink
-                to="/first-use#demo-request"
+              <a
+                {...productCta}
                 className="mt-3.5 flex h-[50px] items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white"
               >
                 {copy.cta.request}
-              </LocaleLink>
+              </a>
             </nav>
           </div>
         )}
@@ -167,8 +167,7 @@ export function Layout() {
                 <FooterLink path="/solution" locale={locale}>{copy.nav.solution}</FooterLink>
                 <FooterLink path="/technology" locale={locale}>{copy.nav.technology}</FooterLink>
                 <FooterLink path="/pricing" locale={locale}>{copy.nav.pricing}</FooterLink>
-                {GRANT_OPEN && <FooterLink path="/grant" locale={locale}>{copy.nav.grant}</FooterLink>}
-                <FooterLink path="/demo" locale={locale}>{copy.nav.demo}</FooterLink>
+                <FooterLink path="/grant" locale={locale}>{copy.nav.grant}</FooterLink>
               </FooterGroup>
               <FooterGroup title={copy.footer.groups.company}>
                 <FooterLink path="/about" locale={locale}>{copy.footer.links.about}</FooterLink>

@@ -9,8 +9,6 @@ export const home = {
     titleLine2: "OK만 누르세요.",
     bodyLine1: "가게 기록에서 이번 주 할 일을 찾아 먼저 준비합니다.",
     bodyLine2: "확인하지 않은 것은 아무것도 내보내지 않습니다.",
-    demoCta: "내 매장 시연 신청",
-    tryCta: "가입 없이 써보기",
   },
   card: {
     title: "이번 주 할 일",

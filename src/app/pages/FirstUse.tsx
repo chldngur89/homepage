@@ -1,11 +1,15 @@
-import { SHELL, Section } from "@/app/components/page";
-import DemoRequestForm from "@/app/components/campaign/DemoRequestForm";
+import { LocaleLink } from "@/app/components/LocaleLink";
+import { SHELL, Section, useProductCta } from "@/app/components/page";
+import { useCopy } from "@/app/i18n/useCopy";
 import { firstCampaign as campaign } from "@/content/firstCampaign";
 
 const heading = "text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.3] tracking-[-0.035em]";
 const eyebrow = "text-sm font-semibold tracking-[0.08em] text-brand";
 
 export default function FirstUse() {
+  const productCta = useProductCta();
+  const { common } = useCopy();
+
   return (
     <div className="bg-ground">
       <section aria-labelledby="first-use-title" className="border-b border-line">
@@ -19,8 +23,8 @@ export default function FirstUse() {
               GRANA가 만든 결과로 GRANA를 소개합니다. 실제 앱에 감귤 상품 정보를 넣고,
               홍보 문구·이미지·10초 영상을 준비한 과정을 확인해 보세요.
             </p>
-            <a href="#demo-request" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
-              {campaign.cta}
+            <a {...productCta} className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
+              {common.cta.primary}
             </a>
             <p className="mt-4 text-sm leading-[1.7] text-ink-3">카페·디저트 매장을 비롯해, 꾸준히 홍보할 상품이 있는 사장님과 함께합니다.</p>
             <div className="mt-9 border-t border-line pt-5 text-sm leading-[1.8] text-ink-2">
@@ -103,30 +107,22 @@ export default function FirstUse() {
         </div>
       </Section>
 
+      {/* 이미 나간 홍보 링크가 #demo-request 로 들어오므로 id 는 그대로 둔다. */}
       <section id="demo-request" aria-labelledby="demo-request-title" className="scroll-mt-24 border-b border-line">
-        <div className={`${SHELL} grid gap-12 py-[clamp(64px,7vw,96px)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
-          <div>
-            <p className={eyebrow}>다음 시연은 사장님 매장으로</p>
-            <h2 id="demo-request-title" className={`${heading} mt-4`}>내 상품으로는<br />어떻게 나올까요?</h2>
-            <p className="mt-6 text-base leading-[1.8] text-ink-2">
-              매장에서 어떤 홍보를 준비하고 싶은지 알려주세요. 신청 내용을 확인하고,
-              시연에 필요한 상품 정보와 사용할 자료를 함께 정합니다.
-            </p>
-            <ol className="mt-8 space-y-6">
-              {[
-                ["신청 내용 확인", "이메일로 필요한 자료와 시연 범위를 안내합니다."],
-                ["자료 확인 후 시연", "사용해도 되는 상품 정보와 자료로 결과를 준비하고 함께 검토합니다."],
-                ["이용 범위 상담", "계속 이용하고 싶으시면 필요한 작업과 비용을 별도로 안내합니다."],
-              ].map(([title, body]) => (
-                <li key={title} className="border-l-2 border-line pl-5">
-                  <h3 className="text-base font-semibold">{title}</h3>
-                  <p className="mt-1 text-base leading-[1.7] text-ink-2">{body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-sm leading-[1.8] text-ink-3">신청만으로 결제나 채널 게시가 진행되지는 않습니다. 사진과 계정 비밀번호는 이 양식에서 받지 않습니다.</p>
+        <div className={`${SHELL} py-[clamp(64px,7vw,96px)]`}>
+          <p className={eyebrow}>다음은 사장님 상품으로</p>
+          <h2 id="demo-request-title" className={`${heading} mt-4`}>내 상품으로는 어떻게 나올까요?</h2>
+          <p className="mt-6 max-w-[38em] text-base leading-[1.8] text-ink-2">
+            같은 앱에서 바로 확인할 수 있습니다. {common.cta.note}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            <a {...productCta} className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
+              {common.cta.primary}
+            </a>
+            <LocaleLink to="/grant" className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-line px-6 py-3 text-base font-semibold">
+              {common.cta.diagnosis}
+            </LocaleLink>
           </div>
-          <DemoRequestForm />
         </div>
       </section>
     </div>

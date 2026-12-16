@@ -4,7 +4,6 @@ import { hasEnglish, localePath, stripLocale } from "../src/app/i18n/localePath"
 import type { Locale } from "../src/content/locales";
 import { CONTACT_EMAIL } from "../src/content/ko/contact";
 import { dictionaries } from "../src/content";
-import { GRANT_OPEN } from "../src/app/config/grantService";
 import { NAV_PATHS } from "../src/app/config/navPaths";
 
 type SeoConfig = {
@@ -36,24 +35,14 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
         "입문형 월 29,000원, 주력형 월 299,000원, 확장형 별도 견적. AI 운영팀 GRANA의 요금제와 자주 묻는 질문을 확인하세요.",
     },
     "/grant": {
-      title: "기업 진단 | GRANA",
-      description: GRANT_OPEN
-        ? "매장 이름과 지역, 업종으로 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 대신 신청하지는 않습니다."
-        : "매장 조건으로 모집 중인 지원사업 공고를 골라 드리는 기업 진단을 준비하고 있습니다. 지금은 K-Startup에서 공고를 확인해 주세요.",
-    },
-    "/demo": {
-      title: "데모 | GRANA",
+      title: "무료 진단 | GRANA",
       description:
-        "업무 준비 → 사장님 승인 → 실행 관리 한 사이클이 어떻게 도는지 데모로 확인하세요.",
-    },
-    "/try": {
-      title: "무료 상품 홍보물 만들기 | GRANA",
-      description: "상품 사진과 확인한 정보로 홍보 이미지와 게시글 한 세트를 만들고, 수정·확인 후 저장하세요. 가입·카드 등록 없는 기본 서식 체험입니다.",
+        "지역, 업종, 업력만 고르면 지금 모집 중인 지원사업 공고를 마감이 가까운 순으로 골라 드립니다. 가입이나 매장 정보 입력이 필요 없습니다.",
     },
     "/first-use": {
-      title: "첫 제작 사례와 매장 시연 신청 | GRANA",
+      title: "첫 제작 사례 | GRANA",
       description:
-        "실제 GRANA 앱에서 상품 정보로 홍보 문구·이미지·10초 영상을 준비한 자체 테스트를 확인하고, 내 매장 자료로 시연을 신청하세요.",
+        "실제 GRANA 앱에서 상품 정보로 홍보 문구·이미지·10초 영상을 준비한 자체 테스트를 확인하고, 앱에서 직접 시연해 보세요.",
     },
     "/apps": {
       title: "앱 | GRANA",

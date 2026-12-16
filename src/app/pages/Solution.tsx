@@ -146,8 +146,8 @@ export default function Solution() {
       <ClosingCta
         title={t.cta.title}
         primaryLabel={common.cta.primary}
-        secondaryLabel={common.cta.demo}
-        secondaryTo="/demo"
+        secondaryLabel={common.cta.diagnosis}
+        secondaryTo="/grant"
       />
     </div>
   );

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { LocaleLink } from "@/app/components/LocaleLink";
+import { useCopy } from "@/app/i18n/useCopy";
 import { useProductCta } from "@/app/components/page";
 import type { Dictionary } from "@/content";
 import { BrLines, GRANA_ICON, GRANA_MASCOT, seedSrc, type SeedColor } from "./assets";
@@ -19,7 +20,8 @@ const TASK_CHIP = ["chip wait", "chip warn", "chip"];
 const FIELD_SEEDS: SeedColor[] = ["coral", "pink"];
 
 export function GranaSections({ t }: { t: HomeCopy }) {
-  const tryCta = useProductCta();
+  const productCta = useProductCta();
+  const { common } = useCopy();
   const p = t.product;
   const r = t.results;
 
@@ -283,15 +285,15 @@ export function GranaSections({ t }: { t: HomeCopy }) {
             </h2>
             <p className="d">{t.cta.body}</p>
             <div className="ctas">
-              <LocaleLink className="btn btn-white" to="/first-use#demo-request">
-                {`${t.hero.demoCta} `}
+              <a className="btn btn-white" {...productCta}>
+                {`${common.cta.primary} `}
                 <span className="arr" aria-hidden="true">
                   →
                 </span>
-              </LocaleLink>
-              <a className="btn btn-line" {...tryCta}>
-                {t.hero.tryCta}
               </a>
+              <LocaleLink className="btn btn-line" to="/grant">
+                {common.cta.diagnosis}
+              </LocaleLink>
             </div>
             <p className="cta-line">
               <img src={seedSrc("light", "happy")} alt="" width={16} height={18} />

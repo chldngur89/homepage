@@ -1,4 +1,5 @@
 import { LocaleLink } from "@/app/components/LocaleLink";
+import { useCopy } from "@/app/i18n/useCopy";
 import { useProductCta } from "@/app/components/page";
 import type { Dictionary } from "@/content";
 import { BrLines, GRANA_ICON, type SeedColor } from "./assets";
@@ -52,7 +53,8 @@ function StageSeed({
 
 /** 시안 v2 첫 화면: 가운데 두 줄 제목, 아이보리 무대 위 공식 씨앗, 누를 수 있는 데모 카드. */
 export function GranaHero({ t }: { t: HomeCopy }) {
-  const tryCta = useProductCta();
+  const productCta = useProductCta();
+  const { common } = useCopy();
   const c = t.card;
 
   return (
@@ -76,16 +78,17 @@ export function GranaHero({ t }: { t: HomeCopy }) {
           {t.hero.bodyLine2}
         </p>
         <div className="g-ctas">
-          <LocaleLink className="g-b g-b1" to="/first-use#demo-request">
-            {`${t.hero.demoCta} `}
+          <a className="g-b g-b1" {...productCta}>
+            {`${common.cta.primary} `}
             <span className="arr" aria-hidden="true">
               →
             </span>
-          </LocaleLink>
-          <a className="g-b g-b2" {...tryCta}>
-            {t.hero.tryCta}
           </a>
+          <LocaleLink className="g-b g-b2" to="/grant">
+            {common.cta.diagnosis}
+          </LocaleLink>
         </div>
+        <p className="g-note">{common.cta.note}</p>
       </div>
 
       <div className="g-floor">

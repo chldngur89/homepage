@@ -127,10 +127,10 @@ describe("ClosingCta", () => {
     expect(html).toMatch(/<section [^>]*aria-labelledby="cta-h"/);
   });
 
-  it("주 버튼은 제품 앱으로, 보조 버튼은 /demo 로 간다", () => {
+  it("주 버튼은 제품 앱으로, 보조 버튼은 호출부가 준 경로로 간다", () => {
     const html = renderClosingCta("ko");
 
-    expect(html).toContain(`<a href="/try"`);
+    expect(html).toContain(`<a href="${APP_URLS.cmo}"`);
     expect(html).toMatch(/<a [^>]*href="\/demo"/);
   });
 
@@ -208,9 +208,9 @@ function readProductCta(locale: Locale) {
 }
 
 describe("useProductCta", () => {
-  it("무료 체험으로 가는 같은 탭 링크를 만든다", () => {
+  it("실제 앱으로 가는 같은 탭 링크를 만든다", () => {
     expect(readProductCta("ko")).toEqual({
-      href: "/try",
+      href: "https://web-neon-nu-89.vercel.app/",
       hrefLang: undefined,
     });
   });

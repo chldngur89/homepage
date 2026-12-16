@@ -9,7 +9,6 @@ import Home from "./pages/Home";
 import Solution from "./pages/Solution";
 import Technology from "./pages/Technology";
 import Pricing from "./pages/Pricing";
-import Demo from "./pages/Demo";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import IR from "./pages/IR";
@@ -19,18 +18,20 @@ import Apps from "./pages/Apps";
 import NotFound from "./pages/NotFound";
 import GrantDiagnosis from "./pages/GrantDiagnosis";
 import FirstUse from "./pages/FirstUse";
-import TryProduct from "./pages/TryProduct";
 
-/** 레이아웃 안에 들어가는 페이지. path 는 한국어 기준 경로다. */
+/**
+ * 레이아웃 안에 들어가는 페이지. path 는 한국어 기준 경로다.
+ *
+ * `/demo`·`/try` 는 2026-12-16 에 내렸다. 예전 링크는 `vercel.json` 이 실제
+ * 앱으로 보낸다.
+ */
 const layoutPages = [
   { path: "/", Component: Home, index: true },
   { path: "/solution", Component: Solution },
   { path: "/technology", Component: Technology },
   { path: "/pricing", Component: Pricing },
   { path: "/grant", Component: GrantDiagnosis },
-  { path: "/demo", Component: Demo },
   { path: "/first-use", Component: FirstUse },
-  { path: "/try", Component: TryProduct },
   { path: "/apps", Component: Apps },
   { path: "/about", Component: About },
   { path: "/contact", Component: Contact },

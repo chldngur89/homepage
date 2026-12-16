@@ -6,18 +6,19 @@ import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
 import Pricing from "./pages/Pricing";
 import IR from "./pages/IR";
-import Demo from "./pages/Demo";
+import vercel from "../../vercel.json";
+import { APP_URLS } from "./config/apps";
 import FirstUse from "./pages/FirstUse";
 import NotFound from "./pages/NotFound";
 
 describe("prerenderRoutes", () => {
-  it("한국어 14개와 영어 7개, 합쳐서 21개다", () => {
-    expect(prerenderRoutes).toHaveLength(21);
+  it("한국어 12개와 영어 7개, 합쳐서 19개다", () => {
+    expect(prerenderRoutes).toHaveLength(19);
   });
 
   it("한국어 경로를 모두 포함한다", () => {
     for (const path of [
-      "/", "/solution", "/technology", "/pricing", "/demo",
+      "/", "/solution", "/technology", "/pricing", "/grant",
       "/apps", "/about", "/contact", "/ir", "/privacy", "/terms", "/first-use",
     ]) {
       expect(prerenderRoutes).toContain(path);
@@ -109,10 +110,11 @@ describe("appRoutes는 실제 URL을 올바른 컴포넌트로 해석한다", ()
     expect(renderables).not.toContain(Layout);
   });
 
-  it("/en/demo 는 Demo 가 아니라 catch-all(NotFound) 로 떨어진다", () => {
-    const renderables = renderablesFor("/en/demo");
-    expect(renderables).not.toContain(Demo);
-    expect(renderables).toContain(NotFound);
+  it("내린 페이지(/demo, /try)는 사이트맵에 없고, 예전 링크는 실제 앱으로 간다", () => {
+    for (const path of ["/demo", "/try"]) {
+      expect(prerenderRoutes).not.toContain(path);
+      expect(vercel.redirects).toContainEqual({ source: path, destination: APP_URLS.cmo, permanent: false });
+    }
   });
 
   it("/enterprise 는 /en 트리로 오인되지 않는다 (접두사 충돌 가드)", () => {
