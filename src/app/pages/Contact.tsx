@@ -17,10 +17,10 @@ import type { SameShape } from "@/content/widen";
  * 없다.
  */
 const FAQ_LINKS: SameShape<ContactCopy["faq"]["items"], string> = [
-  "/pricing",
-  "/solution",
-  "/technology",
-  "/pricing",
+  "/pricing#faq-h",
+  "/pricing#faq-h",
+  "/pricing#faq-h",
+  "/pricing#faq-h",
 ];
 
 /** 고유명사라 번역 대상이 아니다. 전환 이전에는 글리프(𝕏, in, f, 📷)가 보이는
@@ -301,7 +301,7 @@ export default function Contact() {
                 )}
                 <button
                   type="submit"
-                  className="flex h-[52px] w-full items-center justify-center rounded-[10px] bg-invert text-[16px] font-semibold text-white"
+                  className="press flex h-[52px] w-full items-center justify-center rounded-[10px] bg-invert text-[16px] font-semibold text-white"
                 >
                   {FORMSPREE_FORM_ID ? t.form.submit : t.form.submitMail}
                 </button>
@@ -399,7 +399,7 @@ export default function Contact() {
               <ul className="mt-5 grid grid-cols-2 gap-2.5">
                 {SOCIAL_NAMES.map((name) => (
                   <li key={name}>
-                    <span className="flex h-11 items-center justify-center rounded-[10px] border border-line-2 text-[14.5px] font-semibold text-ink-2">
+                    <span className="press flex h-11 items-center justify-center rounded-[10px] border border-line-2 text-[14.5px] font-semibold text-ink-2">
                       {name}
                     </span>
                   </li>

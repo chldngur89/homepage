@@ -40,6 +40,7 @@ export const home: DeepWiden<HomeCopy> = {
       { time: "3:20 PM", name: "Take a booking" },
     ],
     steps: ["An alert arrives", "Open and check", "Press OK", "GRANA does the rest"],
+    soon: "Coming soon",
     videoLabel: "Example video of the GRANA app. An alert arrives, you open and check it, you press OK, and GRANA finishes the rest. No sound.",
     pause: "Pause video",
     play: "Play video",

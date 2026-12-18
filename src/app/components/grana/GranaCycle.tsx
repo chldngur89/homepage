@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
 import { cycleAt } from "./cycle";
+import { MOTION_EVENT, motionPaused } from "./granaMotion";
 
 type HomeCopy = Dictionary["home"];
 
@@ -24,8 +25,20 @@ export function GranaCycle({ t }: { t: HomeCopy }) {
     // React 는 muted 를 HTML 속성으로 내보내지 않는다. 자동 재생 허용 조건이라 직접 건다.
     v.muted = true;
     v.defaultMuted = true;
-    held.current = !document.documentElement.classList.contains("mo");
+    held.current = !document.documentElement.classList.contains("mo") || motionPaused();
     setReady(true);
+
+    // 첫 화면의 '움직임 멈추기'를 누르면 영상도 같이 멈춘다.
+    const onMotion = (e: Event) => {
+      const paused = (e as CustomEvent<{ paused: boolean }>).detail?.paused;
+      if (paused) {
+        held.current = true;
+        v.pause();
+      } else {
+        held.current = false;
+      }
+    };
+    window.addEventListener(MOTION_EVENT, onMotion);
 
     const onTime = () => {
       const next = cycleAt(v.currentTime);
@@ -51,6 +64,7 @@ export function GranaCycle({ t }: { t: HomeCopy }) {
     }
     return () => {
       io?.disconnect();
+      window.removeEventListener(MOTION_EVENT, onMotion);
       v.removeEventListener("timeupdate", onTime);
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
@@ -92,6 +106,7 @@ export function GranaCycle({ t }: { t: HomeCopy }) {
               <li key={step} className={ready ? (now.step === i ? "on" : now.step > i ? "done" : undefined) : undefined}>
                 <i aria-hidden="true">{i + 1}</i>
                 <span>{step}</span>
+                {i === 0 && <em className="soon">{c.soon}</em>}
               </li>
             ))}
           </ol>

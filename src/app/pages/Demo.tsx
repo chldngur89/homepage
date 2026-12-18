@@ -114,7 +114,7 @@ export default function Demo() {
             <div className="mt-[34px] flex flex-wrap gap-2.5">
               <a
                 {...externalCta(APP_URLS.cmo)}
-                className="flex h-12 items-center rounded-[10px] bg-invert px-[22px] text-[15.5px] font-semibold text-white"
+                className="press flex h-12 items-center rounded-[10px] bg-invert px-[22px] text-[15.5px] font-semibold text-white"
               >
                 {common.cta.primary}
               </a>
@@ -143,7 +143,7 @@ export default function Demo() {
         <div className="mt-8 flex flex-wrap">
           <a
             {...externalCta(APP_URLS.ceoRader)}
-            className="flex h-12 items-center rounded-[10px] border border-line px-5 text-[15.5px] font-semibold text-ink"
+            className="press flex h-12 items-center rounded-[10px] border border-line px-5 text-[15.5px] font-semibold text-ink"
           >
             {demo.bridge.cta}
           </a>
@@ -171,7 +171,7 @@ export default function Demo() {
             <button
               type="button"
               onClick={startSimulation}
-              className="flex h-12 w-full items-center justify-center rounded-[10px] bg-invert text-[15.5px] font-semibold text-white"
+              className="press flex h-12 w-full items-center justify-center rounded-[10px] bg-invert text-[15.5px] font-semibold text-white"
             >
               {demo.simulate.button}
             </button>
@@ -212,7 +212,7 @@ export default function Demo() {
                         setSimDone(false);
                         setSimIdx(0);
                       }}
-                      className="flex h-12 w-full items-center justify-center rounded-[10px] border border-line text-[15.5px] font-semibold text-ink"
+                      className="press flex h-12 w-full items-center justify-center rounded-[10px] border border-line text-[15.5px] font-semibold text-ink"
                     >
                       {demo.simulate.again}
                     </button>
@@ -242,19 +242,19 @@ export default function Demo() {
           <div className="mt-[38px] flex flex-wrap gap-2.5">
             <a
               {...externalCta(APP_URLS.cmo)}
-              className="flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink"
+              className="press flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink"
             >
               {common.cta.primary}
             </a>
             <LocaleLink
               to="/pricing"
-              className="flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
+              className="press flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
             >
               {demo.cta.pricing}
             </LocaleLink>
             <LocaleLink
               to="/contact"
-              className="flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
+              className="press flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
             >
               {demo.cta.contact}
             </LocaleLink>

@@ -135,7 +135,7 @@ export default function Apps() {
                     href={app.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-12 items-center justify-center rounded-[10px] border border-line px-5 text-[15.5px] font-semibold text-ink"
+                    className="press flex h-12 items-center justify-center rounded-[10px] border border-line px-5 text-[15.5px] font-semibold text-ink"
                   >
                     {t.list.cta}
                   </a>

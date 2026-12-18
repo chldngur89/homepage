@@ -89,7 +89,8 @@ describe("Home — 문구와 링크", () => {
 
   it("영문 홈의 한국어 전용 링크에는 hreflang=\"ko\" 가 붙는다", () => {
     const links = en.match(/<a [^>]*href="(?:https:\/\/web-neon-nu-89\.vercel\.app\/|\/grant)"[^>]*>/g) ?? [];
-    expect(links).toHaveLength(4);
+    // 헤더·첫 화면·OK 뒤 다음 걸음(처음엔 숨김)·마지막 CTA 등 5곳.
+    expect(links).toHaveLength(5);
     for (const link of links) expect(link).toMatch(/hrefLang="ko"/i);
   });
 

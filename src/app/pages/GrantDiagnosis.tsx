@@ -41,7 +41,7 @@ function Choice<T extends string>({ name, legend, options, value, onChange }: {
         {options.map((option) => (
           <label
             key={option.id}
-            className="flex min-h-11 cursor-pointer items-center rounded-[10px] border border-line-2 bg-surface px-4 text-[15px] font-semibold text-ink has-[:checked]:border-ink has-[:checked]:bg-invert has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand"
+            className="press flex min-h-11 cursor-pointer items-center rounded-[10px] border border-line-2 bg-surface px-4 text-[15px] font-semibold text-ink transition-[background-color,border-color,color,transform] duration-150 has-[:checked]:border-ink has-[:checked]:bg-invert has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand"
           >
             <input
               type="radio"
@@ -113,7 +113,11 @@ export default function GrantDiagnosis() {
   useEffect(() => setReady(true), []);
   useEffect(() => {
     if (!result) return;
-    resultHeading.current?.scrollIntoView({ block: "start" });
+    resultHeading.current?.scrollIntoView({
+      block: "start",
+      // 움직임 줄이기 설정이면 바로 이동한다.
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
     resultHeading.current?.focus({ preventScroll: true });
   }, [result]);
 
@@ -212,7 +216,7 @@ export default function GrantDiagnosis() {
             공고는 사장님이, 홍보 준비는 GRANA가.
           </h2>
           <p className="mt-4 max-w-[34em] text-[16.5px] leading-[1.7] text-white/80">{common.cta.note}</p>
-          <a {...productCta} className="mt-8 inline-flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink">
+          <a {...productCta} className="press mt-8 inline-flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink">
             {common.cta.primary}
           </a>
         </div>

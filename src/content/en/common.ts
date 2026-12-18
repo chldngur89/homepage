@@ -33,6 +33,7 @@ export const common: DeepWiden<CommonCopy> = {
     mobileNav: "Mobile navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    skipToContent: "Skip to content",
     switchLang: "Switch language / 언어 전환",
   },
   footer: {

@@ -23,7 +23,7 @@ export default function FirstUse() {
               GRANA가 만든 결과로 GRANA를 소개합니다. 실제 앱에 감귤 상품 정보를 넣고,
               홍보 문구·이미지·10초 영상을 준비한 과정을 확인해 보세요.
             </p>
-            <a {...productCta} className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
+            <a {...productCta} className="press mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
               {common.cta.primary}
             </a>
             <p className="mt-4 text-sm leading-[1.7] text-ink-3">카페·디저트 매장을 비롯해, 꾸준히 홍보할 상품이 있는 사장님과 함께합니다.</p>
@@ -116,10 +116,10 @@ export default function FirstUse() {
             같은 앱에서 바로 확인할 수 있습니다. {common.cta.note}
           </p>
           <div className="mt-8 flex flex-wrap gap-2.5">
-            <a {...productCta} className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
+            <a {...productCta} className="press inline-flex min-h-12 items-center justify-center rounded-[10px] bg-invert px-6 py-3 text-base font-semibold text-white">
               {common.cta.primary}
             </a>
-            <LocaleLink to="/grant" className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-line px-6 py-3 text-base font-semibold">
+            <LocaleLink to="/grant" className="press inline-flex min-h-12 items-center justify-center rounded-[10px] border border-line px-6 py-3 text-base font-semibold">
               {common.cta.diagnosis}
             </LocaleLink>
           </div>

@@ -41,6 +41,7 @@ export const common = {
     mobileNav: "모바일 메뉴",
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
+    skipToContent: "본문 바로가기",
     switchLang: "언어 전환 / Switch language",
   },
   footer: {

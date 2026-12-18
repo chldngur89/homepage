@@ -4,10 +4,9 @@
    씨앗·마스코트 그림은 public/grana/ 의 공식 PNG 원본이다. */
 .gh{--bg:#F6F1EC; --surface:#FFFFFF; --ink:#2A1A1D; --muted:#4A3A3E; --soft:#6E5E62; --line:#E8DDD5;
   --brand:#A3122F; --brand-press:#8E0F28; --ok:#2A8448; --ok-press:#22703C; --bubble:#F5EFEA;
-  --spring:cubic-bezier(.2,.9,.25,1.12); --out:cubic-bezier(.2,.8,.2,1);
+  --spring:cubic-bezier(.2,.9,.25,1.12); --out:cubic-bezier(.2,.8,.2,1); --eo:cubic-bezier(.23,1,.32,1);
   --T:14s;}
 .gh{color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.5}
-.gh :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
 .gh .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gh .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:650;font-size:16px;letter-spacing:-.01em;cursor:pointer;border:0;transition:transform .45s var(--spring),box-shadow .45s var(--out),background-color .2s}
 .gh .btn .arr{transition:transform .45s var(--spring)}
@@ -208,14 +207,16 @@ html.mo .gh [data-rv]{opacity:1!important;transform:none!important}
 .gh .g-lede{margin-top:20px;max-width:29em;font-size:18px;line-height:1.7;color:var(--body)}
 .gh .g-ctas{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gh .g-note{margin-top:14px;font-size:14px;line-height:1.6;color:var(--body)}
-.gh .g-b{height:54px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;transition:transform .45s var(--spring),background-color .2s,box-shadow .2s}
+.gh .g-b{height:54px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;transition:transform .2s var(--eo),background-color .15s,box-shadow .2s}
 .gh .g-b1{background:var(--brand);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(142,15,40,.7)}
-.gh .g-b1:hover{background:var(--crown);transform:translateY(-2px)}
-.gh .g-b1 .arr{transition:transform .45s var(--spring)}
-.gh .g-b1:hover .arr{transform:translateX(4px)}
+.gh .g-b1 .arr{transition:transform .2s var(--eo)}
+@media (hover:hover) and (pointer:fine){
+  .gh .g-b1:hover{background:var(--crown);transform:translateY(-1px)}
+  .gh .g-b1:hover .arr{transform:translateX(4px)}
+  .gh .g-b2:hover{background:#fff;transform:translateY(-1px)}
+}
 .gh .g-b2{color:var(--ink);box-shadow:inset 0 0 0 1.5px #D6C7BE;background:rgba(255,255,255,.4)}
-.gh .g-b2:hover{background:#fff;transform:translateY(-2px)}
-.gh .g-b:active{transform:scale(.97)}
+.gh .g-b:active{transform:scale(.97);transition-duration:.12s}
 .gh .g-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
 .gh .g-seed{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:284/324;z-index:var(--z,3)}
 .gh .g-seed.mas{aspect-ratio:484/544}
@@ -254,21 +255,37 @@ html.mo .gh [data-rv]{opacity:1!important;transform:none!important}
 .gh .g-chip.okc[hidden]{display:none}
 .gh .g-act{margin-top:14px;display:flex;align-items:center;gap:10px}
 .gh .g-ok{position:relative;height:46px;min-width:92px;padding:0 22px;border-radius:999px;background:var(--ok);color:#fff;font-size:16px;font-weight:650;cursor:pointer;
-  transition:background-color .25s,transform .5s var(--spring),min-width .4s var(--out)}
-.gh .g-ok:hover{background:var(--ok-press)}
-.gh .g-ok:active{transform:scale(.94)}
-.gh .g-ok[aria-pressed="true"]{background:var(--ok-press);min-width:118px}
-.gh .g-ok .a{display:none}
-.gh .g-ok[aria-pressed="true"] .a{display:inline}
-.gh .g-ok[aria-pressed="true"] .b{display:none}
+  display:inline-grid;place-items:center;transition:background-color .2s,transform .16s var(--eo)}
+@media (hover:hover) and (pointer:fine){.gh .g-ok:hover{background:var(--ok-press)}}
+.gh .g-ok:active{transform:scale(.97);transition-duration:.12s}
+.gh .g-ok[aria-pressed="true"]{background:var(--ok-press)}
+/* OK 와 OK ✓ 를 같은 칸에 겹쳐 두고 흐림으로 바꾼다. 폭이 바뀌지 않는다. */
+.gh .g-ok .a,.gh .g-ok .b{grid-area:1/1;transition:opacity .18s ease,filter .18s ease}
+.gh .g-ok .a{opacity:0;filter:blur(2px)}
+.gh .g-ok[aria-pressed="true"] .a{opacity:1;filter:none}
+.gh .g-ok[aria-pressed="true"] .b{opacity:0;filter:blur(2px)}
 .gh .g-status{font-size:13px;line-height:1.45;color:var(--soft);min-height:2.9em;display:flex;align-items:center}
-.gh .g-again{margin-left:auto;font-size:13px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.gh .g-again{margin-left:auto;min-height:44px;min-width:44px;padding:0 8px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .gh .g-again[hidden]{display:none}
+/* OK 뒤에 이어지는 한 걸음. 꽃이 핀 다음 살짝 올라오며 나타난다. */
+.gh .g-stw{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.gh .g-next{min-height:28px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;color:var(--brand);
+  transition:opacity .26s var(--eo) .5s,transform .26s var(--eo) .5s}
+.gh .g-next .arr{transition:transform .2s var(--eo)}
+@media (hover:hover) and (pointer:fine){.gh .g-next:hover .arr{transform:translateX(3px)}}
+.gh .g-next:active{transform:scale(.97);transition-duration:.12s;transition-delay:0s}
+.gh .g-next[hidden]{display:none}
+.gh .g-cyc-steps .soon{margin-left:8px;padding:2px 8px;border-radius:999px;background:#F1E7DF;color:var(--soft);font-size:12px;font-style:normal;font-weight:600;white-space:nowrap}
+@starting-style{.gh .g-next{opacity:0;transform:translateY(6px)}}
+.gh .g-chip.okc{transition:opacity .22s var(--eo),transform .22s var(--eo)}
+@starting-style{.gh .g-chip.okc{opacity:0;transform:scale(.92)}}
+/* 빨간 띠 위에서는 빨간 포커스 링이 보이지 않는다(1.4:1). 흰색으로. */
+.gh #cta :focus-visible{outline-color:#fff}
 .gh .g-bloom{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:9;transform:scale(var(--s,1))}
 .gh .g-bloom i{position:absolute;left:50%;top:50%;width:22px;height:34px;margin:-34px 0 0 -11px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;
   background:linear-gradient(180deg,#FBD3DA 0%,#F08597 60%,#D94661 100%);transform-origin:50% 100%;opacity:0}
 .gh .g-bloom b{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE7A8,#E9B53E);opacity:0}
-.gh .g-pause{position:absolute;right:clamp(16px,2.4vw,32px);bottom:22px;z-index:8;height:40px;padding:0 14px 0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+.gh .g-pause{position:absolute;right:clamp(16px,2.4vw,32px);top:18px;z-index:8;height:44px;padding:0 16px 0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
   background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(214,199,190,.6);font-size:13px;font-weight:600;color:var(--body);cursor:pointer}
 .gh .g-pause svg{width:14px;height:14px}
 .gh .g-pause .pl{display:none}
@@ -443,7 +460,9 @@ html.mo .gh .g-rec:not(.lit) .sd{transform:translateY(-38px) rotate(-14deg) scal
   .gh .s-e{--x:30%}
   .gh .g-card{left:5%;right:5%;bottom:64px;width:auto;padding:16px}
   .gh .g-task{font-size:16px}
-  .gh .g-pause{bottom:12px;right:16px;height:36px;font-size:12.5px}
+  /* 좁은 화면: 글자는 숨기고(읽기 프로그램에는 남김) 둥근 44px 버튼으로 첫 화면 안에 둔다. */
+  .gh .g-pause{top:10px;right:12px;width:44px;padding:0;justify-content:center}
+  .gh .g-pause .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .gh .g-fin{padding:0 4px}
   .gh .g-row{grid-template-columns:minmax(0,1fr);row-gap:36px;margin-top:40px}
   .gh .g-recs{grid-template-columns:minmax(0,1fr)}
@@ -454,7 +473,12 @@ html.mo .gh .g-rec:not(.lit) .sd{transform:translateY(-38px) rotate(-14deg) scal
 }
 @media (prefers-reduced-motion:reduce){
   .gh .g-b,.gh .g-b1 .arr,.gh .g-ok,.gh .g-pc,.gh .g-rec .sd,.gh .g-face{transition:none}
+  .gh .g-b:active,.gh .g-ok:active{transform:none}
+  .gh .g-next{transition:opacity .12s ease}
+  @starting-style{.gh .g-next{transform:none}.gh .g-chip.okc{transform:none}}
 }
+/* '움직임 멈추기'를 누르면 씨앗만이 아니라 화면의 반복 움직임도 같이 멈춘다. */
+html[data-motion="paused"] .gh *{animation-play-state:paused!important}
 @media (min-width:901px){
   .gh .who > div:first-child{position:sticky;top:96px}
 }

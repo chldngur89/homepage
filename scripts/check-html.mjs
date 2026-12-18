@@ -96,7 +96,8 @@ function stripForLocaleCheck(html) {
       // ko/common.ts 양쪽에서 의도적으로 두 언어를 함께 담는다
       // ("Switch language / 언어 전환") — 어느 로케일에서 봐도 버튼의
       // 목적을 알 수 있게 하려는 설계이지 혼입이 아니다.
-      .replace(/aria-label="Switch language \/ 언어 전환"/g, "")
+      // 음성 입력으로 부를 수 있게 화면 글자(KO/EN)를 앞에 붙인다(2026-12-18).
+      .replace(/aria-label="(?:[A-Z]{2} · )?Switch language \/ 언어 전환"/g, "")
   );
 }
 
@@ -244,7 +245,12 @@ for (const [name, html, demo, diagnosis] of [
   ["한국어 홈", ko, "GRANA 시연하기", "무료 진단 받기"],
   ["영어 홈", en, "Try the GRANA demo", "Free grant check"],
 ]) {
-  const count = (label) => (html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? []).filter((a) => text(a).startsWith(label)).length;
+  // 처음부터 보이는 버튼만 센다. 데모 카드의 OK 를 누른 뒤에만 나타나는 같은 이름의
+  // 버튼(data-next, hidden)은 같은 목적지로 가는 다음 걸음이라 세지 않는다.
+  const count = (label) =>
+    (html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [])
+      .filter((a) => !/^<a\b[^>]*\shidden(?:=""|\s|>)/.test(a))
+      .filter((a) => text(a).startsWith(label)).length;
   check(`${name}에 시연 버튼이 둘(첫 화면·마지막)이 아님 (실제 ${count(demo)})`, count(demo) === 2);
   check(`${name}에 진단 버튼이 둘(첫 화면·마지막)이 아님 (실제 ${count(diagnosis)})`, count(diagnosis) === 2);
 }

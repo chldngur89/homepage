@@ -152,13 +152,13 @@ export default function Pricing() {
           <div className="mt-[38px] flex flex-wrap gap-2.5">
             <a
               {...productCta}
-              className="flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink"
+              className="press flex h-[52px] items-center rounded-[10px] bg-white px-6 text-[16px] font-semibold text-ink"
             >
               {common.cta.primary}
             </a>
             <LocaleLink
               to="/contact"
-              className="flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
+              className="press flex h-[52px] items-center rounded-[10px] border border-invert-line px-[22px] text-[16px] font-semibold text-white"
             >
               {t.cta.secondary}
             </LocaleLink>

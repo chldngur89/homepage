@@ -1,5 +1,5 @@
-import { Link, Outlet, useLocation } from "react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useCopy } from "@/app/i18n/useCopy";
 import { useLocale } from "@/app/i18n/LocaleContext";
 import {
@@ -43,6 +43,44 @@ export function Layout() {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  // 모바일 메뉴: Esc 나 바깥을 누르면 닫고, 포커스는 메뉴 버튼으로 돌려준다.
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (focusButton: boolean) => {
+      setMenuOpen(false);
+      if (focusButton) menuButton.current?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) close(false);
+    };
+    // 탭으로 메뉴 밖으로 나가면 열린 채로 남기지 않는다.
+    const onFocus = (e: FocusEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) close(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("focusin", onFocus);
+    };
+  }, [menuOpen]);
+
+  // 내려가면 머리말 아래에 옅은 그림자를 깔아 본문과 떨어져 보이게 한다.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const to = (path: string) => localePath(path, locale);
   const switchTo = getLangSwitchTarget(location.pathname, locale);
 
@@ -54,8 +92,16 @@ export function Layout() {
   }));
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-ground text-ink">
-      <header className="sticky top-0 z-50 border-b border-line/70 bg-ground/[.92] backdrop-blur-[8px] backdrop-saturate-[1.2]">
+    // overflow-x: hidden 은 머리말의 sticky 를 끊는다. clip 은 가로 넘침만 자른다.
+    <div className="min-h-screen overflow-x-clip bg-ground text-ink">
+      <a href="#main-content" className="skip-link">
+        {copy.a11y.skipToContent}
+      </a>
+      <header
+        ref={headerRef}
+        data-scrolled={scrolled || undefined}
+        className="site-header sticky top-0 z-50 border-b border-line/70 bg-ground/[.92] backdrop-blur-[8px] backdrop-saturate-[1.2]"
+      >
         <div className="mx-auto flex h-16 max-w-[1560px] items-center gap-4 px-[clamp(20px,3.4vw,48px)] md:h-[76px] min-[1181px]:gap-10">
           {/* 로고는 공식 워드마크 PNG 원본을 그대로 쓴다 — 글자로 다시 쓰지 않는다. */}
           <Link to={to("/")} aria-label={copy.a11y.home} className="flex shrink-0 items-center">
@@ -72,46 +118,50 @@ export function Layout() {
             {navItems
               .filter((item) => item.key !== "contact")
               .map((item) => (
-                <Link
+                <NavLink
                   key={item.key}
                   to={to(item.path)}
+                  end
                   hrefLang={item.hrefLang}
-                  className="py-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
+                  className="nav-link py-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink"
                 >
                   {item.label}
-                </Link>
+                </NavLink>
               ))}
           </nav>
 
           <div className="ml-auto hidden items-center gap-[22px] text-[15px] font-medium text-ink-2 md:flex">
             <Link
               to={switchTo}
-              aria-label={copy.a11y.switchLang}
+              aria-label={`${copy.langLabel} · ${copy.a11y.switchLang}`}
               className="hidden py-1.5 tracking-[0.02em] transition-colors hover:text-ink min-[1181px]:inline"
             >
               {copy.langLabel}
             </Link>
-            <Link
+            <NavLink
               to={to("/contact")}
+              end
               hrefLang={pathHreflang("/contact", locale)}
-              className="hidden py-1.5 transition-colors hover:text-ink min-[1181px]:inline"
+              className="nav-link hidden py-1.5 transition-colors hover:text-ink aria-[current=page]:text-ink min-[1181px]:inline"
             >
               {copy.nav.contact}
-            </Link>
+            </NavLink>
             <a
               {...productCta}
-              className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors hover:bg-black"
+              className="press inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors hover:bg-black"
             >
               {copy.cta.request}
             </a>
           </div>
 
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? copy.a11y.closeMenu : copy.a11y.openMenu}
             aria-expanded={menuOpen}
-            className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl md:ml-0 min-[1181px]:hidden"
+            aria-controls="mobile-menu"
+            className="press ml-auto flex h-11 w-11 items-center justify-center rounded-xl md:ml-0 min-[1181px]:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
@@ -120,28 +170,29 @@ export function Layout() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-line bg-surface min-[1181px]:hidden">
+          <div id="mobile-menu" className="mobile-menu border-t border-line bg-surface min-[1181px]:hidden">
             <nav aria-label={copy.a11y.mobileNav} className="mx-auto grid max-w-[1560px] gap-0.5 px-5 pb-5 pt-3">
               {navItems.map((item) => (
-                <Link
+                <NavLink
                   key={item.key}
                   to={to(item.path)}
+                  end
                   hrefLang={item.hrefLang}
-                  className="border-b border-line-2 px-1 py-3.5 text-[16px] font-semibold"
+                  className="border-b border-line-2 px-1 py-3.5 text-[16px] font-semibold aria-[current=page]:text-brand"
                 >
                   {item.label}
-                </Link>
+                </NavLink>
               ))}
               <Link
                 to={switchTo}
-                aria-label={copy.a11y.switchLang}
+                aria-label={`${copy.langLabel} · ${copy.a11y.switchLang}`}
                 className="border-b border-line-2 px-1 py-3.5 text-[16px] font-semibold"
               >
                 {copy.langLabel}
               </Link>
               <a
                 {...productCta}
-                className="mt-3.5 flex h-[50px] items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white"
+                className="press mt-3.5 flex h-[50px] items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white"
               >
                 {copy.cta.request}
               </a>
@@ -150,7 +201,7 @@ export function Layout() {
         )}
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
 

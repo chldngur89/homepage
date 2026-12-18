@@ -192,14 +192,14 @@ export default function IR() {
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                   <a
                     href={`mailto:${contactEmail}?subject=${encodeURIComponent(irContent.cta.emailSubject)}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-invert px-6 py-3 text-sm font-medium text-white"
+                    className="press inline-flex items-center justify-center gap-2 rounded-full bg-invert px-6 py-3 text-sm font-medium text-white"
                   >
                     {irContent.cta.primaryLabel}
                     <ArrowRight className="h-4 w-4" />
                   </a>
                   <LocaleLink
                     to="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
+                    className="press inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
                   >
                     {irContent.cta.secondaryLabel}
                   </LocaleLink>
@@ -678,14 +678,14 @@ export default function IR() {
                   <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
                     <a
                       href={`mailto:${contactEmail}?subject=${encodeURIComponent(irContent.cta.emailSubject)}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-invert px-6 py-3 text-sm font-medium text-white"
+                      className="press inline-flex items-center justify-center gap-2 rounded-full bg-invert px-6 py-3 text-sm font-medium text-white"
                     >
                       {irContent.cta.primaryLabel}
                       <ArrowRight className="h-4 w-4" />
                     </a>
                     <LocaleLink
                       to="/contact"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
+                      className="press inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
                     >
                       {irContent.cta.secondaryLabel}
                     </LocaleLink>

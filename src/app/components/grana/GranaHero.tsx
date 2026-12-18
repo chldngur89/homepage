@@ -129,9 +129,19 @@ export function GranaHero({ t }: { t: HomeCopy }) {
               <span className="b">{c.ok}</span>
               <span className="a">{c.okDone}</span>
             </button>
-            <p className="g-status" id="gcs" aria-live="polite">
-              {c.status}
-            </p>
+            <div className="g-stw">
+              <p className="g-status" id="gcs" aria-live="polite">
+                {c.status}
+              </p>
+              {/* OK 다음에 할 일. 사이트의 행동 버튼 이름(시연하기)을 그대로 쓰고,
+                  카드가 커져 위 글자를 가리지 않게 작은 링크로 둔다. */}
+              <a className="g-next" {...productCta} hidden data-next="">
+                {`${common.cta.primary} `}
+                <span className="arr" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </div>
             <button className="g-again" type="button" hidden data-again="">
               {c.again}
             </button>

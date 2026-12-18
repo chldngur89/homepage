@@ -78,10 +78,10 @@ export const contact: DeepWiden<ContactCopy> = {
   faq: {
     title: "Frequently asked",
     items: [
-      "How long is the free trial?",
-      "Which marketplaces do you support?",
-      "What is the tech stack?",
-      "What is the refund policy?",
+      "What can I hand over today?",
+      "Does anything get posted without my approval?",
+      "What kind of business is it for?",
+      "How do payment and refunds work?",
     ],
     cta: "See every question",
   },

@@ -61,7 +61,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <LocaleLink
               to="/"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-invert text-white rounded-xl font-semibold transition-all"
+              className="press inline-flex items-center justify-center gap-2 px-6 py-3 bg-invert text-white rounded-xl font-semibold"
             >
               <Home className="w-5 h-5" />
               {t.home}
@@ -69,7 +69,7 @@ export default function NotFound() {
             <button
               type="button"
               onClick={() => window.history.back()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-line rounded-xl font-semibold text-ink transition-all"
+              className="press inline-flex items-center justify-center gap-2 px-6 py-3 border border-line rounded-xl font-semibold text-ink"
             >
               <ArrowLeft className="w-5 h-5" />
               {t.back}

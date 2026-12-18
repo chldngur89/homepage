@@ -68,6 +68,15 @@ function sp(t: number, z: number, w: number) {
   return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
 }
 
+/** 홈의 '움직임 멈추기' 상태. 영상(GranaCycle)도 이 신호를 듣는다. */
+export const MOTION_EVENT = "grana:motion";
+const PAUSE_KEY = "grana-motion-paused";
+
+/** 이 탭에서 움직임을 멈춰 두었는지. */
+export function motionPaused(): boolean {
+  return document.documentElement.dataset.motion === "paused";
+}
+
 export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => void {
   const cleanups: (() => void)[] = [];
   const on = <K extends keyof WindowEventMap>(
@@ -266,13 +275,32 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
     on(document, "visibilitychange", () => (document.hidden ? stop() : start()));
     if (pauseBtn) {
       pauseBtn.hidden = false;
-      on(pauseBtn, "click", () => {
-        paused = !paused;
+      // 멈춤은 씨앗, 영상, 반복 애니메이션을 함께 멈추고 이 탭에서 기억한다.
+      const setPaused = (next: boolean) => {
+        paused = next;
         pauseBtn.setAttribute("aria-pressed", String(paused));
         if (pauseText) pauseText.textContent = paused ? text.play : text.pause;
+        if (paused) document.documentElement.dataset.motion = "paused";
+        else delete document.documentElement.dataset.motion;
+        try {
+          if (paused) sessionStorage.setItem(PAUSE_KEY, "1");
+          else sessionStorage.removeItem(PAUSE_KEY);
+        } catch {
+          /* 저장이 막혀도 이번 화면에서는 멈춘다. */
+        }
+        window.dispatchEvent(new CustomEvent(MOTION_EVENT, { detail: { paused } }));
         if (paused) stop();
         else start();
-      });
+      };
+      let stored = false;
+      try {
+        stored = sessionStorage.getItem(PAUSE_KEY) === "1";
+      } catch {
+        stored = false;
+      }
+      if (stored) setPaused(true);
+      on(pauseBtn, "click", () => setPaused(!paused));
+      cleanups.push(() => delete document.documentElement.dataset.motion);
     }
     if (FINE) {
       on(
@@ -311,6 +339,7 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
   const oks = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ok]"));
   const heroStatus = hero.querySelector<HTMLElement>("#gcs");
   const again = hero.querySelector<HTMLButtonElement>("[data-again]");
+  const next = hero.querySelector<HTMLElement>("[data-next]");
   const okChip = hero.querySelector<HTMLElement>(".g-chip.okc");
   const logSt = root.querySelector<HTMLElement>("[data-logst]");
   const st2 = root.querySelector<HTMLElement>("[data-st2]");
@@ -400,6 +429,7 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
     if (heroStatus) heroStatus.textContent = okOn ? text.statusDone : text.status;
     if (okChip) okChip.hidden = !okOn;
     if (again) again.hidden = !okOn;
+    if (next) next.hidden = !okOn;
     if (logSt) {
       logSt.textContent = okOn ? text.approved : text.waiting;
       logSt.className = okOn ? "g-chip okc" : "g-chip";
