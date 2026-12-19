@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/content";
+import { cardFor, useShop } from "@/app/components/shop/shop";
 import { BrLines, type SeedColor } from "./assets";
 
 type HomeCopy = Dictionary["home"];
@@ -20,6 +21,9 @@ const RECORD_LOOK: { color: SeedColor; indent: string }[] = [
  */
 export function GranaFlow({ t }: { t: HomeCopy }) {
   const f = t.flow;
+  // 첫 화면에서 고른 업종의 초안. 고르기 전에는 지금 문구 그대로다.
+  const [shop] = useShop();
+  const k = cardFor(t, shop);
 
   return (
     <section className="g-flow" id="flow" aria-labelledby="flow-h">
@@ -75,10 +79,10 @@ export function GranaFlow({ t }: { t: HomeCopy }) {
               {f.steps[1]}
             </p>
             <div className="g-pc">
-              <h3>{f.draftTitle}</h3>
-              <div className="g-art" aria-hidden="true">
+              <h3>{k.draftTitle}</h3>
+              <div className="g-art g-swap" aria-hidden="true" key={`d-${shop ?? "base"}`}>
                 <b>
-                  <BrLines lines={f.draftArt} />
+                  <BrLines lines={k.draftArt} />
                 </b>
                 <span className="fc-pink-h" />
               </div>
@@ -103,14 +107,14 @@ export function GranaFlow({ t }: { t: HomeCopy }) {
               <ul className="g-log">
                 <li className="now">
                   <span className="w">{f.thisWeek}</span>
-                  {f.thisWeekItem}
+                  {k.thisWeekItem}
                   <span className="g-chip" data-logst="">
                     {f.waiting}
                   </span>
                 </li>
                 <li>
                   <span className="w">{f.lastWeek}</span>
-                  {f.lastWeekItem}
+                  {k.lastWeekItem}
                   <span className="g-chip okc">{f.lastWeekStatus}</span>
                 </li>
               </ul>

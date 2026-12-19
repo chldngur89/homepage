@@ -67,6 +67,13 @@ export const pricing: DeepWiden<PricingCopy> = {
       },
     ],
   },
+  shopExamples: {
+    restaurant: ["e.g. this week's menu post, every week", "e.g. lunch menu and dinner booking notices, every day"],
+    flower: ["e.g. this week's flowers, every week", "e.g. today's flowers and anniversary orders, every day"],
+    furniture: ["e.g. new arrivals, every week", "e.g. product posts and visit bookings, every day"],
+    other: ["e.g. shop news, every week", "e.g. product posts and inquiry replies, every day"],
+  },
+
   faq: {
     label: "FAQ",
     items: [

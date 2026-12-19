@@ -1,7 +1,9 @@
 import { LocaleLink } from "@/app/components/LocaleLink";
 import { useCopy } from "@/app/i18n/useCopy";
+import { useLocale } from "@/app/i18n/LocaleContext";
 import { useProductCta } from "@/app/components/page";
 import type { Dictionary } from "@/content";
+import { cardFor, useShop, type ShopType } from "@/app/components/shop/shop";
 import { BrLines, GRANA_ICON, type SeedColor } from "./assets";
 
 type HomeCopy = Dictionary["home"];
@@ -56,6 +58,11 @@ export function GranaHero({ t }: { t: HomeCopy }) {
   const productCta = useProductCta();
   const { common } = useCopy();
   const c = t.card;
+  const locale = useLocale();
+  // 고른 업종의 예시. 첫 그림(서버 HTML)은 늘 고르기 전 문구다.
+  const [shop, choose] = useShop();
+  const k = cardFor(t, shop);
+  const swap = shop ?? "base";
 
   return (
     <section className="g-hero" aria-labelledby="hero-h">
@@ -97,19 +104,36 @@ export function GranaHero({ t }: { t: HomeCopy }) {
           <StageSeed cls="s-e" color="light" depth={0.6} from="30,-320,30" at={1.02} late />
           <div className="g-ctop">
             <img src={GRANA_ICON} alt="" width={17} height={18} />
-            {c.title}
+            <span className="g-ttl">{c.title}</span>
+            <span className="g-when tnum">{c.when}</span>
             <span className="g-demo">{c.badge}</span>
           </div>
-          <p className="g-when tnum">{c.when}</p>
-          <h2 className="g-task" id="gct">
-            {c.taskBefore}
-            <b>{c.taskStrong}</b>
-            {c.taskAfter}
+          {/* 어떤 가게인지 고르면 아래 할 일이 그 업종 예시로 바뀐다. 다시 누르면 처음으로. */}
+          <div className="g-shop" role="group" aria-label={t.shop.question} data-lang={locale}>
+            <span className="q" aria-hidden="true">
+              {t.shop.question}
+            </span>
+            {t.shop.options.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                className="g-shopc"
+                aria-pressed={shop === o.id}
+                onClick={() => choose(shop === o.id ? null : (o.id as ShopType))}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+          <h2 className="g-task g-swap" id="gct" key={`t-${swap}`}>
+            {k.taskBefore}
+            <b>{k.taskStrong}</b>
+            {k.taskAfter}
           </h2>
           <div className="g-prev">
-            <div className="g-art" aria-hidden="true">
+            <div className="g-art g-swap" aria-hidden="true" key={`a-${swap}`}>
               <b>
-                <BrLines lines={c.art} />
+                <BrLines lines={k.art} />
               </b>
               <span className="fc-pink-h" />
             </div>

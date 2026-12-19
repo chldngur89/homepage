@@ -85,6 +85,7 @@ html.mo .gh [data-rv].in{opacity:1;transform:none;transition:opacity .7s var(--o
 .gh .ob .where img{width:18px;height:auto}
 .gh .ob p{margin-top:14px;font-size:clamp(19px,1.55vw,22px);line-height:1.62;letter-spacing:-.02em;font-weight:560;color:var(--ink)}
 .gh .field-note{margin-top:22px;font-size:13.5px;line-height:1.6;color:var(--soft)}
+.gh .field-note .fn-you{display:inline;font-weight:600;color:var(--ink)}
 .gh .road{position:relative;list-style:none;margin-top:60px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .gh .road::before{content:"";position:absolute;left:12px;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,#D9CCC4 0 6px,transparent 6px 12px)}
 .gh .road li{position:relative;padding-top:52px}
@@ -242,7 +243,25 @@ html.mo .gh [data-rv]{opacity:1!important;transform:none!important}
 .gh .g-ctop{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
 .gh .g-ctop img{width:17px;height:auto}
 .gh .g-demo{margin-left:auto;height:24px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;background:#F3ECE6;font-size:12px;font-weight:600;color:var(--soft)}
-.gh .g-when{margin-top:12px;font-size:13px;font-weight:500;color:var(--soft)}
+.gh .g-when{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12.5px;font-weight:500;color:var(--soft)}
+/* 어떤 가게세요? 업종을 고르는 작은 선택 버튼(세그먼트). 예전 시각 줄 자리에 들어가 카드가 거의 커지지 않는다. */
+.gh .g-ttl{white-space:nowrap}
+.gh .g-shop{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* 카드가 좁으면 질문 글자만 숨겨 선택 버튼이 한 줄에 남게 한다(카드가 위로 커져 제목을 가리지 않게).
+   질문은 aria-label 로 늘 읽힌다. 영어 질문은 길어서 더 넓을 때만 보인다. */
+.gh .g-card{container:gcard/inline-size}
+@container gcard (max-width:309px){.gh .g-shop .q{display:none}}
+@container gcard (max-width:369px){.gh .g-shop[data-lang="en"] .q{display:none}}
+.gh .g-shop .q{margin-right:2px;font-size:13px;font-weight:600;color:var(--soft)}
+.gh .g-shopc{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;
+  transition:background-color .18s var(--eo),border-color .18s var(--eo),color .18s var(--eo),transform .16s var(--eo)}
+@media (hover:hover) and (pointer:fine){.gh .g-shopc:hover{border-color:#CDBDB3;color:var(--ink)}}
+.gh .g-shopc:active{transform:scale(.97);transition-duration:.12s}
+.gh .g-shopc[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 업종을 바꾸면 할 일 글이 흐림으로 바뀐다. 움직임을 멈춰도 글은 바로 보인다. */
+.gh .g-swap{animation:gSwap .24s var(--eo)}
+@keyframes gSwap{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+html[data-motion="paused"] .gh .g-swap{animation:none!important}
 .gh .g-task{margin-top:4px;font-size:17px;line-height:1.55;font-weight:500;letter-spacing:-.008em}
 .gh .g-task b{font-weight:650}
 .gh .g-prev{margin-top:12px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
@@ -459,6 +478,7 @@ html.mo .gh .g-rec:not(.lit) .sd{transform:translateY(-38px) rotate(-14deg) scal
   .gh .s-m{--x:47%;top:4px;bottom:auto;--w:168px;--gap:6px;--z:3}
   .gh .s-e{--x:30%}
   .gh .g-card{left:5%;right:5%;bottom:64px;width:auto;padding:16px}
+  .gh .g-shopc{height:36px;padding:0 13px}
   .gh .g-task{font-size:16px}
   /* 좁은 화면: 글자는 숨기고(읽기 프로그램에는 남김) 둥근 44px 버튼으로 첫 화면 안에 둔다. */
   .gh .g-pause{top:10px;right:12px;width:44px;padding:0;justify-content:center}
@@ -472,8 +492,9 @@ html.mo .gh .g-rec:not(.lit) .sd{transform:translateY(-38px) rotate(-14deg) scal
   .gh .g-col.c2.on,.gh .g-col.c3.on{border-left-color:var(--red)}
 }
 @media (prefers-reduced-motion:reduce){
+  .gh .g-swap{animation:gShopFade .12s linear}
   .gh .g-b,.gh .g-b1 .arr,.gh .g-ok,.gh .g-pc,.gh .g-rec .sd,.gh .g-face{transition:none}
-  .gh .g-b:active,.gh .g-ok:active{transform:none}
+  .gh .g-b:active,.gh .g-ok:active,.gh .g-shopc:active{transform:none}
   .gh .g-next{transition:opacity .12s ease}
   @starting-style{.gh .g-next{transform:none}.gh .g-chip.okc{transform:none}}
 }
@@ -502,3 +523,4 @@ html[data-motion="paused"] .gh *{animation-play-state:paused!important}
 .gh img.ic{height:auto!important}
 /* 홈 최상위 */
 .gh{background:var(--bg);overflow-x:clip}
+@keyframes gShopFade{from{opacity:0}to{opacity:1}}

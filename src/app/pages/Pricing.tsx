@@ -1,5 +1,6 @@
 import { useCopy } from "@/app/i18n/useCopy";
 import { LocaleLink } from "@/app/components/LocaleLink";
+import { useShop } from "@/app/components/shop/shop";
 import { PageHero, SHELL, Section, SectionLabel, useProductCta } from "@/app/components/page";
 import type { PricingCopy } from "@/content/ko/pricing";
 import type { SameShape } from "@/content/widen";
@@ -29,6 +30,8 @@ const BUTTON = "flex h-12 items-center justify-center rounded-[10px] text-[15.5p
 export default function Pricing() {
   const copy = useCopy();
   const t = copy.pricing;
+  // 홈에서 고른 업종. 요금·기능은 그대로 두고 예시 한 줄만 붙인다.
+  const [shop] = useShop();
   const common = copy.common;
   const productCta = useProductCta();
 
@@ -53,6 +56,7 @@ export default function Pricing() {
             /* 강조는 색이 아니라 선 두께로 준다 — 이전 디자인의 시안 테두리와
                글로우, 1.05배 확대를 대신한다. 배지가 있는 요금제가 그 하나다. */
             const featured = plan.badge !== "";
+            const example = shop ? t.shopExamples[shop][index] : undefined;
 
             return (
               <div
@@ -75,6 +79,11 @@ export default function Pricing() {
                   {plan.price}
                 </p>
                 <p className="mt-2 text-[14.5px] text-ink-2">{plan.period}</p>
+                {example ? (
+                  <p key={shop} className="shop-example mt-2 text-[14px] font-medium leading-[1.6] text-ink">
+                    {example}
+                  </p>
+                ) : null}
 
                 <ul className="mt-7 grid gap-3 border-t border-line pt-7">
                   {plan.features.map((feature) => (

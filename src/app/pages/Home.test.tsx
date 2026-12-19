@@ -160,3 +160,19 @@ describe("cycleAt — 영상 시각에 맞는 단계", () => {
     expect(cycleAt(t)).toEqual({ round, step });
   });
 });
+
+describe("Home — 업종 선택(개인화)", () => {
+  it("첫 HTML 에는 질문과 네 업종이 있고, 아무것도 골라져 있지 않다", () => {
+    expect(ko).toContain('aria-label="어떤 가게세요?"');
+    expect(en).toContain('aria-label="Your shop"');
+    for (const html of [ko, en]) {
+      expect(html.match(/class="g-shopc"/g)).toHaveLength(4);
+      expect(html).not.toMatch(/class="g-shopc" aria-pressed="true"/);
+    }
+  });
+
+  it("고르기 전 카드와 현장 문장은 지금 문구 그대로다", () => {
+    expect(ko).toContain("연말 단체석 안내문");
+    expect(ko).not.toContain("fn-you");
+  });
+});

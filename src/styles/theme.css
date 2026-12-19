@@ -292,6 +292,19 @@
   }
 }
 
+/* 홈에서 고른 업종의 요금 예시 한 줄. 흐림에서 또렷해지며 나타난다. */
+.shop-example {
+  transition:
+    opacity 240ms var(--ease-out),
+    filter 240ms var(--ease-out);
+}
+@starting-style {
+  .shop-example {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .press:active {
     transform: none;
@@ -306,6 +319,11 @@
   }
   .skip-link {
     transition: none;
+  }
+  @starting-style {
+    .shop-example {
+      filter: none;
+    }
   }
 }
 

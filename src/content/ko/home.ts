@@ -26,6 +26,59 @@ export const home = {
     statusDone: "데모로 승인했어요. 실제로는 보내지지 않았어요.",
     again: "다시",
   },
+  /**
+   * 데모 카드 위의 "어떤 가게세요?"(개인화, 2026-12-18). 고르면 카드·일하는 방식
+   * 초안·현장 문장이 그 업종 예시로 바뀐다. 식당은 위 card·flow 문구 그대로다.
+   * 예시만 바꾸고 금액·숫자·기능 약속은 바꾸지 않는다. 고른 값은 이 브라우저에만 남는다.
+   */
+  shop: {
+    question: "어떤 가게세요?",
+    options: [
+      { id: "restaurant", label: "식당" },
+      { id: "flower", label: "꽃집" },
+      { id: "furniture", label: "가구" },
+      { id: "other", label: "기타" },
+    ],
+    cards: {
+      flower: {
+        taskBefore: "지난주 문의 중 연말 꽃다발 예약이 많았어요. ",
+        taskStrong: "연말 꽃다발 예약 안내문",
+        taskAfter: "을 준비했어요.",
+        art: ["연말 꽃다발,", "미리 예약하고", "받아 가세요"],
+        draftTitle: "연말 꽃다발 예약 안내문 초안",
+        draftArt: ["연말 꽃다발,", "미리 예약하고 받아 가세요"],
+        thisWeekItem: "연말 꽃다발 예약 안내",
+        lastWeekItem: "기념일 꽃다발 안내",
+      },
+      furniture: {
+        taskBefore: "지난주 문의 중 이사 관련 질문이 많았어요. ",
+        taskStrong: "이사철 가구 안내문",
+        taskAfter: "을 준비했어요.",
+        art: ["새 집에 맞는", "가구, 치수부터", "같이 봐요"],
+        draftTitle: "이사철 가구 안내문 초안",
+        draftArt: ["새 집에 맞는 가구,", "치수부터 같이 봐요"],
+        thisWeekItem: "이사철 가구 안내",
+        lastWeekItem: "식탁 치수 안내",
+      },
+      other: {
+        taskBefore: "지난주 문의 중 같은 질문이 여러 번 나왔어요. ",
+        taskStrong: "자주 묻는 질문 안내문",
+        taskAfter: "을 준비했어요.",
+        art: ["자주 묻는", "질문, 한 장에", "모았어요"],
+        draftTitle: "자주 묻는 질문 안내문 초안",
+        draftArt: ["자주 묻는 질문,", "한 장에 모았어요"],
+        thisWeekItem: "자주 묻는 질문 안내",
+        lastWeekItem: "영업시간 안내",
+      },
+    },
+    /** 현장 섹션의 '첫 고객' 문장 뒤에 붙는 한 줄. */
+    field: {
+      restaurant: "식당이라면 단체 예약이나 점심 손님처럼 새 손님을 부르는 홍보부터 준비합니다.",
+      flower: "꽃집이라면 기념일과 퇴근길 손님을 부르는 홍보부터 준비합니다.",
+      furniture: "가구점이라면 이사철 손님을 부르는 홍보부터 준비합니다.",
+      other: "판매할 상품이 있다면 업종과 관계없이 새 손님을 부르는 홍보부터 준비합니다.",
+    },
+  },
   motion: {
     pause: "움직임 멈추기",
     play: "움직임 재생",

@@ -15,6 +15,7 @@ import {
   type Shop,
 } from "@/app/components/grant/matchNotices";
 import { useCopy } from "@/app/i18n/useCopy";
+import { grantIndustryFor, grantTitleFor, useShop } from "@/app/components/shop/shop";
 
 const KSTARTUP_LIST = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
 const MAX_CARDS = 5;
@@ -111,6 +112,11 @@ export default function GrantDiagnosis() {
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => setReady(true), []);
+  // 홈에서 업종을 골랐으면 업종 칸을 그 값으로 채워 둔다. 고른 뒤에도 바꿀 수 있다.
+  const [shop] = useShop();
+  useEffect(() => {
+    if (shop) setIndustry(grantIndustryFor(shop));
+  }, [shop]);
   useEffect(() => {
     if (!result) return;
     resultHeading.current?.scrollIntoView({
@@ -155,7 +161,7 @@ export default function GrantDiagnosis() {
     <div className="bg-ground">
       <PageHero
         eyebrow="무료 진단"
-        titleLine1="내 매장이 볼 만한"
+        titleLine1={grantTitleFor(shop)}
         titleLine2="지원사업 공고 찾기"
         body="지역, 업종, 업력만 고르면 지금 모집 중인 공고를 바로 골라 드립니다. 가입하지 않아도 되고, 매장 이름이나 전화번호를 묻지 않습니다."
       />

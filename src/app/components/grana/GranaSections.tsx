@@ -3,6 +3,7 @@ import { LocaleLink } from "@/app/components/LocaleLink";
 import { useCopy } from "@/app/i18n/useCopy";
 import { useProductCta } from "@/app/components/page";
 import type { Dictionary } from "@/content";
+import { useShop } from "@/app/components/shop/shop";
 import { AppShot } from "./AppShot";
 import { BrLines, GRANA_ICON, GRANA_MASCOT, seedSrc, type SeedColor } from "./assets";
 
@@ -24,6 +25,7 @@ export function GranaSections({ t }: { t: HomeCopy }) {
   const { common } = useCopy();
   const p = t.product;
   const r = t.results;
+  const [shop] = useShop();
 
   return (
     <>
@@ -169,7 +171,15 @@ export function GranaSections({ t }: { t: HomeCopy }) {
               </article>
             ))}
           </div>
-          <p className="field-note">{t.field.note}</p>
+          <p className="field-note">
+            {t.field.note}
+            {/* 첫 화면에서 업종을 골랐으면 그 가게에 맞춘 한 줄을 붙인다. */}
+            {shop && (
+              <strong className="fn-you g-swap" key={shop}>
+                {` ${t.shop.field[shop]}`}
+              </strong>
+            )}
+          </p>
         </div>
       </section>
 

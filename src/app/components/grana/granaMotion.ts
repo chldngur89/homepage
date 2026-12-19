@@ -10,6 +10,9 @@
  * React 는 마크업만 그리고, 이 함수가 돌려주는 정리 함수가 붙인 모든
  * 리스너·관찰자·타이머·DOM 조각을 걷어 낸다.
  */
+
+import { SHOP_EVENT } from "@/app/components/shop/shop";
+
 export type GranaMotionText = {
   pause: string;
   play: string;
@@ -446,6 +449,8 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
     }
   }
   oks.forEach((b) => on(b, "click", () => setOK(b.getAttribute("aria-pressed") !== "true", b)));
+  // 업종을 바꾸면 카드의 할 일이 바뀐다. 승인 표시는 처음으로 돌린다.
+  on(window, SHOP_EVENT, () => setOK(false));
   if (again)
     on(again, "click", () => {
       setOK(false);
