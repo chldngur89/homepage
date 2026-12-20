@@ -102,6 +102,17 @@ export function useShopFromLink() {
   }, [location.pathname, location.search, location.hash, navigate]);
 }
 
+/**
+ * 앱으로 가는 링크에 고른 업종을 붙인다. 앱도 같은 꼬리표(?for=)를 읽어
+ * 첫 대화 예시를 그 업종에 맞춘다(Front `personal_copy.dart` linkIndustry).
+ */
+export function appLinkFor(base: string, type: ShopType | null): string {
+  if (!type) return base;
+  const url = new URL(base);
+  url.searchParams.set(SHOP_PARAM, type);
+  return url.toString();
+}
+
 type HomeCopy = Dictionary["home"];
 
 /** 데모 카드와 '일하는 방식'의 초안이 함께 쓰는 할 일. 식당은 지금 문구 그대로다. */

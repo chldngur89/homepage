@@ -6,6 +6,7 @@ import { pricing as enPricing } from "@/content/en/pricing";
 import { INDUSTRIES } from "@/app/components/grant/matchNotices";
 import {
   SHOP_TYPES,
+  appLinkFor,
   cardFor,
   grantIndustryFor,
   grantTitleFor,
@@ -48,6 +49,21 @@ describe("홍보 링크의 업종 꼬리표(?for=)", () => {
   it("모르는 값은 업종으로 받지 않고 주소에서만 뺀다", () => {
     expect(splitShopParam("?for=cafe&utm_source=ig")).toEqual({ type: null, rest: "?utm_source=ig" });
     expect(splitShopParam("?for=")).toEqual({ type: null, rest: "" });
+  });
+});
+
+describe("앱으로 가는 링크", () => {
+  const app = "https://web-neon-nu-89.vercel.app/";
+
+  it("고르기 전에는 지금 주소 그대로", () => {
+    expect(appLinkFor(app, null)).toBe(app);
+  });
+
+  it("고른 업종을 앱과 같은 꼬리표로 넘긴다", () => {
+    expect(appLinkFor(app, "flower")).toBe("https://web-neon-nu-89.vercel.app/?for=flower");
+    expect(appLinkFor(`${app}?utm_source=home`, "furniture")).toBe(
+      "https://web-neon-nu-89.vercel.app/?utm_source=home&for=furniture",
+    );
   });
 });
 
