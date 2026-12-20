@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import type { IndustryId } from "@/app/components/grant/matchNotices";
 import type { Dictionary } from "@/content";
 
@@ -10,6 +11,8 @@ import type { Dictionary } from "@/content";
  *   검색엔진이 보는 문구도 이것이다. 고른 값은 화면이 뜬 뒤에만 반영한다.
  * - 고른 값은 이 브라우저(localStorage)에만 둔다. 어디로도 보내지 않는다.
  * - 업종에 맞는 **예시**만 바꾼다. 금액·숫자·기능 약속은 바꾸지 않는다.
+ * - 홍보 링크에 `?for=flower` 처럼 업종 꼬리표를 붙이면, 들어오자마자 그
+ *   업종을 고른 것과 같게 된다(2026-12-20). 꼬리표는 읽은 뒤 주소에서 뺀다.
  */
 export const SHOP_TYPES = ["restaurant", "flower", "furniture", "other"] as const;
 export type ShopType = (typeof SHOP_TYPES)[number];
@@ -61,6 +64,42 @@ export function useShop(): [ShopType | null, (type: ShopType | null) => void] {
   }, []);
   const choose = useCallback((type: ShopType | null) => saveShop(type), []);
   return [shop, choose];
+}
+
+/** 홍보 링크의 업종 꼬리표 이름. 예: /?for=flower, /grant?for=furniture */
+export const SHOP_PARAM = "for";
+
+/**
+ * 주소 검색어에서 업종 꼬리표를 꺼낸다. 꼬리표가 없으면 null.
+ * 있으면 업종(모르는 값이면 null)과, 꼬리표만 뺀 나머지 검색어를 돌려준다.
+ * utm_source 같은 다른 꼬리표는 그대로 둔다.
+ */
+export function splitShopParam(search: string): { type: ShopType | null; rest: string } | null {
+  const params = new URLSearchParams(search);
+  if (!params.has(SHOP_PARAM)) return null;
+  const type = parseShop(params.get(SHOP_PARAM)?.trim().toLowerCase());
+  params.delete(SHOP_PARAM);
+  const rest = params.toString();
+  return { type, rest: rest ? `?${rest}` : "" };
+}
+
+/**
+ * 홍보 링크로 들어온 방문자의 업종을 고른 것으로 남기고, 주소에서 꼬리표를 뺀다.
+ * 그래서 칩을 다시 눌러 고른 것을 풀면, 새로고침해도 풀린 채로 있다.
+ * 모든 화면을 감싸는 최상위(ScrollRoot)에서 한 번 부른다.
+ */
+export function useShopFromLink() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const found = splitShopParam(location.search);
+    if (!found) return;
+    if (found.type) saveShop(found.type);
+    navigate(
+      { pathname: location.pathname, search: found.rest, hash: location.hash },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [location.pathname, location.search, location.hash, navigate]);
 }
 
 type HomeCopy = Dictionary["home"];

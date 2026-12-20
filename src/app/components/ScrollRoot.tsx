@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
+import { useShopFromLink } from "./shop/shop";
 
 function scrollToTarget(hash: string) {
   const id = decodeURIComponent(hash.replace(/^#/, ""));
@@ -15,6 +16,7 @@ function scrollToTarget(hash: string) {
 
 export function ScrollRoot() {
   const location = useLocation();
+  useShopFromLink();
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {

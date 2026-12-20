@@ -10,6 +10,7 @@ import {
   grantIndustryFor,
   grantTitleFor,
   parseShop,
+  splitShopParam,
 } from "./shop";
 
 /**
@@ -23,6 +24,30 @@ describe("저장된 값 읽기", () => {
     expect(parseShop("")).toBeNull();
     expect(parseShop("cafe")).toBeNull();
     expect(parseShop("__proto__")).toBeNull();
+  });
+});
+
+describe("홍보 링크의 업종 꼬리표(?for=)", () => {
+  it("꼬리표가 없으면 아무것도 하지 않는다", () => {
+    expect(splitShopParam("")).toBeNull();
+    expect(splitShopParam("?utm_source=threads")).toBeNull();
+  });
+
+  it("업종을 읽고, 주소에서는 꼬리표만 뺀다", () => {
+    expect(splitShopParam("?for=flower")).toEqual({ type: "flower", rest: "" });
+    expect(splitShopParam("?utm_source=threads&for=furniture&utm_content=post-02")).toEqual({
+      type: "furniture",
+      rest: "?utm_source=threads&utm_content=post-02",
+    });
+  });
+
+  it("대소문자와 앞뒤 공백은 봐준다", () => {
+    expect(splitShopParam("?for=%20Flower%20")?.type).toBe("flower");
+  });
+
+  it("모르는 값은 업종으로 받지 않고 주소에서만 뺀다", () => {
+    expect(splitShopParam("?for=cafe&utm_source=ig")).toEqual({ type: null, rest: "?utm_source=ig" });
+    expect(splitShopParam("?for=")).toEqual({ type: null, rest: "" });
   });
 });
 
