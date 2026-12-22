@@ -19,7 +19,7 @@ const fields: DemoRequestFields = {
   email: "owner@example.com",
   industry: "cafe-dessert",
   storeName: "동네 카페",
-  region: "고양시",
+  region: "서울시",
   help: "신메뉴 글과 영상이 필요해요.\n가격: 5,000원 & 6,000원",
   consent: true,
 };

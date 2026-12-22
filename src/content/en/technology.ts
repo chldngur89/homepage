@@ -24,7 +24,7 @@ export const technology: DeepWiden<TechnologyCopy> = {
       { phase: "01", title: "Store context", body: "Owner preferences, store, products, prices and conditions — structured as the basis for every task." },
       { phase: "02", title: "Task prep", body: "Generates promotion plans and channel-specific content from product info, using our patent-pending methods." },
       { phase: "03", title: "Approval-first execution", body: "Nothing runs without the owner's approval. Approve, edit and hold are tracked per task." },
-      { phase: "04", title: "Channel execution", body: "Combines official channel integrations with human checks, and records the results." },
+      { phase: "04", title: "Channel execution", body: "Owners post for now and the results are recorded. Official channel integrations come next." },
       { phase: "05", title: "Learning from history", body: "Approvals, edits and executions are stored as time-series data to improve the next proposal." },
     ],
   },

@@ -38,7 +38,7 @@ export const about: DeepWiden<AboutCopy> = {
     lead: "The owner thought a great kimchi stew would be enough. But on top of cooking, promotion, finding customers and customer service all fell on one person.",
     bodyBefore: "Companies manage customers and sales in systems, with specialists splitting the work. Our founder spent close to a decade building those systems, and decided to turn that experience into ",
     bodyEmphasis: "an AI operations team anyone can use",
-    bodyAfter: ". To avoid building from imagination, we went to the Goyang Flower Association, flower farms and local merchant associations in person.",
+    bodyAfter: ". To avoid building from imagination, we went to a flower growers' association, flower farms and merchant associations in person.",
     note: "We learned that not every small business needs AI for the same reason, and chose owners who have products to sell and want new customers as our first customers.",
   },
   roadmap: {
@@ -46,7 +46,7 @@ export const about: DeepWiden<AboutCopy> = {
     steps: [
       {
         step: "Stage 1 · In progress",
-        title: "Validation in Goyang",
+        title: "First customer validation",
         body: "Interview flower, furniture and restaurant owners and validate promotion work with their real products.",
       },
       {

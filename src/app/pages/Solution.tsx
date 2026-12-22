@@ -110,7 +110,7 @@ export default function Solution() {
           {t.scope.label}
         </SectionLabel>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           <div className="rounded-[14px] border border-line-2 bg-surface p-[clamp(24px,3vw,34px)]">
             <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-brand">
               {t.scope.now.title}
@@ -121,6 +121,20 @@ export default function Solution() {
                   <span aria-hidden="true" className="text-brand">
                     &mdash;
                   </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-[14px] border border-line-2 p-[clamp(24px,3vw,34px)]">
+            <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-ink-2">
+              {t.scope.testing.title}
+            </h3>
+            <ul className="mt-5 grid gap-3">
+              {t.scope.testing.items.map((item) => (
+                <li key={item} className="flex gap-2.5 text-[15.5px] leading-[1.7] text-ink-2">
+                  <span aria-hidden="true">&middot;</span>
                   {item}
                 </li>
               ))}

@@ -79,7 +79,7 @@ export const pricing: DeepWiden<PricingCopy> = {
     items: [
       {
         q: "What can I hand over today?",
-        a: "We are building promotion planning and content prep from your store and product info, owner approval, and task history. Automatic channel posting, local analysis, ad spend comparison and a unified results dashboard will follow in stages.",
+        a: "In the app today you can turn call notes into customer inquiries, get promotion drafts from your product details, and review and approve them. Bookings, ingredient planning and the daily report are in internal testing. Automatic posting, phone alerts and ad accounts come next.",
       },
       {
         q: "Does anything get posted without my approval?",
@@ -87,7 +87,7 @@ export const pricing: DeepWiden<PricingCopy> = {
       },
       {
         q: "What kind of business is it for?",
-        a: "It fits owners who have products to sell and want to reach new customers. We are validating first with flower, furniture and restaurant owners in Goyang.",
+        a: "It fits owners who have products to sell and want to reach new customers. We are validating first with flower, furniture and restaurant owners.",
       },
       {
         q: "How do payment and refunds work?",

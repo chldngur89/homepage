@@ -19,7 +19,7 @@ export const mockups: DeepWiden<MockupsCopy> = {
   chat: {
     appLabel: "GRANA · AI operations team",
     fields: [
-      { label: "Store", value: "Goyang florist" },
+      { label: "Store", value: "○○ florist" },
       { label: "Product", value: "Year-end bouquet" },
       { label: "Price", value: "₩35,000" },
       { label: "Mood", value: "Warm" },
@@ -33,8 +33,8 @@ export const mockups: DeepWiden<MockupsCopy> = {
         fromUser: false,
         text: "Audience: locals shopping for year-end gifts\nKey message: a bouquet that says it for you\nChannels: 1 Instagram post · 1 Karrot post",
       },
-      { fromUser: true, text: "Looks good, please post it." },
-      { fromUser: false, text: "Thanks — posting now, and I'll record the results." },
+      { fromUser: true, text: "Looks good, please get it ready." },
+      { fromUser: false, text: "Thanks. I'll have the text and photos ready for you to post." },
     ],
   },
   dashboard: {

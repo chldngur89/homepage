@@ -62,7 +62,7 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
     "/ir": {
       title: "투자자 개요(IR) | GRANA",
       description:
-        "투자자 공유용 IR 요약. 소상공인의 운영 공백, AI 운영팀 GRANA의 업무 흐름과 구독 모델, 고양시 고객 검증 계획을 확인하세요.",
+        "투자자 공유용 IR 요약. 소상공인의 운영 공백, AI 운영팀 GRANA의 업무 흐름과 구독 모델, 첫 고객 검증 계획을 확인하세요.",
     },
     "/privacy": {
       title: "개인정보처리방침 | GRANA",

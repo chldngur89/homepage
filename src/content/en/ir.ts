@@ -111,7 +111,7 @@ export const ir: IrContent = {
   market: {
     title: "Our first customers are in our own neighbourhood.",
     description:
-      "Using local networks in Goyang, we meet flower, furniture and restaurant owners in person to validate, then expand to small businesses nationwide.",
+      "Using local networks, we meet flower, furniture and restaurant owners in person to validate, then expand to small businesses nationwide.",
     note:
       "Market ranges are estimates based on public reports and our internal target definitions.",
     funnel: [
@@ -131,8 +131,8 @@ export const ir: IrContent = {
       },
       {
         stage: "SOM",
-        value: "3 trades in Goyang",
-        description: "Flower, furniture and restaurant owners in Goyang with products to sell and a need for new customers",
+        value: "First 3 trades",
+        description: "Flower, furniture and restaurant owners with products to sell and a need for new customers",
         note: "Initial focus segment",
         tone: "planned",
       },
@@ -208,7 +208,7 @@ export const ir: IrContent = {
   vision: {
     title: "18-month operating scenario",
     description:
-      "An internal target scenario assuming expansion from Goyang validation to small businesses nationwide.",
+      "An internal target scenario assuming expansion from initial validation to small businesses nationwide.",
     trajectory: [
       { month: "M1", subscribers: 50, mrr: 2.5 },
       { month: "M3", subscribers: 200, mrr: 10 },
@@ -232,7 +232,7 @@ export const ir: IrContent = {
       {
         phase: "Phase 1",
         title: "Interviews and field validation",
-        body: "Meet owners through the Goyang Flower Association and merchant groups, and validate promotion work with real products",
+        body: "Meet owners through flower growers' and merchant groups, and validate promotion work with real products",
         statusLabel: "In progress",
         tone: "planned",
       },

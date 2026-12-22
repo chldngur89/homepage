@@ -145,7 +145,7 @@ export default function DemoRequestForm() {
           </label>
           <label className={LABEL} htmlFor="demo-region">
             지역 <span className="font-normal text-ink-3">(선택)</span>
-            <input id="demo-region" name="region" maxLength={80} placeholder="예: 경기 고양시" value={fields.region} onChange={(event) => update("region", event.target.value)} className={FIELD} />
+            <input id="demo-region" name="region" maxLength={80} placeholder="예: 시·군·구까지" value={fields.region} onChange={(event) => update("region", event.target.value)} className={FIELD} />
           </label>
         </div>
 

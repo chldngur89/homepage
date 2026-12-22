@@ -16,7 +16,7 @@ export const mockups = {
   chat: {
     appLabel: "GRANA · AI 운영팀",
     fields: [
-      { label: "매장", value: "고양 꽃집" },
+      { label: "매장", value: "○○ 꽃집" },
       { label: "상품", value: "연말 꽃다발" },
       { label: "가격", value: "35,000원" },
       { label: "분위기", value: "따뜻함" },
@@ -41,8 +41,8 @@ export const mockups = {
         fromUser: false,
         text: "대상: 연말 선물을 고르는 동네 손님\n핵심 메시지: 마음을 전하는 연말 꽃다발\n채널: 인스타그램 게시물 1편 · 당근 동네 글 1편",
       },
-      { fromUser: true, text: "좋아요, 이대로 올려주세요." },
-      { fromUser: false, text: "승인 감사합니다. 게시하고 결과를 기록해 둘게요." },
+      { fromUser: true, text: "좋아요, 이대로 준비해 주세요." },
+      { fromUser: false, text: "승인 감사합니다. 바로 올릴 수 있게 글과 사진을 정리해 둘게요." },
     ],
   },
   dashboard: {

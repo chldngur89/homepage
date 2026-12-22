@@ -29,7 +29,7 @@ export const solution: DeepWiden<SolutionCopy> = {
       title: "GRANA · AI operations team",
       items: [
         "Prepares today's promotion tasks from your store and product info",
-        "Carries through to channels and records results after approval",
+        "Gets approved text and photos ready for you to post",
         "Remembers past approvals and edits for the next proposal",
       ],
     },
@@ -41,21 +41,35 @@ export const solution: DeepWiden<SolutionCopy> = {
       { step: "STEP 01", title: "Store info", body: "Set your preferences and your store, product and menu details." },
       { step: "STEP 02", title: "Task prep", body: "The AI prepares today's promotion plan and content." },
       { step: "STEP 03", title: "Owner approval", body: "You approve, edit or hold." },
-      { step: "STEP 04", title: "Execution", body: "Runs on your channels and records results for the next proposal." },
+      { step: "STEP 04", title: "Execution", body: "Gets approved work ready to post and records results for the next proposal." },
     ],
   },
   scope: {
     label: "Status and roadmap",
     now: {
-      title: "In development · MVP",
-      items: ["Store and product registration", "Promotion plan and content prep", "Owner approval and edits", "Task history"],
+      title: "In the app now",
+      items: [
+        "Call notes sorted into customer inquiries",
+        "Inquiry, customer and schedule management",
+        "Promotion drafts from product details",
+        "Owner review and approval history",
+      ],
+    },
+    testing: {
+      title: "Internal testing",
+      items: [
+        "Group bookings, party-size changes, seat counts",
+        "Ingredient shortfalls and order request drafts",
+        "Menu cost comparison and daily report",
+        "Promotion quality check and channel suggestions",
+      ],
     },
     next: {
-      title: "Planned",
+      title: "Next",
       items: [
-        "POI-based local analysis, AEO/GEO/SEO visibility",
-        "Multi-channel: Naver, Kakao, Karrot, Instagram; influencer picks",
-        "Budget-based channel comparison and a unified results dashboard",
+        "Automatic posting, phone alerts, messages to customers",
+        "Ad accounts, AI call answering, card payments",
+        "Local analysis, AI search visibility, unified results dashboard",
       ],
     },
   },

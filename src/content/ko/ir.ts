@@ -294,7 +294,7 @@ export const ir: IrContent = {
   market: {
     title: "첫 고객은 우리 동네에 있습니다.",
     description:
-      "고양시의 지역 네트워크를 바탕으로 화훼·가구·음식점 사장님을 직접 만나 실증하고, 국내 소상공인 시장으로 넓혀 갑니다.",
+      "지역 네트워크를 바탕으로 화훼·가구·음식점 사장님을 직접 만나 실증하고, 국내 소상공인 시장으로 넓혀 갑니다.",
     note:
       "시장 범위는 공개 리포트와 내부 타깃 정의를 바탕으로 한 추정 범위입니다.",
     funnel: [
@@ -314,8 +314,8 @@ export const ir: IrContent = {
       },
       {
         stage: "SOM",
-        value: "고양시 3개 업종",
-        description: "판매할 상품이 있고 새 고객을 찾는 고양시 화훼·가구·음식점",
+        value: "첫 3개 업종",
+        description: "판매할 상품이 있고 새 고객을 찾는 화훼·가구·음식점",
         note: "우선 공략 세그먼트",
         tone: "planned",
       },
@@ -455,7 +455,7 @@ export const ir: IrContent = {
   vision: {
     title: "18개월 운영 시나리오",
     description:
-      "고양시 실증 이후 국내 소상공인으로 확장하는 것을 가정한 내부 목표 시나리오입니다.",
+      "초기 실증 이후 국내 소상공인으로 확장하는 것을 가정한 내부 목표 시나리오입니다.",
     trajectory: [
       { month: "M1", subscribers: 50, mrr: 2.5 },
       { month: "M3", subscribers: 200, mrr: 10 },
@@ -479,7 +479,7 @@ export const ir: IrContent = {
       {
         phase: "Phase 1",
         title: "고객 인터뷰·현장 실증",
-        body: "고양시 화훼연합회·상인회 접점으로 사장님을 만나고, 실제 상품으로 홍보 업무를 검증하는 단계",
+        body: "화훼 단체·상인회 접점으로 사장님을 만나고, 실제 상품으로 홍보 업무를 검증하는 단계",
         statusLabel: "진행 중",
         tone: "planned",
       },
