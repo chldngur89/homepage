@@ -67,7 +67,7 @@ const SEO_BY_LOCALE: Record<Locale, Record<string, SeoConfig>> = {
     "/privacy": {
       title: "개인정보처리방침 | GRANA",
       description:
-        "GRANA의 개인정보 수집 항목, 이용 목적, 보관 기간, 문의 방법을 안내합니다.",
+        "GRANA가 문의·회원 가입·소셜 로그인에서 받는 개인정보와 이용 목적, 보관 기간, 삭제 방법을 안내합니다.",
     },
     "/terms": {
       title: "이용약관 | GRANA",

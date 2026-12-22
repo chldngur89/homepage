@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CONTACT_EMAIL } from "./ko/contact";
 import { legal } from "./ko/legal";
 
 /**
@@ -15,21 +16,28 @@ import { legal } from "./ko/legal";
  * 정말 바꾸기로 한 결정이 있었는지부터 확인한다.
  *
  * 2026-12-15: 서비스 이름을 WooriTeam 에서 GRANA 로 바꾸기로 하면서 이름과
- * 그 조사만 고쳤다(개인정보 1번, 약관 제1조). 나머지 조항은 원문 그대로다.
+ * 그 조사만 고쳤다(개인정보 1번, 약관 제1조).
+ *
+ * 2026-12-22: 대표 결정으로 개인정보처리방침에 회원 가입·소셜 로그인 내용을
+ * 넣었다. 이용약관은 원문 그대로다.
  */
 
 const PRIVACY_HEADINGS = [
   "1. 수집하는 개인정보",
   "2. 이용 목적",
-  "3. 보관 기간",
-  "4. 제3자 제공",
-  "5. 분석 도구",
-  "6. 문의",
+  "3. 보관 기간과 파기",
+  "4. 소셜 로그인",
+  "5. 제3자 제공",
+  "6. 처리 위탁과 국외 보관",
+  "7. 브라우저에 저장하는 정보",
+  "8. 분석 도구",
+  "9. 이용자의 권리",
+  "10. 보호 조치와 문의",
 ];
 
-const PRIVACY_BODIES = [
+/** 2026-12-22 개정 뒤에도 그대로 남긴 원문 문장. */
+const PRIVACY_KEPT = [
   "GRANA는 서비스 이용·문의·IR 요청 시 아래 정보를 수집할 수 있습니다.",
-  "수집한 정보는 문의 응답, 서비스 안내, IR 미팅 및 파트너십 검토에만 사용됩니다.",
   "문의 및 IR 목적 달성 후 필요한 기간 동안 보관하며, 관계 법령에 따라 파기합니다.",
   "원칙적으로 이용자의 동의 없이 제3자에게 제공하지 않습니다. 법령에 따른 경우에만 예외로 합니다.",
   "웹사이트 이용 통계 및 개선을 위해 Google Analytics 등 분석 도구를 사용할 수 있습니다. 수집 데이터는 익명화·집계에 활용될 수 있으며, 개인정보처리방침의 범위 내에서 운영됩니다.",
@@ -57,9 +65,9 @@ const TERMS_BODIES = [
 ];
 
 describe("법무 문서 사전의 문구 고정", () => {
-  it("개인정보처리방침 제목과 업데이트 표기가 원문과 같다", () => {
+  it("개인정보처리방침 제목과 개정일이 맞다", () => {
     expect(legal.privacy.title).toBe("개인정보처리방침");
-    expect(legal.privacy.updated).toBe("최종 업데이트: 2026년 3월");
+    expect(legal.privacy.updated).toBe("최종 업데이트: 2026년 12월 22일");
   });
 
   it("이용약관 제목과 업데이트 표기가 원문과 같다", () => {
@@ -67,7 +75,7 @@ describe("법무 문서 사전의 문구 고정", () => {
     expect(legal.terms.updated).toBe("최종 업데이트: 2026년 3월");
   });
 
-  it("개인정보처리방침 조항 제목의 순서가 원문(1~6)과 같다", () => {
+  it("개인정보처리방침 조항이 1~10 순서대로 있다", () => {
     expect(legal.privacy.sections.map((s) => s.heading)).toEqual(PRIVACY_HEADINGS);
   });
 
@@ -75,19 +83,36 @@ describe("법무 문서 사전의 문구 고정", () => {
     expect(legal.terms.sections.map((s) => s.heading)).toEqual(TERMS_HEADINGS);
   });
 
-  it("두 문서의 조항 본문이 서비스 이름 말고는 전환 이전과 한 글자도 다르지 않다", () => {
-    expect(legal.privacy.sections.map((s) => s.body)).toEqual(PRIVACY_BODIES);
+  it("이용약관 본문은 서비스 이름 말고는 전환 이전과 한 글자도 다르지 않다", () => {
     expect(legal.terms.sections.map((s) => s.body)).toEqual(TERMS_BODIES);
-  });
-
-  it("개인정보처리방침 1번 조항에만 수집 항목 목록이 있고 나머지 열두 개 조항은 비어 있다", () => {
-    expect(legal.privacy.sections[0].bullets).toEqual(["필수: 이름, 이메일, 문의 내용", "선택: 전화번호, 회사명 (문의 유형에 따라)"]);
-    for (const section of legal.privacy.sections.slice(1)) {
-      expect(section.bullets).toEqual([]);
-    }
     for (const section of legal.terms.sections) {
       expect(section.bullets).toEqual([]);
     }
+  });
+
+  it("개인정보처리방침에 남기기로 한 원문 문장이 그대로 있다", () => {
+    const bodies = legal.privacy.sections.map((s) => s.body).join("\n");
+    for (const sentence of PRIVACY_KEPT) {
+      expect(bodies).toContain(sentence);
+    }
+  });
+
+  it("회원 가입과 소셜 로그인에서 받는 정보를 빠짐없이 적는다", () => {
+    const collected = legal.privacy.sections[0].bullets.join("\n");
+    for (const item of [
+      "이메일", "비밀번호", "상호", "회원 식별 번호", "대표자명", "전화번호",
+      "로그인 유지용 인증값", "접속 주소(IP)", "Google·Apple·카카오",
+    ]) {
+      expect(collected).toContain(item);
+    }
+  });
+
+  it("맡기는 회사, 보관 국가, 거부 방법, 연락처를 적고 채우지 않은 칸이 없다", () => {
+    const text = JSON.stringify(legal.privacy);
+    for (const item of ["Railway Corporation", "Vercel Inc.", "보관 국가: ", "제28조의8", `개인정보 보호책임자: 최우혁(${CONTACT_EMAIL})`]) {
+      expect(text).toContain(item);
+    }
+    expect(text).not.toMatch(/__|미정|TODO/);
   });
 
   it("맨 아래 홈 링크 라벨이 원문과 같다", () => {
