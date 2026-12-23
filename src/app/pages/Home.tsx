@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useCopy } from "@/app/i18n/useCopy";
 import { GranaHero } from "@/app/components/grana/GranaHero";
-import { GranaCycle } from "@/app/components/grana/GranaCycle";
 import { GranaFlow } from "@/app/components/grana/GranaFlow";
 import { GranaSections } from "@/app/components/grana/GranaSections";
 import { startGranaHome } from "@/app/components/grana/granaMotion";
@@ -32,7 +31,6 @@ export default function Home() {
   return (
     <div className="gh" ref={root}>
       <GranaHero t={t} />
-      <GranaCycle t={t} />
       <GranaFlow t={t} />
       <GranaSections t={t} />
     </div>

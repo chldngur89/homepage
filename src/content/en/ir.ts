@@ -109,36 +109,36 @@ export const ir: IrContent = {
       "Generation tools alone don't give owners time back. The point is handing over the full flow — prep, approval, execution and records.",
   },
   market: {
-    title: "Our first customers are in our own neighbourhood.",
+    title: "Our first customers are 5+ staff restaurants.",
     description:
-      "Using local networks, we meet flower, furniture and restaurant owners in person to validate, then expand to small businesses nationwide.",
+      "Starting with restaurants of 5 or more staff that take group and event inquiries directly, we validate closely and expand across nationwide 5+ staff dining and Asian small businesses.",
     note:
-      "Market ranges are estimates based on public reports and our internal target definitions.",
+      "Market ranges are estimates derived from the KOSIS Census on Establishments (2024), Gyeonggi Census (2024) and our internal target definitions (IR Round 5 v2).",
     funnel: [
       {
         stage: "TAM",
-        value: "KRW 55–80 trillion",
-        description: "Global marketing automation and AI content market",
-        note: "Internal estimate",
+        value: "KRW 3,208 hundred million",
+        description: "Annual subscription market of Korean restaurants with 5+ staff (561,637 restaurants at 15.9%, VAT-inclusive)",
+        note: "Nationwide first-market estimate",
         tone: "estimate",
       },
       {
         stage: "SAM",
-        value: "Korean small businesses",
-        description: "Korean small businesses doing promotion and sales without dedicated marketing staff",
-        note: "Estimated convertible segment",
+        value: "KRW 49 hundred million",
+        description: "First validation area: 5+ staff restaurants totaling 1,377 stores (8,652 local restaurants at 15.9%)",
+        note: "Initial validation hub estimate",
         tone: "estimate",
       },
       {
         stage: "SOM",
-        value: "First 3 trades",
-        description: "Flower, furniture and restaurant owners with products to sell and a need for new customers",
-        note: "Initial focus segment",
+        value: "KRW 3,260 million",
+        description: "3-year target net subscription revenue across 1,000 paying stores (5+ staff first-market share of roughly 1.1%)",
+        note: "3-year net revenue target",
         tone: "planned",
       },
     ],
     segmentBody:
-      "In the field, the best first customers weren't regulars-driven shops but owners with products to sell who want new customers — like flower growers moving from wholesale into direct sales.",
+      "Following field observations (including 2026.11 flower and local-district research), we chose group-dining venues where 24 guests in just 1 extra booking more than covers the fee — specifically 5+ staff restaurants — as our first paying segment.",
     lockIn: {
       title: "Lock-in comes from accumulated task history, not generation count.",
       body:
@@ -200,30 +200,29 @@ export const ir: IrContent = {
     description:
       "Try it lightly, hand over daily work, bring in experts when needed. We acquire customers through merchant associations → hands-on AI sessions → individual work assessments → use and validation.",
     metrics: [
-      { label: "Starter", value: "₩29,000/mo", note: "Dashboard and alerts, promotion support 1x a week", tone: "planned" },
-      { label: "Core", value: "₩299,000/mo", note: "Daily marketing and sales prep, approval and follow-up", tone: "planned" },
-      { label: "Expansion", value: "By quote", note: "Expert matching · planned", tone: "under_review" },
+      { label: "Basic (Taster)", value: "₩29,000/mo", note: "Quota-limited via consultation · promotion support 1x a week", tone: "under_review" },
+      { label: "Business (Core)", value: "₩299,000/mo", note: "Breaks even at 13 group diners · full refund if 30-day connected payments are 0", tone: "planned" },
+      { label: "Expansion", value: "By quote", note: "Expert matching and custom setup · planned", tone: "under_review" },
     ],
   },
   vision: {
-    title: "18-month operating scenario",
+    title: "3-year growth scenario",
     description:
-      "An internal target scenario assuming expansion from initial validation to small businesses nationwide.",
+      "An internal target scenario starting from 33 validated stores, in Year 2 scaling to 300 stores and in Year 3 to 1,000 stores (annual subscription revenue KRW 3,260 million).",
     trajectory: [
-      { month: "M1", subscribers: 50, mrr: 2.5 },
-      { month: "M3", subscribers: 200, mrr: 10 },
-      { month: "M6", subscribers: 500, mrr: 25 },
-      { month: "M9", subscribers: 1000, mrr: 50 },
-      { month: "M12", subscribers: 1800, mrr: 90 },
-      { month: "M15", subscribers: 2500, mrr: 125 },
-      { month: "M18", subscribers: 3000, mrr: 150 },
+      { month: "M6", subscribers: 15, mrr: 4.1 },
+      { month: "Y1", subscribers: 33, mrr: 8.97 },
+      { month: "M18", subscribers: 120, mrr: 32.6 },
+      { month: "Y2", subscribers: 300, mrr: 81.5 },
+      { month: "M30", subscribers: 600, mrr: 163.1 },
+      { month: "Y3", subscribers: 1000, mrr: 271.8 },
     ],
     chartLegend: {
-      subscribers: "Paid subscribers",
+      subscribers: "Paid stores",
       mrr: "MRR",
     },
     trajectoryFallback: {
-      subscriberLabel: "Paid subscribers ",
+      subscriberLabel: "Paid stores ",
       subscriberUnit: "",
       mrrLabel: "MRR ",
       mrrUnit: "M KRW",
@@ -231,22 +230,22 @@ export const ir: IrContent = {
     roadmap: [
       {
         phase: "Phase 1",
-        title: "Interviews and field validation",
-        body: "Meet owners through flower growers' and merchant groups, and validate promotion work with real products",
+        title: "Validation with 5+ staff restaurants (target 33 stores)",
+        body: "Measure connected revenue via dedicated inquiry links, Morning Reports, 95-point creative gates and 7-way booking cascades, backed by a 30-day 0-payment refund guarantee",
         statusLabel: "In progress",
         tone: "planned",
       },
       {
         phase: "Phase 2",
-        title: "Paid conversion",
-        body: "Win paying customers on Starter and Core, tracking task completion and repeat hand-off as key metrics",
+        title: "Metro restaurant expansion and A2A gateway (target 300 stores)",
+        body: "Expand paying stores on the Business plan while validating official A2A agent connections and reduced owner intervention",
         statusLabel: "Planned",
         tone: "planned",
       },
       {
         phase: "Phase 3",
-        title: "Advanced AI marketing ops",
-        body: "Expand into local analysis, AEO/GEO, multi-channel ops, ad spend comparison and unified results, and explore investment and partnerships",
+        title: "Nationwide restaurant standard and Japan/Taiwan entry (target 1,000 stores)",
+        body: "Advance margin-aware set recommendations, recipe inventory and lightweight ERP across Korean, Japanese and Taiwanese small businesses",
         statusLabel: "Under review",
         tone: "under_review",
       },

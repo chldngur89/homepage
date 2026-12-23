@@ -5,8 +5,8 @@ import type { DeepWiden } from "../widen";
 export const home: DeepWiden<HomeCopy> = {
   hero: {
     eyebrow: "An AI operations team for small businesses",
-    titleLine1: "You just",
-    titleLine2: "press OK.",
+    titleLine1: "You decide,",
+    titleLine2: "GRANA executes.",
     bodyLine1: "GRANA reads your store's records, finds this week's tasks and prepares them first.",
     bodyLine2: "Nothing goes out until you have checked it.",
   },
@@ -209,7 +209,7 @@ export const home: DeepWiden<HomeCopy> = {
         body: "Many traditional market stores run mostly on regulars. Winning new customers was not every store's first priority.",
       },
     ],
-    note: "These are observations from sites we visited in person. Based on them, we chose owners who have products to sell and are looking for new customers as our first customers.",
+    note: "These are observations from sites we visited in person. Based on them, we are validating first with restaurants of 5 or more staff that receive group and event inquiries directly.",
   },
   scope: {
     label: "Development status and roadmap",
@@ -246,7 +246,7 @@ export const home: DeepWiden<HomeCopy> = {
     titleLine1: "You do",
     titleLine2: "what you do best.",
     titleLine3: "GRANA handles the rest.",
-    body: "You decide, GRANA prepares. Tell us about your store once and we will start with this week's tasks.",
+    body: "You decide, GRANA executes. Tell us about your store once and we will start with this week's tasks.",
     line: "GRANA grows your revenue seeds.",
   },
 };

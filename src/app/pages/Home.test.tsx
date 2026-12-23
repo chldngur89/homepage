@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { LocaleProvider } from "@/app/i18n/LocaleContext";
 import type { Locale } from "@/content/locales";
-import { cycleAt } from "@/app/components/grana/cycle";
 import Home from "./Home";
 
 /**
@@ -35,8 +34,8 @@ function headingTags(html: string, id: string) {
 describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실제로 존재한다", () => {
   const ids = labelledBy(ko);
 
-  it("첫 화면·데모 카드·일하는 방식·누구·제품·비교·대시보드·현장·로드맵·CTA 열 곳이 이름을 가진다", () => {
-    expect(ids.length).toBeGreaterThanOrEqual(10);
+  it("첫 화면·데모 카드·일하는 방식·누구·제품·비교·대시보드·현장·로드맵·CTA가 이름을 가진다", () => {
+    expect(ids.length).toBeGreaterThanOrEqual(9);
   });
 
   it.each(ids)("aria-labelledby=\"%s\" 를 만족하는 h1/h2 가 정확히 하나 있다", (id) => {
@@ -57,8 +56,8 @@ describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실
 
 describe("Home — 문구와 링크", () => {
   it("첫 화면 제목과 두 버튼이 JS 없이도 첫 HTML 에 있다", () => {
-    expect(ko).toContain("사장님은");
-    expect(ko).toContain("OK만 누르세요.");
+    expect(ko).toContain("대표님은 결정하고,");
+    expect(ko).toContain("GRANA는 실행합니다.");
     expect(ko).toMatch(/<a [^>]*href="https:\/\/web-neon-nu-89\.vercel\.app\/"[^>]*>GRANA 시연하기/);
     expect(ko).toMatch(/<a [^>]*href="\/grant"[^>]*>무료 진단 받기<\/a>/);
   });
@@ -68,9 +67,8 @@ describe("Home — 문구와 링크", () => {
     expect(ko).toContain("매출 씨앗은 GRANA가 키웁니다.");
   });
 
-  it("데모 화면에는 '데모'·'화면 예시' 표시가 붙고, 기록에 없는 값은 ○ 로 둔다", () => {
+  it("데모 화면임을 밝히고, 기록에 없는 값은 ○ 로 둔다", () => {
     expect(ko).toContain("데모 화면");
-    expect(ko).toContain("화면 예시");
     expect(ko).toContain("기록에 없는 값은 ○로 둡니다.");
   });
 
@@ -99,33 +97,6 @@ describe("Home — 문구와 링크", () => {
   });
 });
 
-describe("Home — 한 사이클 영상", () => {
-  const video = ko.match(/<video\b[^>]*>/)?.[0] ?? "";
-
-  it("첫 화면 바로 아래, 일하는 방식보다 먼저 나온다", () => {
-    expect(ko.indexOf("g-hero")).toBeLessThan(ko.indexOf("<video"));
-    expect(ko.indexOf("<video")).toBeLessThan(ko.indexOf('id="flow"'));
-  });
-
-  it("끝나면 처음부터 다시 돌고, iPhone 에서 전체 화면으로 튀지 않는다", () => {
-    expect(video).toMatch(/\bloop\b/);
-    expect(video).toMatch(/playsinline/i);
-    expect(ko).toContain("/grana/cycle.mp4");
-    expect(video).toContain('poster="/grana/cycle-poster.jpg"');
-  });
-
-  it("움직임 줄이기 설정을 지키려고 autoplay 속성은 쓰지 않는다 (화면에 들어오면 스크립트가 튼다)", () => {
-    expect(video).not.toMatch(/autoplay/i);
-  });
-
-  it("무엇이 나오는 영상인지 이름이 있고, 예시이며 준비 중인 기능을 밝힌다", () => {
-    expect(video).toMatch(/aria-label="[^"]+"/);
-    expect(ko).toContain("휴대폰 알림과 자동 게시는 준비 중");
-    expect(en).toMatch(/phone alerts and automatic posting are still being built/i);
-    expect(en).toMatch(/screens are in Korean/i);
-  });
-});
-
 describe("Home — 앱 화면 사진", () => {
   const shots = [...ko.matchAll(/<img src="\/grana\/app-[a-z]+\.webp"[^>]*>/g)].map((m) => m[0]);
 
@@ -141,23 +112,6 @@ describe("Home — 앱 화면 사진", () => {
 
   it("매장 정보 카드는 화면 속 게시물과 같은 가게·상품·가격이다", () => {
     for (const value of ["골목김치찌개", "돼지고기 김치찌개", "9,000원"]) expect(ko).toContain(`<dd>${value}</dd>`);
-  });
-});
-
-describe("cycleAt — 영상 시각에 맞는 단계", () => {
-  it.each([
-    [0, 0, 0],
-    [4, 0, 0],
-    [7, 0, 1],
-    [10.3, 0, 2],
-    [12, 0, 3],
-    [18, 1, 0],
-    [24, 1, 1],
-    [26.9, 1, 2],
-    [29, 1, 3],
-    [36, 1, 3],
-  ])("%s초 → %s번째 일, %s번째 단계", (t, round, step) => {
-    expect(cycleAt(t)).toEqual({ round, step });
   });
 });
 

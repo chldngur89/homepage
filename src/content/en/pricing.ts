@@ -26,7 +26,7 @@ export const pricing: DeepWiden<PricingCopy> = {
         name: "Starter",
         tagline: "Weekly automation",
         price: "₩29,000",
-        period: "per month / weekly promotion support",
+        period: "per month / consultation taster (quota-limited weekly support)",
         features: [
           "Owner dashboard and alerts",
           "Weekly promotion task prep",
@@ -87,11 +87,11 @@ export const pricing: DeepWiden<PricingCopy> = {
       },
       {
         q: "What kind of business is it for?",
-        a: "It fits owners who have products to sell and want to reach new customers. We are validating first with flower, furniture and restaurant owners.",
+        a: "It fits owners who take group and event inquiries directly and want new customers. We are validating first with restaurants of 5 or more staff.",
       },
       {
         q: "How do payment and refunds work?",
-        a: "We'll publish payment methods and refund terms alongside our Terms of Service when paid plans launch. Until then, contact us and we'll advise based on your store.",
+        a: "On our Core paid plan, if dedicated phone or link inquiries lead to 0 owner-confirmed payments in the first 30 days, a full subscription refund policy applies. Starter is offered via consultation as a quota-limited taster.",
       },
     ],
   },
