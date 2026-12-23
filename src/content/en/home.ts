@@ -123,7 +123,7 @@ export const home: DeepWiden<HomeCopy> = {
     status: "Same button as the demo above.",
     statusDone: "Approved. One line was added to the record.",
     loop: "Records become next week's revenue seeds.",
-    note: "The screens in these cards are demos of GRANA in development. The app has call text sorting today; ingredient price and sales checks are in internal testing. Numbers and names are shown as ○.",
+    note: "The screens in these cards are demos of GRANA in development. The app has call text sorting and ingredient price and sales records today; alerts when prices rise or sales drop are in internal testing. Numbers and names are shown as ○.",
   },
   who: {
     label: "Who it is for",
@@ -213,7 +213,7 @@ export const home: DeepWiden<HomeCopy> = {
   },
   scope: {
     label: "Development status and roadmap",
-    title: ["Inquiries and promotion drafts now,", "then the full day,", "from booking to payment."],
+    title: ["From inquiry to", "closing the day, now.", "Automatic connections next."],
     stages: [
       {
         when: "In the app now",
@@ -221,9 +221,9 @@ export const home: DeepWiden<HomeCopy> = {
         body: "Paste in call notes and GRANA sorts out party size and requests, then prepares promotion drafts from your product details. Nothing goes out before your OK.",
       },
       {
-        when: "Internal testing",
-        title: "From booking to daily report",
-        body: "Group bookings, party-size changes, ingredient order requests, payment records and the daily report, tested with a fictional store. Not in the app yet.",
+        when: "In the app now",
+        title: "From booking to closing report",
+        body: "GRANA checks group bookings against your seats and, when the party size changes, recalculates the amount and any missing ingredients. Order request text, payment records and the closing report follow. Stock and sales use the numbers you enter.",
       },
       {
         when: "Internal testing",

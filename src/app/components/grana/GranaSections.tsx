@@ -191,10 +191,10 @@ export function GranaSections({ t }: { t: HomeCopy }) {
             <BrLines lines={t.scope.title} />
           </h2>
           <ol className="road" data-rv="">
-            {t.scope.stages.map((stage, i) => (
-              <li key={stage.title} className={i === 0 ? "now" : undefined}>
+            {t.scope.stages.map((stage) => (
+              <li key={stage.title} className={stage.when === t.scope.stages[0].when ? "now" : undefined}>
                 <span className="nd" aria-hidden="true">
-                  {i === 0 ? <SeedImg color="red" face="happy" /> : null}
+                  {stage.when === t.scope.stages[0].when ? <SeedImg color="red" face="happy" /> : null}
                 </span>
                 <span className="when">{stage.when}</span>
                 <h3>{stage.title}</h3>

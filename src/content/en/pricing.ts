@@ -79,7 +79,7 @@ export const pricing: DeepWiden<PricingCopy> = {
     items: [
       {
         q: "What can I hand over today?",
-        a: "In the app today you can turn call notes into customer inquiries, get promotion drafts from your product details, and review and approve them. Bookings, ingredient planning and the daily report are in internal testing. Automatic posting, phone alerts and ad accounts come next.",
+        a: "In the app today you can turn call notes into customer inquiries, get promotion drafts from your product details, and review and approve them. Seat and ingredient checks for group bookings, order request text, payment records and the closing report work too. GRANA prepares customer replies and order requests, and you send them yourself. Automatic posting, phone alerts and ad accounts come next.",
       },
       {
         q: "Does anything get posted without my approval?",

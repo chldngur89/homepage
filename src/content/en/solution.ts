@@ -53,15 +53,17 @@ export const solution: DeepWiden<SolutionCopy> = {
         "Inquiry, customer and schedule management",
         "Promotion drafts from product details",
         "Owner review and approval history",
+        "Group bookings, party-size changes, seat counts",
+        "Ingredient shortfalls and order request text",
+        "Menu cost comparison and closing report",
+        "Store form that asks only for gaps, edited in plain words",
       ],
     },
     testing: {
       title: "Internal testing",
       items: [
-        "Group bookings, party-size changes, seat counts",
-        "Ingredient shortfalls and order request drafts",
-        "Menu cost comparison and daily report",
         "Promotion quality check and channel suggestions",
+        "Alerts for ingredient price changes and falling sales",
       ],
     },
     next: {
