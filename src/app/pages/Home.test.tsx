@@ -34,7 +34,7 @@ function headingTags(html: string, id: string) {
 describe("Home — 섹션마다 aria-labelledby 가 가리키는 heading 이 실제로 존재한다", () => {
   const ids = labelledBy(ko);
 
-  it("첫 화면·데모 카드·일하는 방식·누구·제품·비교·대시보드·현장·로드맵·CTA가 이름을 가진다", () => {
+  it("첫 화면·데모 카드·일하는 방식·누구·앱 화면·비교·현장·로드맵·CTA가 이름을 가진다", () => {
     expect(ids.length).toBeGreaterThanOrEqual(9);
   });
 
@@ -97,21 +97,49 @@ describe("Home — 문구와 링크", () => {
   });
 });
 
-describe("Home — 앱 화면 사진", () => {
+describe("Home — 앱 화면 하나", () => {
   const shots = [...ko.matchAll(/<img src="\/grana\/app-[a-z]+\.webp"[^>]*>/g)].map((m) => m[0]);
 
-  it("제품 화면 한 장과 대시보드 세 장이 있고, 모두 내용을 설명하는 대체 글이 있다", () => {
+  it("네 장을 한 휴대폰에 겹쳐 두고 첫 장만 켜 두며, 모두 내용을 설명하는 대체 글이 있다", () => {
     expect(shots).toHaveLength(4);
     for (const shot of shots) expect(shot).toMatch(/alt="앱 화면: [^"]{20,}"/);
+    expect(ko.match(/class="g-phone"/g)).toHaveLength(1);
+    expect(shots.map((shot) => shot.includes("data-on"))).toEqual([true, false, false, false]);
   });
 
-  it("두 곳 모두 시연 화면·가상 매장·준비 중인 기능을 밝힌다", () => {
-    expect(ko.match(/GRANA 앱 시연 화면입니다\. 매장과 손님은 가상이고/g)).toHaveLength(2);
-    expect(en.match(/Demo screens of the GRANA app, in Korean/g)).toHaveLength(2);
+  it("사진 속 OK 자리에 이름 있는 진짜 버튼이 하나 있다", () => {
+    expect(ko.match(/class="g-tap"/g)).toHaveLength(1);
+    expect(ko).toContain('aria-label="OK, 올려 주세요"');
+    expect(en).toContain('aria-label="OK, post it"');
   });
 
-  it("매장 정보 카드는 화면 속 게시물과 같은 가게·상품·가격이다", () => {
-    for (const value of ["골목김치찌개", "돼지고기 김치찌개", "9,000원"]) expect(ko).toContain(`<dd>${value}</dd>`);
+  it("순서 넷을 버튼으로 고를 수 있고 지금 차례를 알린다", () => {
+    const steps = ko.match(/<ol class="g-steps"[\s\S]*?<\/ol>/)?.[0] ?? "";
+    expect(steps.match(/<button type="button"/g)).toHaveLength(4);
+    expect(steps.match(/aria-current="step"/g)).toHaveLength(1);
+  });
+
+  it("시연 화면·가상 매장·준비 중인 기능을 한 번만 밝힌다", () => {
+    expect(ko.match(/GRANA 앱 시연 화면입니다\. 매장과 손님은 가상이고/g)).toHaveLength(1);
+    expect(en.match(/Demo screens of the GRANA app, in Korean/g)).toHaveLength(1);
+  });
+});
+
+describe("Home — 되풀이하지 않는 것", () => {
+  it("누르는 데모 OK 는 첫 화면에 하나뿐이다", () => {
+    expect(ko.match(/data-ok=""/g)).toHaveLength(1);
+  });
+
+  it("씨앗과 마스코트는 첫 화면과 마지막 버튼 옆에만 있다", () => {
+    const middle = ko.slice(ko.indexOf('id="flow"'), ko.indexOf('id="cta"'));
+    expect(middle).not.toMatch(/seed_|mascot|fc-/);
+  });
+
+  it("제목 위 작은 이름표와 버튼 속 화살표가 없다", () => {
+    for (const html of [ko, en]) {
+      expect(html).not.toMatch(/class="(?:kick|g-eye|arr)"/);
+      expect(html).not.toContain("→");
+    }
   });
 });
 

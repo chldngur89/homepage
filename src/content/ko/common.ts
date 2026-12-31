@@ -46,9 +46,9 @@ export const common = {
   },
   footer: {
     groups: {
-      product: "PRODUCT",
-      company: "COMPANY",
-      legal: "LEGAL",
+      product: "제품",
+      company: "회사",
+      legal: "약관",
     },
     links: {
       privacy: "개인정보처리방침",

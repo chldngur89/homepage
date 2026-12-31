@@ -1,8 +1,16 @@
-/** 앱 시연 화면을 그대로 찍은 사진을 휴대폰 테두리에 넣는다 (public/grana/app-*.webp). */
-export function AppShot({ name, alt }: { name: "post" | "booking" | "working" | "done"; alt: string }) {
+export type AppShotName = "post" | "booking" | "working" | "done";
+
+/** 앱 시연 화면을 그대로 찍은 사진 한 장 (public/grana/app-*.webp). 겹쳐 두고 지금 화면만 보인다. */
+export function AppShot({ name, alt, on }: { name: AppShotName; alt: string; on: boolean }) {
   return (
-    <div className="shot">
-      <img src={`/grana/app-${name}.webp`} alt={alt} width={804} height={1748} loading="lazy" decoding="async" />
-    </div>
+    <img
+      src={`/grana/app-${name}.webp`}
+      alt={alt}
+      width={804}
+      height={1748}
+      loading="lazy"
+      decoding="async"
+      data-on={on ? "" : undefined}
+    />
   );
 }

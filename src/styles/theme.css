@@ -268,7 +268,7 @@
 }
 .skip-link:focus-visible {
   transform: none;
-  outline-color: #fff;
+  outline-color: var(--brand, #a3122f);
 }
 
 /* 내려가면 머리말 아래에 옅은 그림자. */

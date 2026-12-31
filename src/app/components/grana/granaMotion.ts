@@ -18,8 +18,6 @@ export type GranaMotionText = {
   play: string;
   status: string;
   statusDone: string;
-  flowStatus: string;
-  flowStatusDone: string;
   waiting: string;
   approved: string;
 };
@@ -338,15 +336,13 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
     hero.classList.remove("live");
   });
 
-  /* ── OK 데모 (첫 화면과 다음 섹션의 버튼이 같은 상태를 나눔) ── */
-  const oks = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ok]"));
+  /* ── OK 데모 (첫 화면 버튼 하나. 다음 섹션의 승인 칸이 따라 바뀐다) ── */
+  const okBtn = hero.querySelector<HTMLButtonElement>("[data-ok]");
   const heroStatus = hero.querySelector<HTMLElement>("#gcs");
   const again = hero.querySelector<HTMLButtonElement>("[data-again]");
   const next = hero.querySelector<HTMLElement>("[data-next]");
-  const okChip = hero.querySelector<HTMLElement>(".g-chip.okc");
+  const okChip = hero.querySelector<HTMLElement>("[data-okst]");
   const logSt = root.querySelector<HTMLElement>("[data-logst]");
-  const st2 = root.querySelector<HTMLElement>("[data-st2]");
-  const logRow = logSt?.parentElement ?? null;
   const blooms = new Set<HTMLElement>();
 
   // 보상: 마스코트 왕관 위에 로고의 여섯 잎 꽃이 잠깐 피었다 짐 (버튼·글자는 가리지 않음)
@@ -389,22 +385,14 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
       blooms.delete(f);
     }, 1900);
   }
-  function bloom(btn: HTMLElement) {
+  function bloom() {
     if (!MO) return;
     const mas = S.find((s) => s.mas);
     const floor = hero!.querySelector<HTMLElement>(".g-floor");
-    if (btn.closest(".g-card") && mas && mas.el.offsetWidth && floor) {
-      const m = mas.el.getBoundingClientRect();
-      const fl = floor.getBoundingClientRect();
-      bloomAt(floor, m.left - fl.left + m.width * 0.5, m.top - fl.top - m.width * 0.08, Math.max(84, m.width * 0.42));
-    } else {
-      const pc = btn.closest<HTMLElement>(".g-pc");
-      const sd = pc?.querySelector<HTMLElement>(".g-loop .sd");
-      if (!pc || !sd) return;
-      const r = sd.getBoundingClientRect();
-      const pr = pc.getBoundingClientRect();
-      bloomAt(pc, r.left - pr.left + r.width / 2, r.top - pr.top - 8, 56);
-    }
+    if (!mas || !mas.el.offsetWidth || !floor) return;
+    const m = mas.el.getBoundingClientRect();
+    const fl = floor.getBoundingClientRect();
+    bloomAt(floor, m.left - fl.left + m.width * 0.5, m.top - fl.top - m.width * 0.08, Math.max(56, m.width * 0.42));
   }
   function react() {
     if (!MO) return;
@@ -427,103 +415,88 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
       s.next = now + rnd(5000, 9000);
     });
   }
-  function setOK(okOn: boolean, src?: HTMLElement) {
-    oks.forEach((b) => b.setAttribute("aria-pressed", String(okOn)));
+  function setOK(okOn: boolean, pressed = false) {
+    okBtn?.setAttribute("aria-pressed", String(okOn));
     if (heroStatus) heroStatus.textContent = okOn ? text.statusDone : text.status;
     if (okChip) okChip.hidden = !okOn;
     if (again) again.hidden = !okOn;
     if (next) next.hidden = !okOn;
     if (logSt) {
       logSt.textContent = okOn ? text.approved : text.waiting;
-      logSt.className = okOn ? "g-chip okc" : "g-chip";
-      if (okOn && MO && logRow) {
-        logRow.classList.remove("fresh");
-        void logRow.offsetWidth;
-        logRow.classList.add("fresh");
-      }
+      logSt.className = okOn ? "st ok" : "st";
     }
-    if (st2) st2.textContent = okOn ? text.flowStatusDone : text.flowStatus;
-    if (okOn && src) {
-      bloom(src);
+    if (okOn && pressed) {
+      bloom();
       react();
     }
   }
-  oks.forEach((b) => on(b, "click", () => setOK(b.getAttribute("aria-pressed") !== "true", b)));
+  if (okBtn) on(okBtn, "click", () => setOK(okBtn.getAttribute("aria-pressed") !== "true", true));
   // 업종을 바꾸면 카드의 할 일이 바뀐다. 승인 표시는 처음으로 돌린다.
   on(window, SHOP_EVENT, () => setOK(false));
   if (again)
     on(again, "click", () => {
       setOK(false);
-      oks[0]?.focus();
+      okBtn?.focus();
     });
   cleanups.push(() => {
     blooms.forEach((b) => b.remove());
     blooms.clear();
   });
 
-  /* ── 다음 섹션: 스크롤에 맞춰 기록 → 준비 → 확인과 승인 (고정 구간 없음) ── */
+  /* ── 다음 섹션: 스크롤에 맞춰 기록 다섯 → 초안 → 승인으로 선이 이어진다 (넓은 화면만) ── */
   const row = root.querySelector<HTMLElement>(".g-row");
   const wire = row?.querySelector<SVGSVGElement>(".g-wire");
   if (row && wire) {
-    const cols = Array.from(row.querySelectorAll<HTMLElement>(".g-col"));
     const recs = Array.from(row.querySelectorAll<HTMLElement>(".g-rec"));
+    const draft = row.querySelector<HTMLElement>(".g-draft");
+    const appr = row.querySelector<HTMLElement>(".g-appr");
     const NS = "http://www.w3.org/2000/svg";
-    const COLS = ["#C7253E", "#EE7D92", "#F0657A", "#8E0F28", "#F2B8C1"];
-    type Strand = { f: SVGPathElement; b: SVGPathElement; kind: "in" | "out"; dot: HTMLElement | null };
+    type Strand = { f: SVGPathElement; b: SVGPathElement; kind: "in" | "out"; dot: HTMLElement };
     let strands: Strand[] = [];
-    let dots: HTMLElement[] = [];
 
     const build = () => {
       const bg = wire.querySelector(".bgs");
       const fg = wire.querySelector(".fgs");
-      if (!bg || !fg) return;
+      if (!bg || !fg || !draft || !appr) return;
       bg.replaceChildren();
       fg.replaceChildren();
+      strands.forEach((s) => s.dot.remove());
       strands = [];
-      dots.forEach((d) => d.remove());
-      dots = [];
       if (!wire.getBoundingClientRect().width) return;
       const R = row.getBoundingClientRect();
       wire.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
-      const c2 = cols[1]?.querySelector(".g-pc")?.getBoundingClientRect();
-      const c3 = cols[2]?.querySelector(".g-pc")?.getBoundingClientRect();
-      if (!c2 || !c3) return;
-      const x1 = c2.left - R.left - 6;
-      const y1 = c2.top - R.top + c2.height * 0.42;
-      const add = (d: string, kind: "in" | "out", color: string) => {
-        const b = document.createElementNS(NS, "path");
-        b.setAttribute("d", d);
-        b.setAttribute("class", "bg");
-        bg.appendChild(b);
-        const f = document.createElementNS(NS, "path");
-        f.setAttribute("d", d);
-        f.setAttribute("class", "fg");
+      const d = draft.getBoundingClientRect();
+      const a = appr.getBoundingClientRect();
+      const add = (path: string, kind: "in" | "out") => {
+        const make = (cls: string, host: Element) => {
+          const el = document.createElementNS(NS, "path");
+          el.setAttribute("d", path);
+          el.setAttribute("class", cls);
+          host.appendChild(el);
+          return el;
+        };
+        const b = make("bg", bg);
+        const f = make(`fg ${kind}`, fg);
         f.setAttribute("pathLength", "1");
         f.style.strokeDasharray = "1";
         f.style.strokeDashoffset = "1";
-        fg.appendChild(f);
         const dot = document.createElement("span");
-        dot.className = "g-dot";
-        dot.style.background = color;
+        dot.className = `g-dot ${kind}`;
         row.appendChild(dot);
-        dots.push(dot);
         strands.push({ f, b, kind, dot });
       };
-      recs.forEach((rc, i) => {
-        const sdEl = rc.querySelector(".sd");
-        if (!sdEl) return;
-        const s = sdEl.getBoundingClientRect();
-        const tx = rc.getBoundingClientRect();
-        let x0 = Math.max(s.right, tx.right - 8) - R.left + 10;
-        const y0 = s.top - R.top + s.height / 2;
-        x0 = Math.min(x0, x1 - 60);
-        add(`M${x0} ${y0} C${x0 + (x1 - x0) * 0.55} ${y0}, ${x1 - (x1 - x0) * 0.45} ${y1}, ${x1} ${y1}`, "in", COLS[i] ?? COLS[0]);
+      // 기록마다 글 아래 가운데에서 내려와 초안 위쪽 가운데로 모인다.
+      const y0 = Math.max(...recs.map((r) => r.getBoundingClientRect().bottom)) - R.top + 14;
+      const x1 = d.left - R.left + d.width / 2;
+      const y1 = d.top - R.top - 6;
+      const mid = (y0 + y1) / 2;
+      recs.forEach((rc) => {
+        const s = rc.getBoundingClientRect();
+        const x0 = s.left - R.left + s.width / 2;
+        add(`M${x0} ${y0} C${x0} ${mid}, ${x1} ${mid}, ${x1} ${y1}`, "in");
       });
-      const x2 = c2.right - R.left + 6;
-      const y2 = y1;
-      const x3 = c3.left - R.left - 6;
-      const y3 = c3.top - R.top + c3.height * 0.42;
-      add(`M${x2} ${y2} C${x2 + (x3 - x2) * 0.5} ${y2}, ${x2 + (x3 - x2) * 0.5} ${y3}, ${x3} ${y3}`, "out", "#2A8448");
+      const y2 = Math.max(d.top, a.top) - R.top + Math.min(d.height, a.height) / 2;
+      add(`M${d.right - R.left + 6} ${y2} L${a.left - R.left - 6} ${y2}`, "out");
     };
 
     let ticking = false;
@@ -533,28 +506,16 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
       const vh = window.innerHeight;
       const R = row.getBoundingClientRect();
       const p = MO ? clamp((vh * 0.92 - R.top) / (R.height * 0.95 + vh * 0.1), 0, 1) : 1;
-      const desk = wire.getBoundingClientRect().width > 0;
-      if (desk) {
-        recs.forEach((r, i) => r.classList.toggle("lit", p >= 0.02 + i * 0.05));
-        cols[0]?.classList.toggle("on", p >= 0.02);
-        cols[1]?.classList.toggle("on", p >= 0.42);
-        cols[2]?.classList.toggle("on", p >= 0.7);
-        strands.forEach((s, i) => {
-          const l = s.kind === "in" ? clamp((p - 0.16 - i * 0.025) / 0.24, 0, 1) : clamp((p - 0.48) / 0.22, 0, 1);
-          s.f.style.strokeDashoffset = (1 - l).toFixed(4);
-          if (s.dot) {
-            const visible = MO && l > 0 && l < 1;
-            s.dot.style.opacity = visible ? "1" : "0";
-            if (visible) {
-              const pt = s.b.getPointAtLength(s.b.getTotalLength() * l);
-              s.dot.style.transform = `translate(${pt.x}px,${pt.y}px)`;
-            }
-          }
-        });
-      } else {
-        recs.forEach((r) => r.classList.toggle("lit", !MO || r.getBoundingClientRect().top < vh * 0.8));
-        cols.forEach((c) => c.classList.toggle("on", !MO || c.getBoundingClientRect().top < vh * 0.68));
-      }
+      strands.forEach((s, i) => {
+        const l = s.kind === "in" ? clamp((p - 0.42 - i * 0.02) / 0.22, 0, 1) : clamp((p - 0.74) / 0.16, 0, 1);
+        s.f.style.strokeDashoffset = (1 - l).toFixed(4);
+        const visible = MO && l > 0 && l < 1;
+        s.dot.style.opacity = visible ? "1" : "0";
+        if (visible) {
+          const pt = s.b.getPointAtLength(s.b.getTotalLength() * l);
+          s.dot.style.transform = `translate(${pt.x}px,${pt.y}px)`;
+        }
+      });
     };
     const onScroll = () => {
       if (!ticking) {
@@ -583,34 +544,25 @@ export function startGranaHome(root: HTMLElement, text: GranaMotionText): () => 
       alive = false;
       window.clearTimeout(rz);
       cancelAnimationFrame(scrollRaf);
-      dots.forEach((d) => d.remove());
+      strands.forEach((s) => s.dot.remove());
       wire.querySelector(".bgs")?.replaceChildren();
       wire.querySelector(".fgs")?.replaceChildren();
     });
   }
 
-  /* ── 나머지 섹션: 나타남 ── */
-  const reveal = Array.from(root.querySelectorAll<HTMLElement>("[data-rv]"));
-  if (!MO) {
-    reveal.forEach((e) => e.classList.add("in"));
-  } else {
+  /* ── 마지막 버튼 옆 씨앗: 보일 때 한 번 내려앉는다. 글은 처음부터 보인다. ── */
+  const cta = root.querySelector<HTMLElement>("[data-rv]");
+  if (cta && !MO) cta.classList.add("in");
+  if (cta && MO) {
     const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }),
-      { threshold: 0.18, rootMargin: "0px 0px -6% 0px" },
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        cta.classList.add("in");
+        io.disconnect();
+      },
+      { threshold: 0.18 },
     );
-    let who = 0;
-    reveal.forEach((e) => {
-      if (e.parentElement?.classList.contains("who-list")) {
-        e.style.setProperty("--d", `${who * 120}ms`);
-        who += 1;
-      }
-      io.observe(e);
-    });
+    io.observe(cta);
     cleanups.push(() => io.disconnect());
   }
 

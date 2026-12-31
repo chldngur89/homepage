@@ -206,7 +206,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-line bg-ground">
-        <div className="mx-auto max-w-[1180px] px-[clamp(20px,4vw,40px)] pb-7 pt-[clamp(52px,6vw,80px)]">
+        <div className="mx-auto max-w-[1560px] px-[clamp(20px,3.4vw,48px)] pb-7 pt-[clamp(52px,6vw,80px)]">
           <div className="grid gap-[clamp(36px,5vw,56px)] md:grid-cols-[40fr_60fr]">
             <div>
               <img src={GRANA_WORDMARK} alt={copy.brand.mark} width={1080} height={290} className="h-[30px] w-auto" loading="lazy" decoding="async" />
@@ -244,7 +244,7 @@ export function Layout() {
 function FooterGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <nav aria-label={title}>
-      <p className="mb-3.5 text-[12px] font-semibold tracking-[0.1em] text-ink-3">{title}</p>
+      <p className="mb-3.5 text-[15px] font-semibold text-ink">{title}</p>
       <ul className="grid gap-2.5 text-[15px]">{children}</ul>
     </nav>
   );

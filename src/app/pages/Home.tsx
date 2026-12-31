@@ -21,8 +21,6 @@ export default function Home() {
       play: t.motion.play,
       status: t.card.status,
       statusDone: t.card.statusDone,
-      flowStatus: t.flow.status,
-      flowStatusDone: t.flow.statusDone,
       waiting: t.flow.waiting,
       approved: t.flow.approved,
     });

@@ -38,9 +38,9 @@ export const common: DeepWiden<CommonCopy> = {
   },
   footer: {
     groups: {
-      product: "PRODUCT",
-      company: "COMPANY",
-      legal: "LEGAL",
+      product: "Product",
+      company: "Company",
+      legal: "Legal",
     },
     links: {
       privacy: "Privacy",

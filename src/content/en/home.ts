@@ -4,10 +4,9 @@ import type { DeepWiden } from "../widen";
 /** English home (GRANA mockup v2, 2026-12-15). Demo values stay as ○. */
 export const home: DeepWiden<HomeCopy> = {
   hero: {
-    eyebrow: "An AI operations team for small businesses",
     titleLine1: "You decide,",
     titleLine2: "GRANA executes.",
-    bodyLine1: "GRANA reads your store's records, finds this week's tasks and prepares them first.",
+    bodyLine1: "GRANA is an AI operations team for small businesses. It reads your store's records, finds this week's tasks and prepares them first.",
     bodyLine2: "Nothing goes out until you have checked it.",
   },
   card: {
@@ -94,12 +93,10 @@ export const home: DeepWiden<HomeCopy> = {
     note: "An example made with a fictional store. The screens are in Korean. Phone alerts and automatic posting are still being built; for now you post the finished text and photo yourself.",
   },
   flow: {
-    label: "How it works",
     titleLine1: "The records your store keeps",
     titleLine2: "become this week's",
     titleLine3: "revenue seeds.",
     body: "GRANA finds tasks in records such as calls, grant notices and ingredient prices, prepares drafts, then waits for you. Only what you OK moves on.",
-    steps: ["Records", "Prepare", "Review and approve"],
     records: [
       { title: "Call text", body: "Text only, no recordings, sorted into customer inquiries." },
       { title: "Grant notices", body: "Only the K-Startup notices that fit your store." },
@@ -120,13 +117,10 @@ export const home: DeepWiden<HomeCopy> = {
     lastWeek: "Last week",
     lastWeekItem: "Group booking notice",
     lastWeekStatus: "Edited, then approved",
-    status: "Same button as the demo above.",
-    statusDone: "Approved. One line was added to the record.",
     loop: "Records become next week's revenue seeds.",
-    note: "The screens in these cards are demos of GRANA in development. The app has call text sorting and ingredient price and sales records today; alerts when prices rise or sales drop are in internal testing. Numbers and names are shown as ○.",
+    note: "The app has call text sorting and ingredient price and sales records today; alerts when prices rise or sales drop are in internal testing.",
   },
   who: {
-    label: "Who it is for",
     title: ["Great at what you make,", "but running the store", "all on your own?"],
     items: [
       {
@@ -144,23 +138,41 @@ export const home: DeepWiden<HomeCopy> = {
     ],
   },
   screenNote: "Demo screens of the GRANA app, in Korean. The store and customer are fictional, and phone alerts and automatic posting are still being built.",
-  product: {
-    label: "Product screen",
-    title: ["From your store and product details,", "today's promotion", "is prepared first."],
+  app: {
+    title: ["You see only", "what to approve,", "today's tasks and results."],
     body: "No need to explain last time's work again. GRANA remembers your store, products, prices and operating conditions, prepares matching promotion plans and content first, and asks for your approval.",
-    items: ["Promotion plans and content from product details", "Channel-specific copy that reflects your store", "Approvals and edits inform the next proposal"],
-    screenAlt: "App screen: one task to check. It shows a photo of pork kimchi stew with a short lunch post priced at KRW 9,000 and asks whether to post it. The button says OK, post it.",
-    memoryTitle: "Store details it remembers",
-    memory: [
-      { key: "Store", value: "Golmok Kimchi Stew" },
-      { key: "Product", value: "Pork kimchi stew" },
-      { key: "Price", value: "KRW 9,000" },
-      { key: "Detail", value: "Made with aged kimchi" },
+    listLabel: "App screens in order",
+    hint: "Press OK on the phone.",
+    again: "Start over",
+    ok: ["OK, post it", "OK, take the booking"],
+    steps: [
+      {
+        time: "10:30 AM",
+        name: "Promotion",
+        body: "Text and a photo are prepared from your store and product details, and you are asked whether to post them.",
+        alt: "App screen: one task to check. It shows a photo of pork kimchi stew with a short lunch post priced at KRW 9,000 and asks whether to post it. The button says OK, post it.",
+      },
+      {
+        time: "3:20 PM",
+        name: "Booking",
+        body: "A booking request is written up, and you are asked whether to take it.",
+        alt: "App screen: take this booking? A party of 4 at 7 PM tonight, pork kimchi stew, extra meat. The button says OK, take the booking.",
+      },
+      {
+        time: "3:21 PM",
+        name: "Work",
+        body: "After your OK, you see line by line how far it has got.",
+        alt: "App screen: working on the booking. Adding it to the booking sheet and making the kitchen prep list are done; drafting the reply to the customer is in progress.",
+      },
+      {
+        time: "3:21 PM",
+        name: "Results",
+        body: "Finished work stays in time order, with who did what.",
+        alt: "App screen: all done, booking taken. Below, what GRANA did and what the owner approved today, in time order.",
+      },
     ],
-    memoryNote: "The post is written from these details.",
   },
   compare: {
-    label: "Chat AI tools vs. an AI operations team",
     title: ["Not a tool that answers questions,", "but a team that prepares the work first."],
     subtitle: "No need to think up prompts. GRANA suggests what to do first.",
     headKey: "Item",
@@ -174,30 +186,7 @@ export const home: DeepWiden<HomeCopy> = {
       { key: "Relationship", tool: "A tool", us: "Your store's AI operations team" },
     ],
   },
-  results: {
-    label: "Owner dashboard",
-    title: ["You see only", "what to approve, today's tasks and results."],
-    listLabel: "Three app screens",
-    screens: [
-      {
-        name: "To approve",
-        body: "A booking request is written up, and you are asked whether to take it.",
-        alt: "App screen: take this booking? A party of 4 at 7 PM tonight, pork kimchi stew, extra meat. The button says OK, take the booking.",
-      },
-      {
-        name: "Today's tasks",
-        body: "After your OK, you see line by line how far it has got.",
-        alt: "App screen: working on the booking. Adding it to the booking sheet and making the kitchen prep list are done; drafting the reply to the customer is in progress.",
-      },
-      {
-        name: "Results",
-        body: "Finished work stays in time order, with who did what.",
-        alt: "App screen: all done, booking taken. Below, what GRANA did and what the owner approved today, in time order.",
-      },
-    ],
-  },
   field: {
-    label: "In the field",
     title: ["What we saw in the field.", "Decided in front of stores, not at a desk."],
     items: [
       {
@@ -212,7 +201,6 @@ export const home: DeepWiden<HomeCopy> = {
     note: "These are observations from sites we visited in person. Based on them, we are validating first with restaurants of 5 or more staff that receive group and event inquiries directly.",
   },
   scope: {
-    label: "Development status and roadmap",
     title: ["From inquiry to", "closing the day, now.", "Automatic connections next."],
     stages: [
       {
